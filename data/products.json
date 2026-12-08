@@ -142,8 +142,65 @@
         "seedUsdc": 2
       }
     ],
-    "status": "open",
-    "closesAt": 1796733239
+    "status": "resolved",
+    "closesAt": 1796733239,
+    "settlement": {
+      "price": 19.89647666666667,
+      "conf": 0.009948238333333335,
+      "publishTime": 1796734686,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "resolutionLog": [
+      {
+        "rung": 0,
+        "obs": {
+          "price": 19.89647666666667,
+          "conf": 0.009948238333333335,
+          "publishTime": 1796734686,
+          "sourceKind": "pyth",
+          "sourceName": "Coinbase exchange rates"
+        },
+        "side": "no",
+        "tx": "already-resolved"
+      },
+      {
+        "rung": 1,
+        "obs": {
+          "price": 19.89647666666667,
+          "conf": 0.009948238333333335,
+          "publishTime": 1796734686,
+          "sourceKind": "pyth",
+          "sourceName": "Coinbase exchange rates"
+        },
+        "side": "no",
+        "tx": "already-resolved"
+      },
+      {
+        "rung": 2,
+        "obs": {
+          "price": 19.89647666666667,
+          "conf": 0.009948238333333335,
+          "publishTime": 1796734686,
+          "sourceKind": "pyth",
+          "sourceName": "Coinbase exchange rates"
+        },
+        "side": "no",
+        "tx": "already-resolved"
+      },
+      {
+        "rung": 3,
+        "obs": {
+          "price": 19.89647666666667,
+          "conf": 0.009948238333333335,
+          "publishTime": 1796734686,
+          "sourceKind": "pyth",
+          "sourceName": "Coinbase exchange rates"
+        },
+        "side": "no",
+        "tx": "already-resolved"
+      }
+    ]
   },
   {
     "id": "usdinr-14d-2026-12-08",

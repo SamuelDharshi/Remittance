@@ -1,0 +1,36 @@
+{
+  "updatedAt": 1796734841,
+  "marketsCreated": 64,
+  "products": 15,
+  "rungsResolved": 4,
+  "locksSold": 5,
+  "notionalUsd": 1078.2234036666778,
+  "premiumCollected": 6.453268000000055,
+  "claimsPaid": 0,
+  "lossRatio": 0,
+  "outstandingExposure": null,
+  "wallets": {
+    "total": 2,
+    "team": 2,
+    "outside": 0
+  },
+  "byCorridor": {
+    "usdmxn": {
+      "locks": 3,
+      "premium": 0.44725000000005366,
+      "claims": 0
+    },
+    "usdinr": {
+      "locks": 1,
+      "premium": 5.618874000000002,
+      "claims": 0
+    },
+    "usdbrl": {
+      "locks": 1,
+      "premium": 0.38714399999999927,
+      "claims": 0
+    }
+  },
+  "printsRejected": 2,
+  "printsAccepted": 2
+}

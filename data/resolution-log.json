@@ -26,5 +26,43 @@
       "sourceKind": "pyth",
       "sourceName": "Coinbase exchange rates"
     }
+  },
+  {
+    "ts": 1796734685,
+    "productId": "usdmxn-4h-2026-12-08-1796720275",
+    "corridorId": "usdmxn",
+    "accepted": true,
+    "obs": {
+      "price": 19.89647666666667,
+      "conf": 0.009948238333333335,
+      "publishTime": 1796734681,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates (reference fallback: PYTH_API_KEY not set)"
+    },
+    "txs": [
+      "XiJ4mqys7rBWmn6Sc8hSJkNxwoaHRQW5fq7peS33UJW5asKffdYwQn9L8R3foQz4me2iks86sPZbjXN4iksgZMd",
+      "3VbNKCXeWmhdkgdFLWkpYHrpjiJG6PNT6FTY6wD6U6D83B5jJ9T8GTdhv573u7kBuQ3555A4eiEAudJCYDeT7ZBK",
+      "5YMX7ybZKUQ6VQhFveJZncFzyFYKH77UNB5zC3HGJRDiHJUXDSjgU6xPrmeCn7XtinTRxDZMqyadkPEzcDxmwGyo",
+      "4ZfN5oVdPBbP7XSp7zCTfgMF3xdLQtQRbec8qvajJ7jZsbW38k5kBR3hkrKj1PJBaLzBa2zWbqMAinJbqWSY1vSX"
+    ]
+  },
+  {
+    "ts": 1796734687,
+    "productId": "usdmxn-4h-2026-12-08-1796720275",
+    "corridorId": "usdmxn",
+    "accepted": true,
+    "obs": {
+      "price": 19.89647666666667,
+      "conf": 0.009948238333333335,
+      "publishTime": 1796734686,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "txs": [
+      "already-resolved",
+      "already-resolved",
+      "already-resolved",
+      "already-resolved"
+    ]
   }
 ]
