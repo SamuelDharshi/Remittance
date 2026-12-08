@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { WalletButton } from "./WalletButton";
 
-const links = [["/market", "Market"], ["/flights", "Flights"], ["/positions", "My locks"], ["/recurring", "Recurring"], ["/corridors", "Corridors"], ["/stats", "Stats"], ["/how-it-works", "How it works"], ["/about", "About"], ["/world", "World"]] as const;
+const links = [["/market", "Market"], ["/flights", "Flights"], ["/positions", "My locks"], ["/how-it-works", "How it works"], ["/world", "World"]] as const;
 
 export function Navbar() {
   const [solid, setSolid] = useState(false);

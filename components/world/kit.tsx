@@ -1,5 +1,5 @@
 "use client";
-// The same kit on every island: a floating currency sign, a rate beacon, step buoys offshore, and a sea
+// The same kit on every island: a rate beacon, step buoys offshore, and a sea
 // and cloud that get rougher the more the currency moves (the corridor's sigma).
 import { useFrame } from "@react-three/fiber";
 import { useContext, useLayoutEffect, useMemo, useRef } from "react";
@@ -16,14 +16,6 @@ import { signTexture } from "./sign";
 const rnd = (n: number) => { const x = Math.sin(n * 91.7 + 4.1) * 43758.5453; return x - Math.floor(x); };
 /** 0 for a calm currency, 1 for the most volatile ones. */
 export const roughness = (sigma: number) => Math.min(1, Math.max(0, (sigma - 0.035) / 0.215));
-
-/** The money of the place, turning gently above the island. */
-function CurrencySign({ symbol, accent }: { symbol: string; accent: string }) {
-  const g = useRef<THREE.Group>(null), still = useContext(Still);
-  const tex = useMemo(() => signTexture([symbol], "#fff8ea", accent, { w: 256, h: 256, round: true }), [symbol, accent]);
-  useFrame(({ clock }) => { if (g.current && !still) g.current.position.y = 7.6 + Math.sin(clock.elapsedTime * 1.3) * 0.25; });
-  return <group ref={g} position={[-8, 7.6, 3]}><sprite scale={[2.7, 2.7, 1]}><spriteMaterial map={tex} toneMapped={false} fog={false} /></sprite></group>;
-}
 
 /** A post at the water's edge showing today's rate. */
 function RateBeacon({ lines, accent }: { lines: string[]; accent: string }) {
@@ -111,7 +103,6 @@ export function IslandKit({ id, rungs }: { id: PlaceId; rungs: number | null }) 
   const { c, accent } = PLACES[id];
   const k = corridor ? roughness(corridor.sigma) : 0;
   return <>
-    <CurrencySign symbol={corridor?.quoteSymbol ?? (id === "zug" ? "CH" : "i")} accent={accent} />
     {lines && <RateBeacon lines={lines} accent={accent} />}
     {corridor && <Buoys count={rungs ?? 4} open={rungs !== null} />}
     <Waves k={k} seed={Math.abs(c[0] + c[1] * 3)} />

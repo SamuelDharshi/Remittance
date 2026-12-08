@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 
-const links = [["/market", "Market"], ["/recurring", "Recurring"], ["/corridors", "Corridors"], ["/how-it-works", "How it works"], ["/stats", "Stats"], ["/about", "About"], ["/world", "World"]] as const;
+const links = [["/market", "Market"], ["/flights", "Flights"], ["/positions", "My locks"], ["/recurring", "Recurring"], ["/corridors", "Corridors"], ["/how-it-works", "How it works"], ["/stats", "Stats"], ["/about", "About"], ["/world", "World"]] as const;
 
 export function Footer() {
   return (
