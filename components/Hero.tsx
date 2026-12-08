@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { HarbourArt } from "./HarbourArt";
+import { HomeCalculator } from "./HomeCalculator";
 
 const art = <div className="grid h-full place-items-center px-6"><HarbourArt className="max-h-full w-full max-w-lg" /></div>;
 const LockScene = dynamic(() => import("./LockScene"), { ssr: false, loading: () => art });
@@ -14,7 +15,7 @@ const BEATS = [
   ["We pay the shortfall.", "In steps, up to a cap. What you promised can still arrive."],
 ] as const;
 const RANGES: [number, number, number, number][] = [[0.15, 0.22, 0.52, 0.58], [0.54, 0.6, 0.99, 1]]; // overlapping, so the copy column is never empty
-const COPY = "absolute inset-x-0 top-28 px-5 md:left-[6%] md:right-auto md:top-1/2 md:w-[min(30rem,40vw)] md:-translate-y-1/2 md:px-0";
+const COPY = "absolute inset-x-0 top-24 px-5 md:left-[6%] md:right-auto md:top-1/2 md:w-[min(30rem,40vw)] md:-translate-y-1/2 md:px-0";
 
 function Beat({ p, i }: { p: MotionValue<number>; i: number }) {
   const opacity = useTransform(p, RANGES[i], [0, 1, 1, i ? 1 : 0]);
@@ -59,17 +60,17 @@ export function Hero() {
     <section ref={ref} data-hero className={`relative ${still ? "" : "h-[320vh]"}`}>
       <div ref={stage} className="sticky top-0 h-[100svh] min-h-[720px] overflow-hidden bg-[linear-gradient(180deg,transparent_30%,var(--color-horizon)_100%)]">
         <div aria-hidden className="absolute right-[8%] top-[16%] h-56 w-56 rounded-full bg-[radial-gradient(circle,var(--color-gold)_0%,transparent_68%)] opacity-70 md:h-96 md:w-96" />
-        <div className="absolute inset-x-0 bottom-0 top-[63%] md:left-[44%] md:top-16" role="img" aria-label="Coins travel between two harbours. The arriving stack is kept at the guaranteed line.">
+        <div className="absolute inset-x-0 bottom-0 top-[68%] md:left-[44%] md:top-16" role="img" aria-label="Coins travel between two harbours. The arriving stack is kept at the guaranteed line.">
           {webgl ? <LockScene progress={p} still={still} active={active} /> : art}
         </div>
         <div className={COPY}>
           <motion.div style={still ? undefined : { opacity: intro, y: introY }} inert={!still && away}>
             <p className="label">Rate locks for money sent home</p>
-            <h1 className="mt-3 font-hero text-[3.4rem] font-normal leading-[0.94] md:text-[5.5rem]">Guarantee what arrives.</h1>
-            <p className="subtitle mt-4 max-w-md">Lock the amount your family receives. If the rate moves against you, we pay the shortfall.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/market" className="btn-primary">Open market <ArrowRight size={18} aria-hidden /></Link>
-              <Link href="/world" className="btn-ghost">Explore the world</Link>
+            <h1 className="mt-3 font-hero text-[2.6rem] font-normal leading-[0.94] md:text-[4rem]">Guarantee what arrives.</h1>
+            <HomeCalculator />
+            <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold">
+              <Link href="/market" className="inline-flex min-h-11 items-center gap-1 underline">All currencies <ArrowRight size={16} aria-hidden /></Link>
+              <Link href="/world" className="inline-flex min-h-11 items-center underline">Explore the world</Link>
             </div>
           </motion.div>
         </div>
