@@ -47,7 +47,7 @@ export type RungPlan = { index: number; strike: number; rungNotionalPerUnit: num
 export type ProductPlan = { cap: number; n: number; sigma: number; forward: number; closesAt: number; rungs: RungPlan[] };
 
 /** Pure planning step of the keeper (§7.2): everything except the on-chain calls. */
-export function planProduct(c: Corridor, spot: number, tenorSecs: number, nowTs: number, seedBudgetUsdc = CONFIG.seedBudgetUsdc): ProductPlan {
+export function planProduct(c: Corridor, spot: number, tenorSecs: number, nowTs: number, seedBudgetUsdc: number = CONFIG.seedBudgetUsdc): ProductPlan {
   const T = yearsFromSecs(tenorSecs);
   const sigma = sigmaFor(c.sigma, c.managed);
   const cap = capFor({ sigma: c.sigma, T, managed: c.managed });

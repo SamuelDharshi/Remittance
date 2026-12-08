@@ -15,6 +15,8 @@ import { closesAtFor } from "@/lib/pricing";
 import { keeperClient, nowSecs, CONFIG } from "./_env";
 
 async function createProduct(corridorId: string, tenorSecs: number, demo: boolean): Promise<LockProduct> {
+  const seedArg = process.argv.find((a) => a.startsWith("--seed="));
+  const seedBudget = seedArg ? Number(seedArg.slice(7)) : CONFIG.seedBudgetUsdc;
   const c = CORRIDORS.find((x) => x.id === corridorId)!;
   const { client } = keeperClient();
   const now = nowSecs();
@@ -23,7 +25,7 @@ async function createProduct(corridorId: string, tenorSecs: number, demo: boolea
   const verdict = checkObservation(obs, { maxLagSecs: 600 });
   if (!verdict.ok) throw new Error(`refusing to create ${corridorId}: spot rejected — ${verdict.reason}`);
 
-  const plan = planProduct(c, obs.price, tenorSecs, now);
+  const plan = planProduct(c, obs.price, tenorSecs, now, seedBudget);
   console.log(`\n${corridorId} ${tenorSecs / 86400 >= 1 ? tenorSecs / 86400 + "d" : tenorSecs / 3600 + "h"}  spot ${obs.price}  cap ${(plan.cap * 100).toFixed(0)}%  ${plan.n} rungs`);
 
   const rungs: LockProduct["rungs"] = [];
@@ -87,7 +89,8 @@ async function main() {
       await createProduct(c.id, CONFIG.demoTenorSecs, true);
       continue;
     }
-    for (const d of c.tenorsDays) {
+    const only14 = args.find((a) => a.startsWith("--tenor="));
+    for (const d of only14 ? c.tenorsDays.filter((t) => t === Number(only14.slice(8))) : c.tenorsDays) {
       // skip if there's already an open product of this corridor+tenor expiring later than the tenor/2 mark (roll when it nears expiry)
       const live = existing.find((p) => p.corridorId === c.id && !p.demo && Math.round(p.tenorDays) === d && p.status !== "resolved" && p.closesAt > nowSecs() + d * 86_400 * 0.25);
       if (live) {
