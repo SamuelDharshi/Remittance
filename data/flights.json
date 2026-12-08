@@ -1,0 +1,190 @@
+[
+  {
+    "id": "maa-dxb-2026-12-22-1796723038",
+    "from": "MAA",
+    "to": "DXB",
+    "date": "2026-12-22",
+    "createdTs": 1796723038,
+    "expiryTs": 1797327836,
+    "closesAt": 1797241436,
+    "fareAtCreation": {
+      "from": "MAA",
+      "to": "DXB",
+      "date": "2026-12-22",
+      "fetchedAt": 1796723029,
+      "rawHash": "eb62df9220198fb050872c1348d253266c0658312be8bd8449ee9af5412c25a1",
+      "price": 216,
+      "airline": "Oman Air",
+      "flights": "WY 252, WY 623",
+      "stops": 1,
+      "departs": "2026-12-22 07:10",
+      "arrives": "2026-12-22 19:05",
+      "durationMin": 805
+    },
+    "cap": 0.25,
+    "sigma": 0.35,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 221.39999999999998,
+        "rungNotionalPerUnit": 0.05,
+        "market": "9ZfpLG3ADMcs4zVB2bheX91jECFAJCdoNCQvh1MivcLR",
+        "yesMint": "7K38NbpnHGAXJjJeyv33RF5RM7pkbwhWnyY8FsJoAFiY",
+        "noMint": "Gs9rUDyp3KVMgx9NYCf2J4dPS3ntfdcSEcn7xCwi6ZRf",
+        "seedUsdc": 144.7813850110976
+      },
+      {
+        "index": 1,
+        "strike": 232.2,
+        "rungNotionalPerUnit": 0.05,
+        "market": "Bdk7kLfn27W7bJNmUSYpqaN2YaGGreD672U6EzfYTg5n",
+        "yesMint": "Ae9id49Qrxvk2jsSsAEYqApf4DiPRwdxunw1Ejptc3ue",
+        "noMint": "Do87AWZrS1iksEFuQeQnPhdK4zsSaRiNHh78sMmPqGog",
+        "seedUsdc": 31.572868936399004
+      },
+      {
+        "index": 2,
+        "strike": 243,
+        "rungNotionalPerUnit": 0.05,
+        "market": "CpCVKzqAtm8Y1jbGUrW8u6GyVUcCz8TCBPBwKZzz9yjn",
+        "yesMint": "8NYPBs4bk3ZfVZUer967ia49UoRkuBK1chM4XGUadVLj",
+        "noMint": "ECWdoiM7b21qVSkmFn4Unas6quqyaAs5hoqv2NNf87cn",
+        "seedUsdc": 25
+      },
+      {
+        "index": 3,
+        "strike": 253.8,
+        "rungNotionalPerUnit": 0.05,
+        "market": "4VWBZ6SLkhdCxtaYfv3edR7hoEPXBadB3sYbUt3dDUvd",
+        "yesMint": "C9cweaiPoq64iZk2qsxMSccSwRueocjihQyrrfUjU3P7",
+        "noMint": "CZYHyDF4hrA2u9FE69hGW13vkQTQ2TPonsZuKnTVWJeU",
+        "seedUsdc": 25
+      },
+      {
+        "index": 4,
+        "strike": 264.6,
+        "rungNotionalPerUnit": 0.05,
+        "market": "3vCQYdonNJGuRHkpvopsUhcqdBY5ug1pTjdysbaSAozC",
+        "yesMint": "8sfqyeMGssQT6cRSVCwnAhnTbFr95Ny4wypyMrFdHG4X",
+        "noMint": "2SnYcfb2EcAGcFBvndVXM3Q3VJGC4B9E8e7uQwX6QpQ1",
+        "seedUsdc": 25
+      }
+    ],
+    "status": "open"
+  },
+  {
+    "id": "maa-dxb-2026-12-22-1796723681",
+    "from": "MAA",
+    "to": "DXB",
+    "date": "2026-12-22",
+    "createdTs": 1796723681,
+    "expiryTs": 1796724279,
+    "closesAt": 1796724129,
+    "internal": true,
+    "fareAtCreation": {
+      "from": "MAA",
+      "to": "DXB",
+      "date": "2026-12-22",
+      "fetchedAt": 1796723655,
+      "rawHash": "ae4c6e114c919dd02e64a826bae112ad2c8aea44ba2a1f271fb70be8d94e719a",
+      "price": 216,
+      "airline": "Oman Air",
+      "flights": "WY 252, WY 623",
+      "stops": 1,
+      "departs": "2026-12-22 07:10",
+      "arrives": "2026-12-22 19:05",
+      "durationMin": 805
+    },
+    "cap": 0.25,
+    "sigma": 0.35,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 221.39999999999998,
+        "rungNotionalPerUnit": 0.05,
+        "market": "4nsEsYNFuqQ2ffnrbAozKndTTdSaU6mwo42dZxK75k3X",
+        "yesMint": "A2yrU6yAmZCpYws3ryA83VX6F6soghu2mKLtTMQn8LK1",
+        "noMint": "3uc8PujgfAQ8GDaedjvQepsuisfpQ2hr6DhUdtvASTPc",
+        "seedUsdc": 5
+      },
+      {
+        "index": 1,
+        "strike": 232.2,
+        "rungNotionalPerUnit": 0.05,
+        "market": "7qVGJd6d5KM7nRwyYtyADzpMVZCVs7RLBFKyHzVdDnc1",
+        "yesMint": "CdS6Uohm1HmVLMriJoBJvW74kLy2nrvCBQDrEmy89fvS",
+        "noMint": "ArwvHTK6beVd4hgtpJe1oPFcViMMJgG3Y5SKmsiCggJg",
+        "seedUsdc": 5
+      },
+      {
+        "index": 2,
+        "strike": 243,
+        "rungNotionalPerUnit": 0.05,
+        "market": "B4XSzJdbKiR5CZowNWck7AXME9aXMU2ihvGPqAQHG5iF",
+        "yesMint": "HxxRhZyzct6ZYnH2JG2N5Ngp2y6qQAZHoBiGKeXKntmR",
+        "noMint": "8zHDosnQ79Ng2BzdLAkWcT5coHZuTmEuPGCxFzYJfJNh",
+        "seedUsdc": 5
+      },
+      {
+        "index": 3,
+        "strike": 253.8,
+        "rungNotionalPerUnit": 0.05,
+        "market": "3MqXmXi9Joor3Xa7dChLzaaaiZSaTciXp7T5UojHxfTU",
+        "yesMint": "7QwPZBDSh52NwaSJ11f7e4k84W7of5PwnN46We91nio7",
+        "noMint": "55YqSd7K3dB1QArZmKhaTi1Mo2guBTQSmyfxw7W9XLGp",
+        "seedUsdc": 5
+      },
+      {
+        "index": 4,
+        "strike": 264.6,
+        "rungNotionalPerUnit": 0.05,
+        "market": "2depoYApM79LgLHdk25oUFXG8o7JaGjQgChkEaH9Cu8R",
+        "yesMint": "HzJ7LNm7eQaj7Whzo4f44rSfBchrZtiNbhih13rpniEA",
+        "noMint": "YzbvtoxHDe96Y1BABHsFTFhQ1j2jscwNhvTL4QQjgFH",
+        "seedUsdc": 5
+      }
+    ],
+    "status": "resolved",
+    "settlement": {
+      "from": "MAA",
+      "to": "DXB",
+      "date": "2026-12-22",
+      "fetchedAt": 1796724325,
+      "rawHash": "f32af95290183a6b4dc9c0d10ec4212aca8631574a0b34ec23a7282faf0d8878",
+      "price": 216,
+      "airline": "Oman Air",
+      "flights": "WY 252, WY 623",
+      "stops": 1,
+      "departs": "2026-12-22 07:10",
+      "arrives": "2026-12-22 19:05",
+      "durationMin": 805
+    },
+    "resolutionLog": [
+      {
+        "rung": 0,
+        "side": "no",
+        "tx": "2h4TLXpUDPL7d382zbtdV9wtxGeQ7chpjGL2gGtRZzVqphTJFtjUhAa9mFSzYaouPf3neHDbvECh1i3qXvYe1HX5"
+      },
+      {
+        "rung": 1,
+        "side": "no",
+        "tx": "bzCSrVfRjHtCCPwUPzNRagK82vMtyAjSBfqM3G7aTbUp4EH8s8BTQFg9fJ4k3yDfSDXinjSnaKGGDfnYhqx5nAV"
+      },
+      {
+        "rung": 2,
+        "side": "no",
+        "tx": "cHCbCnfETDjF6KW6HX84Wajsd2LVUPxuhwZAJvqgpdABAyhsTVD4hiDhFj4fnUdXrevqVpmnBhc5NdBDAKmBe9t"
+      },
+      {
+        "rung": 3,
+        "side": "no",
+        "tx": "4Ki6tAEex6GBifcWcie7vksJJnj14tt2ojU3vubJ6wTXKCAcAaPLgXTt6RbNWjvFkhJ47G1fnRNTK53inCxpeiXV"
+      },
+      {
+        "rung": 4,
+        "side": "no",
+        "tx": "26dxWYikNiRn9ftevoHTBbx4w3Lh7nWRECY19XJo4soL8RzSo5dHVCvqLD2hHieCyBrY685F5xsEbB2FkfkZKzZD"
+      }
+    ]
+  }
+]
