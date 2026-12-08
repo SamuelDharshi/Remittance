@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Plane, Search } from "lucide-react";
+import { AirportInput } from "@/components/AirportInput";
 import { TxLink } from "@/components/TxLink";
 import { buyFareWithWallet, walletAddress, claimFareWithWallet } from "@/lib/burner";
 import { farePayout } from "@/lib/fare";
@@ -8,8 +9,6 @@ import { money, pct } from "@/lib/format";
 import type { FlightQuote, FlightView } from "@/lib/flightTypes";
 
 const CITY: Record<string, string> = { MAA: "Chennai", DXB: "Dubai", ZRH: "Zurich" };
-// suggestions only: any 3-letter airport code can be typed
-const AIRPORTS: [string, string][] = [["MAA", "Chennai"], ["ZRH", "Zurich"], ["DXB", "Dubai"], ["CMB", "Colombo, Sri Lanka"], ["KEF", "Reykjavik, Iceland"], ["SVO", "Moscow"], ["SIN", "Singapore"], ["KUL", "Kuala Lumpur"], ["MNL", "Manila"], ["IST", "Istanbul"], ["LHR", "London"], ["JFK", "New York"], ["MEX", "Mexico City"], ["GIG", "Rio de Janeiro"], ["NRT", "Tokyo"]];
 const day = (s: string) => new Date(`${s}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const until = (ts: number) => new Date(ts * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
@@ -122,21 +121,14 @@ export default function Flights() {
     setSearching(false);
   }
   const set = (k: keyof Wanted, v: string | number) => setWant((w) => ({ ...w, [k]: v }));
-  const airport = (k: "from" | "to", label: string) => (
-    <label className="block"><span className="label">{label}</span>
-      <input className="input mt-1 uppercase" list="airports" required maxLength={3} pattern="[A-Za-z]{3}" title="3-letter airport code" placeholder={k === "from" ? "ZRH" : "MAA"} value={want[k]} onChange={(e) => set(k, e.target.value.toUpperCase())} />
-    </label>
-  );
-
   return (
     <div className="page space-y-4">
       <h1 className="font-hero text-5xl font-normal">Lock a flight fare.</h1>
       <p className="subtitle">Not ready to book? Pay a small fee, and we cover the rise.</p>
 
       <form className="card grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); search(want); }}>
-        {airport("from", "From")}
-        {airport("to", "To")}
-        <datalist id="airports">{AIRPORTS.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</datalist>
+        <AirportInput label="From" placeholder="City or code" value={want.from} onChange={(v) => set("from", v)} />
+        <AirportInput label="To" placeholder="City or code" value={want.to} onChange={(v) => set("to", v)} />
         <label className="block"><span className="label">Travel date</span>
           <input type="date" className="input mt-1" required value={want.date} onChange={(e) => set("date", e.target.value)} />
         </label>
