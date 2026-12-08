@@ -247,6 +247,7 @@ If every card says **Between locks**, no product is open. Create one with the ke
 | `/world`, `/island` | 3D views |
 | `/market`, `/lock/[productId]` | Choose and buy |
 | `/positions` | Your locks, claim and unlock |
+| `/flights` | Flight fare lock (Chennai to Dubai): pays if the cheapest fare rises |
 | `/corridors` | Volatility, cap, model premium, settlement source, exposure room |
 | `/recurring` | Monthly or four-part plans with calendar export. You confirm every lock |
 | `/stats` | Markets, locks, claims, team wallets kept separate |
@@ -254,6 +255,15 @@ If every card says **Between locks**, no product is open. Create one with the ke
 | `/widget` | Embeddable buy flow |
 | `/api/v1/*` | Partner API (quotes and reads) |
 | `/api/actions/lock/{productId}` | Solana Action |
+
+## Flight fare locks
+
+A second, smaller product on the same pm-AMM mechanics, in the **opposite direction**: it pays when a fare goes **up** (`lib/fare.ts`). The fare is the cheapest one-way economy result for one route and date from Google Flights through SerpApi.
+
+- It does **not** book a ticket or hold a seat. It pays cash in steps, up to 25%.
+- The operator settles it: the same search is run again, signed and archived in `data/attestations/`. Run `npx tsx keeper/flight.ts resolve` after expiry (there is a 12-hour window).
+- Needs `SERPAPI_KEY` in `.env`. Create one with `npx tsx keeper/flight.ts create`.
+- Volatility (35%) is an assumption. Fare locks count in the same risk limits as currency locks, show under My locks, and are capped at $1,000 each.
 
 ## Why pm-AMM
 
