@@ -6,6 +6,7 @@ import { Loader2 } from "lucide-react";
 import { Vignette } from "@/components/island/StaticIsland";
 import { Footer } from "@/components/Footer";
 import { Tabs } from "@/components/Tabs";
+import { FarePositions } from "@/components/FarePositions";
 import { TxLink } from "@/components/TxLink";
 import { SourceBadge } from "@/components/SourceBadge";
 import { burnerAddress, claimWithBurner, unlockWithBurner } from "@/lib/burner";
@@ -83,6 +84,7 @@ export default function Positions() {
   const [status, setStatus] = useState("");
   const [note, setNote] = useState<Note | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [fares, setFares] = useState(0);
 
   const load = useCallback(async () => {
     try {
@@ -131,7 +133,7 @@ export default function Positions() {
         )}
         {failed && <p className="card text-sm" role="alert">Could not read your locks from devnet. Retrying. <button type="button" className="min-h-11 font-semibold underline" onClick={load}>Retry now</button></p>}
         {!list && !failed && <div className="card h-52 animate-pulse" aria-busy="true"><span className="sr-only">Loading your locks</span></div>}
-        {list && shown.length === 0 && (
+        {list && shown.length === 0 && fares === 0 && (
           <div className="card space-y-3 text-center">
             <Vignette show={["airport", "money"]} />
             <p>{tab === "active" ? "No active locks." : "Nothing has settled yet."}</p>
@@ -139,6 +141,7 @@ export default function Positions() {
           </div>
         )}
         <ul className="space-y-3">{shown.map((p) => <Lock key={p.id} pos={p} now={now} busy={busy === p.id} disabled={busy !== null} status={status} onClaim={() => act(p, "claim")} onUnlock={() => act(p, "unlock")} />)}</ul>
+        <FarePositions settled={tab === "settled"} onCount={setFares} />
       </div>
       <Footer />
     </>
