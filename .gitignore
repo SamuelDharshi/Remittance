@@ -27,3 +27,5 @@ coverage/
 .DS_Store
 .next-dev/
 .next-*/
+
+demo-video/
