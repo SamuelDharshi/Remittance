@@ -520,6 +520,18 @@ A second 4-hour USD/MXN product was settled on 8 December 2026 at 19.8965 pesos 
 | 3 | 19.7029 | [5YMX7ybZ…](https://solscan.io/tx/5YMX7ybZKUQ6VQhFveJZncFzyFYKH77UNB5zC3HGJRDiHJUXDSjgU6xPrmeCn7XtinTRxDZMqyadkPEzcDxmwGyo?cluster=devnet) | [42LrmTDp…](https://solscan.io/tx/42LrmTDp1iciwrN6FqKjK1WRqcQQANxgmWa8VTQ4cPwN1e5EnMTFcEBrB2bogBLocaVWhoQJeCUeXmYL85vpCUTQ?cluster=devnet) |
 | 4 | 19.6534 | [4ZfN5oVd…](https://solscan.io/tx/4ZfN5oVdPBbP7XSp7zCTfgMF3xdLQtQRbec8qvajJ7jZsbW38k5kBR3hkrKj1PJBaLzBa2zWbqMAinJbqWSY1vSX?cluster=devnet) | [4WV2Gkfy…](https://solscan.io/tx/4WV2Gkfyjrz34crMEERjo3ZMvrMZszy43VaXu1LuxV5QEEt55juSwRFNveE6jhXBpuiQvU5gBvvmThWFzuJi9nbD?cluster=devnet) |
 
+### Payout path, 9 December 2026
+
+To exercise a paying settlement, a 10-minute USD/MXN test market was opened with its level set **above** the rate at that moment (20.3165 against 19.918), so this is a test of the mechanism, not of the peso falling. It settled on the Coinbase rate of 19.9335, resolved "yes", and the team buyer, who paid 1.69 USDC, received 2.01 USDC.
+
+| Step | Transaction |
+|---|---|
+| Buy | [4KXYxeJA…](https://solscan.io/tx/4KXYxeJAJc11E1gS9HnqecYH3ME3EN6n9QRnp7CMAU9sfmwM1U8vAzzQmBNDz6XLMm8Eq67WPXwc5fZGBqafCBki?cluster=devnet) |
+| Resolve | [5TgVGjds…](https://solscan.io/tx/5TgVGjdsBoqZjJrAD8M9NGqHxudhWTyDqCb9ZfnoferGy2u2oe8AdZrUyE6zsFrdcuMKp3UpWXaFWW9eF7aQSm6z?cluster=devnet) |
+| Claim | [5QZYZoEN…](https://solscan.io/tx/5QZYZoENCZKc7SitxRVcsNWx8t51HhzqrWaPgVoXjTqP94DEPYfakgc6yyYkS8EPfXxDwhwLdErTs6QnZq7sBova?cluster=devnet) |
+
+A Chennai to Dubai fare lock was also bought by the team wallet on the same day, first step: [5NSXGApd…](https://solscan.io/tx/5NSXGApdoTxj53q9wKW8abvNBiUDocnb5mYLyHRUFSzYSn3BcLhPbhRydD3XcjqHMC8gFw1VqunFzifjXAzoMk1X?cluster=devnet).
+
 ## Architecture
 
 ```
