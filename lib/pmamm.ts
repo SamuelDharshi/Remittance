@@ -73,8 +73,14 @@ export type RungRef = { market: PublicKey; yesMint: PublicKey; noMint: PublicKey
 
 const tokenAmount = (data: Buffer): number => Number(data.readBigUInt64LE(64));
 
+let hashCache: { at: number; value: string } | null = null;
+async function recentBlockhash(conn: Connection): Promise<string> {
+  if (!hashCache || Date.now() - hashCache.at > 20_000) hashCache = { at: Date.now(), value: (await conn.getLatestBlockhash()).blockhash };
+  return hashCache.value;
+}
+
 /** Exact YES (raw) the program would deliver for `usdcInRaw`, via simulation signed-for by `payer` (needs USDC + SOL; nothing is sent). */
-export async function simulateYesOut(client: PmAmmClient, r: RungRef, usdcInRaw: number, payer: PublicKey): Promise<number | null> {
+export async function simulateYesOut(client: PmAmmClient, r: RungRef, usdcInRaw: number, payer: PublicKey, preBalance?: number): Promise<number | null> {
   const conn = client.connection;
   const yesAta = getAssociatedTokenAddressSync(r.yesMint, payer);
   const tx = new Transaction().add(
@@ -84,9 +90,9 @@ export async function simulateYesOut(client: PmAmmClient, r: RungRef, usdcInRaw:
     await client.ix.swap({ signer: payer, market: r.market, direction: "usdcToYes", amountIn: usdcInRaw, minOutput: 0 }),
   );
   tx.feePayer = payer;
-  tx.recentBlockhash = (await conn.getLatestBlockhash()).blockhash;
+  tx.recentBlockhash = await recentBlockhash(conn);
   const [pre, sim] = await Promise.all([
-    conn.getTokenAccountBalance(yesAta).then((b) => Number(b.value.amount)).catch(() => 0),
+    preBalance ?? conn.getTokenAccountBalance(yesAta).then((b) => Number(b.value.amount)).catch(() => 0),
     conn.simulateTransaction(tx, undefined, [yesAta]),
   ]);
   const acc = sim.value.accounts?.[0];
@@ -102,9 +108,10 @@ export async function solveBySimulation(client: PmAmmClient, r: RungRef, targetY
   let input = Math.max(1, Math.ceil((targetYesRaw * curvePrice) / (1 - SWAP_FEE_BPS / 10_000)));
   let lo: { i: number; o: number } | null = null; // largest input that still under-delivers
   let hi: { i: number; o: number } | null = null; // smallest input that delivers ≥ target
+  const pre = await client.connection.getTokenAccountBalance(getAssociatedTokenAddressSync(r.yesMint, payer)).then((b) => Number(b.value.amount)).catch(() => 0);
   for (let n = 0; n < iters; n++) {
-    if (n > 0) await new Promise((res) => setTimeout(res, 400)); // be gentle with the public devnet RPC
-    const out = await simulateYesOut(client, r, input, payer);
+    if (n > 0) await new Promise((res) => setTimeout(res, 150)); // be gentle with the public devnet RPC
+    const out = await simulateYesOut(client, r, input, payer, pre);
     if (out === null || out <= 0) {
       if (hi) break;
       input = Math.ceil(input * 1.5); // swap rejected or dust: try a bigger trade
@@ -112,8 +119,8 @@ export async function solveBySimulation(client: PmAmmClient, r: RungRef, targetY
     }
     if (out >= targetYesRaw) { if (!hi || input < hi.i) hi = { i: input, o: out }; }
     else if (!lo || input > lo.i) lo = { i: input, o: out };
-    if (hi && (hi.o - targetYesRaw) / targetYesRaw < 0.003) break; // within 0.3% over target: good enough
-    const aim = targetYesRaw * 1.0015;
+    if (hi && (hi.o - targetYesRaw) / targetYesRaw < 0.01) break; // within 1% over target: good enough, and far fewer RPC calls
+    const aim = targetYesRaw * 1.004;
     // Output is concave in input (price impact). With a bracket, interpolate; without one, over-scale to jump across.
     input = lo && hi ? Math.ceil(lo.i + ((hi.i - lo.i) * (aim - lo.o)) / (hi.o - lo.o)) : Math.ceil(input * (aim / out) * (out >= targetYesRaw ? 1 : 1.15));
     if (hi && lo && (input <= lo.i || input >= hi.i)) break;
