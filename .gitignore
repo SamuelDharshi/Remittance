@@ -25,3 +25,5 @@ keeper/.*.json
 coverage/
 *.pem
 .DS_Store
+.next-dev/
+.next-*/
