@@ -215,7 +215,7 @@
       }
     ],
     "status": "open",
-    "closesAt": 1797808984
+    "closesAt": 1796725673
   },
   {
     "id": "usdphp-14d-2026-12-08",
@@ -984,5 +984,150 @@
     ],
     "status": "open",
     "closesAt": 1797809182
+  },
+  {
+    "id": "usdbrl-4h-2026-12-08-1796724902",
+    "corridorId": "usdbrl",
+    "label": "Reais your family receives",
+    "tenorDays": 0.16666666666666666,
+    "expiryTs": 1796739307,
+    "createdTs": 1796724902,
+    "spotAtCreation": 5.687583333333333,
+    "forwardAtCreation": 5.687765128234399,
+    "spotObservation": {
+      "price": 5.687583333333333,
+      "conf": 0.0028437916666666668,
+      "publishTime": 1796724903,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "sigma": 0.16,
+    "rateDiff": 0.07,
+    "cap": 0.02,
+    "demo": true,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 5.673364375,
+        "rungNotionalPerUnit": 0.005025125628140614,
+        "market": "BWozguBCy1QMXMSXMZacDMDXrDLuE1Mb6G79SQaZKpzW",
+        "marketId": 80886698272410,
+        "yesMint": "4svP4LBSQbddh2Vo2DsBf9SPeeRgaUx1KseufcaDEkNw",
+        "noMint": "ubH9t2rpg3t3poGggt4fkNbS4wPJ27gTnZ6UpsPQdFd",
+        "seededPriceBps": 2872,
+        "fairDigitalAtCreation": 0.22972141167165938,
+        "seedUsdc": 37.751494561646105
+      },
+      {
+        "index": 1,
+        "strike": 5.644926458333334,
+        "rungNotionalPerUnit": 0.005075884472869552,
+        "market": "B2CwxhWNv1EgcG9oAZcEfMvFfmCzqzSmDANfRZFALBCg",
+        "marketId": 272459259464332,
+        "yesMint": "7zMHRVceYhFvth1PN7eBiqw4MExMDP8yrKsDiyNFj4zc",
+        "noMint": "9PocJWf7xdDfwNC3VWpFEFFRo5YtNzZfyqFcaSfV4o6x",
+        "seededPriceBps": 170,
+        "fairDigitalAtCreation": 0.013568675441809785,
+        "seedUsdc": 2.2298216497222474
+      },
+      {
+        "index": 2,
+        "strike": 5.6164885416666674,
+        "rungNotionalPerUnit": 0.005127416294928855,
+        "market": "48RvNnVyxXWQ52bVzYLY2yCwWGQ4fRhBuHNdx8PhfgWX",
+        "marketId": 135590618000622,
+        "yesMint": "3kZzGNBvSC4R68HzCyUsPydofnyJiC32e7i3N3QUMKzG",
+        "noMint": "HUnLLvQdWFSGYHhehogMevRW6dH3nyTPkJc9ixrqDMCQ",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.0001135764614203505,
+        "seedUsdc": 2
+      },
+      {
+        "index": 3,
+        "strike": 5.588050625,
+        "rungNotionalPerUnit": 0.005179736869367124,
+        "market": "H7C75NkD9BxmD2KMXoHCtABNf1ZP38rZtnHNbwwvzAoE",
+        "marketId": 187998680790189,
+        "yesMint": "DaSJ6ErsLNLg1goXuzQB9G81by966FNZ4AswddxKo444",
+        "noMint": "4BoX5smktrYS22G5M5eVhY56G7J8gpiYnZgGJypbQNkT",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 1.1615789646812757e-7,
+        "seedUsdc": 2
+      }
+    ],
+    "status": "open",
+    "closesAt": 1796737867
+  },
+  {
+    "id": "usdinr-14d-2026-12-08-1796725673",
+    "corridorId": "usdinr",
+    "label": "Rupees your family receives",
+    "tenorDays": 14,
+    "expiryTs": 1797935277,
+    "createdTs": 1796725673,
+    "spotAtCreation": 92.55993466666666,
+    "forwardAtCreation": 92.64869076840182,
+    "spotObservation": {
+      "price": 92.55993466666666,
+      "conf": 0.04627996733333333,
+      "publishTime": 1796725674,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "sigma": 0.05,
+    "rateDiff": 0.025,
+    "cap": 0.03,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 92.21283491166666,
+        "rungNotionalPerUnit": 0.007556675062972307,
+        "market": "GQRVJq1yukZvJq8veaXzKcY1tiQEK9gRTuPdYmeLxfPU",
+        "marketId": 160081146823266,
+        "yesMint": "BzJBT6MB6s4QVFLFFjtMrMQbVk7QyhpdbdadwHbPKRET",
+        "noMint": "FkKxC9EbwHHUZdENJT5oBpkxG5sd2da6jjctJ2iR3SAk",
+        "seededPriceBps": 3960,
+        "fairDigitalAtCreation": 0.3168050469789374,
+        "seedUsdc": 85.11970061037647
+      },
+      {
+        "index": 1,
+        "strike": 91.51863540166667,
+        "rungNotionalPerUnit": 0.007671751332966714,
+        "market": "95mjQ4mVEgHkXhDaAQJntkgLwcyUZrBVZmL4mwHe9n3L",
+        "marketId": 7721703838834,
+        "yesMint": "95FLNgfY8ReE6maaRXuZz6EcVGPzncpW2ThLna6eaRzB",
+        "noMint": "ABRerzzVdN9GdPrqG1cQP9Hkarnr3BGpGLR5zjSV3eed",
+        "seededPriceBps": 1324,
+        "fairDigitalAtCreation": 0.10595219218411545,
+        "seedUsdc": 35
+      },
+      {
+        "index": 2,
+        "strike": 90.82443589166665,
+        "rungNotionalPerUnit": 0.007789476417360275,
+        "market": "PseqPCQhhQuFac48vLmE87d622XLuAuTpBA8W89vbhQ",
+        "marketId": 87570406349037,
+        "yesMint": "7LffFy3YCGrBu1x3qncwcAWCcqvUojJJfv1n4mdMnJwY",
+        "noMint": "Fv6583tp63aEbKJCGR2QoyY3pU8b9XgFr7pK38vwfbzG",
+        "seededPriceBps": 267,
+        "fairDigitalAtCreation": 0.021386693834938908,
+        "seedUsdc": 35
+      },
+      {
+        "index": 3,
+        "strike": 90.13023638166666,
+        "rungNotionalPerUnit": 0.007909932238247208,
+        "market": "DjU599cQCQ1729skJg1p9M38t7fAA3tGWfv6uVZP9eWT",
+        "marketId": 196266942060262,
+        "yesMint": "jba6daxEWwJkXQtStUUkw5dS9cciLHcVead3DawQ2M2",
+        "noMint": "2nSpe9aos1CUN2Fb4zNe2xWaDZ1x6YzSz2Jiphy62A37",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.0024812943566976386,
+        "seedUsdc": 35
+      }
+    ],
+    "status": "open",
+    "closesAt": 1797814317
   }
 ]
