@@ -23,7 +23,7 @@ export function Navbar() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, [path]);
-  if (path === "/world" || path === "/island" || path === "/widget") return null; // the maps and the embed have their own controls
+  if (path === "/world" || path === "/island" || path === "/widget" || path === "/how-it-works") return null; // the maps and the embed have their own controls
   const link = (href: string, text: string) => (
     <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className={`flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 transition-colors hover:text-lock ${path === href ? "font-bold text-lock underline decoration-2 underline-offset-8" : "text-ink"}`}>{text}</Link>
   );
