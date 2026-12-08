@@ -24,21 +24,45 @@
 ---
 
 ## Contents
+- [Overview](#overview)
 - [The problem](#the-problem)
 - [The idea](#the-idea)
 - [How the app flows](#how-the-app-flows)
 - [Sequence diagram](#sequence-diagram)
 - [How a lock is built](#how-a-lock-is-built)
 - [How settlement works](#how-settlement-works)
+- [The contracts](#the-contracts)
+- [Core code](#core-code)
 - [Using the app](#using-the-app)
 - [Screens](#screens)
+- [Flight fare locks](#flight-fare-locks)
 - [Why pm-AMM](#why-pm-amm)
 - [A pm-AMM bug we found and fixed](#a-pm-amm-bug-we-found-and-fixed)
 - [How it could earn](#how-it-could-earn)
 - [On-chain evidence](#on-chain-evidence)
 - [Architecture](#architecture)
+- [API](#api)
+- [Risk rules](#risk-rules)
+- [Tech stack](#tech-stack)
 - [Run it yourself](#run-it-yourself)
 - [What was built when](#what-was-built-when)
+
+---
+
+## Overview
+
+A **remittance** is money sent home, usually by someone working abroad. Remittance, the project, protects the amount that arrives during the days between deciding to send and actually sending.
+
+| | |
+|---|---|
+| **What you enter** | The amount your family must receive |
+| **What you pay** | One small fee, in USDC |
+| **What you get** | A payout in steps if the exchange rate moves against you, up to a cap |
+| **What you keep doing** | Sending money with whoever you already use |
+| **Where it runs** | Solana devnet, on the deployed pm-AMM program |
+| **Wallets** | Your own Phantom or Solflare. The site never holds your keys |
+
+**Who it is for:** workers and students who send fixed amounts home, such as rent, school fees or family support, and cannot send the moment they decide to.
 
 ---
 
@@ -201,11 +225,174 @@ The price you actually pay comes from the live pool, found by simulating the swa
    public log (/api/resolution-log)
 ```
 
-The keeper decides resolution. That is a **trusted operator, not a trustless oracle**.
+The keeper, our operator script, decides resolution, and every price it accepts or rejects is logged.
+
+## The contracts
+
+| Program | Role | Status |
+|---|---|---|
+| **pm-AMM** [`GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`](https://explorer.solana.com/address/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet) | Holds every yes/no market the app trades | **Deployed on devnet** (not written by us). The app runs on this |
+| **rate_lock** [`programs/rate_lock/`](programs/rate_lock) | Our Anchor design: positions, exposure caps, attestations, LP vault | **Source only, not deployed.** The program id in the code is a placeholder |
+
+USDC mint used on devnet: `3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ`
+
+### rate_lock instructions
+
+| Group | Instructions |
+|---|---|
+| Admin | `initialize`, `upsert_corridor`, `set_paused`, `create_product`, `attach_rung` |
+| Buyer | `buy_lock`, `buy_rung`, `unlock_rung`, `unlock`, `claim_rung`, `claim_lock`, `release_position` |
+| Settlement | `submit_attestation`, `dispute_attestation`, `resolve_dispute`, `resolve_product` |
+| Vault | `seed_rung`, `deposit_lp`, `withdraw_lp`, `accrue_all` |
+
+Buying, claiming and unlocking are one transaction per step, because one pm-AMM swap measured about 600k to 750k compute units on devnet.
+
+### Accounts
+
+```rust
+#[account]
+pub struct LockProduct {
+    pub corridor_id: [u8; 16],
+    pub expiry_ts: i64,
+    pub closes_at: i64,
+    pub spot_at_creation: u64,
+    pub cap_bps: u16,
+    pub rung_count: u8,
+    pub rung_markets: [Pubkey; MAX_RUNGS],        // one pm-AMM market per step
+    pub rung_strikes: [u64; MAX_RUNGS],
+    pub rung_notional_per_unit: [u64; MAX_RUNGS],
+    pub status: ProductStatus,
+    pub settlement_price: u64,
+    pub total_notional_sold: u64,
+    pub bump: u8,
+}
+```
+
+### The payout rule
+
+```rust
+/// A rung pays when the settlement price is strictly below its strike.
+pub fn rung_pays(settlement_price: u64, strike: u64) -> bool {
+    settlement_price < strike
+}
+
+pub fn confidence_ok(price: u64, conf: u64) -> bool {
+    price > 0 && (conf as u128) * 10_000 <= (price as u128) * MAX_CONF_BPS  // 0.5%
+}
+
+pub fn jump_ok(price: u64, reference: u64) -> bool {
+    (price.abs_diff(reference) as u128) * 10_000 <= (reference as u128) * MAX_JUMP_BPS  // 10%
+}
+```
+
+### Exposure caps when a lock is opened
+
+Excerpt from `buy_lock_handler`:
+
+```rust
+// exposure = the most this lock can pay
+let mut exposure = 0u64;
+for i in 0..product.rung_count as usize {
+    let rung = math::mul_div(notional, product.rung_notional_per_unit[i], math::ONE as u64)?;
+    exposure = exposure.checked_add(rung).ok_or(LockError::MathOverflow)?;
+}
+corridor.current_exposure = corridor.current_exposure.checked_add(exposure).ok_or(LockError::MathOverflow)?;
+require!(corridor.current_exposure <= corridor.max_corridor_exposure, LockError::CorridorExposureCapReached);
+vault.outstanding_exposure = vault.outstanding_exposure.checked_add(exposure).ok_or(LockError::MathOverflow)?;
+require!(vault.outstanding_exposure <= config.max_total_exposure, LockError::GlobalExposureCapReached);
+```
+
+### Calling pm-AMM from the program
+
+The position account owns the tokens, so it signs the swap (excerpt):
+
+```rust
+let seeds: &[&[u8]] = &[b"position", a.position.product.as_ref(), a.position.owner.as_ref(), &nonce, &bump];
+pm_amm::cpi::swap(
+    CpiContext::new_with_signer(a.pm_amm_program.key(), accounts, &[seeds]),
+    direction,
+    amount_in,
+    min_out,
+)
+```
+
+Check the source with `cargo +stable check` and `cargo +stable test` inside `programs/rate_lock`.
+
+## Core code
+
+These snippets are what the running app uses.
+
+**Building the ladder** (`lib/pricing.ts`). Each step is sized to the extra loss across its band:
+
+```ts
+export function convexRungs(S: number, cap: number, n: number): RungSpec[] {
+  const step = cap / n;
+  return Array.from({ length: n }, (_, i) => {
+    const lo = step * i;
+    const hi = step * (i + 1);
+    return {
+      index: i,
+      lo,
+      hi,
+      strike: S * (1 - (lo + hi) / 2),
+      rungNotionalPerUnit: lossFraction(hi) - lossFraction(lo),
+    };
+  });
+}
+
+export function forward(S: number, rateDiff: number, T: number): number {
+  return S * (1 + rateDiff * T);
+}
+```
+
+**The one comparison that decides every payout:**
+
+```ts
+export function settlementSide(settle: number, strike: number): "yes" | "no" {
+  return settle < strike ? "yes" : "no";
+}
+```
+
+**Refusing a bad price** (`lib/sources/guards.ts`, excerpt):
+
+```ts
+if (obs.conf / obs.price > maxConf) return { ok: false, reason: `confidence too wide` };
+if (o.expiryTs !== undefined && Math.abs(obs.publishTime - o.expiryTs) > maxLag) {
+  return { ok: false, reason: `stale/early print` };
+}
+if (o.prevPrice !== undefined && o.prevPrice > 0 && !o.corroborated) {
+  const jump = Math.abs(obs.price - o.prevPrice) / o.prevPrice;
+  if (jump > maxJump) return { ok: false, reason: `jump without corroboration` };
+}
+```
+
+**Buying, one simulated and signed transaction per step** (`lib/pmamm.ts`, excerpt):
+
+```ts
+for (const ixs of chunks) {
+  const tx = new Transaction().add(...ixs);
+  tx.feePayer = signer;
+  tx.recentBlockhash = (await provider.connection.getLatestBlockhash()).blockhash;
+  const sim = await provider.connection.simulateTransaction(tx);
+  if (sim.value.err) throw new Error(`simulation failed`);
+  signatures.push(await provider.sendAndConfirm(tx, []));
+  onProgress?.(signatures.length, chunks.length);
+}
+```
+
+**Our pm-AMM accrual correction** (`lib/pmamm.ts`):
+
+```ts
+export function accrueReserves(reserveYes: number, reserveNo: number, endTs: number, lastAccrualTs: number, nowSecs: number) {
+  const then = endTs - lastAccrualTs;
+  const k = lastAccrualTs > 0 && then > 0 ? Math.min(1, Math.sqrt(Math.max(endTs - nowSecs, 0) / then)) : 1;
+  return { reserveYes: reserveYes * k, reserveNo: reserveNo * k };
+}
+```
 
 ## Using the app
 
-No sign-up. Connect your own **Phantom or Solflare** wallet on Solana devnet and approve each step; the site never holds your keys. The pm-AMM faucet sends it devnet money. If that faucet has hit its daily cap, a small backup faucet (`/api/faucet`) sends devnet funds from the keeper wallet: once per wallet, 30 wallets a day.
+No sign-up. Connect your own **Phantom or Solflare** wallet on Solana devnet and approve each step; the site never holds your keys. Your wallet needs devnet SOL for fees and devnet USDC to buy. The app asks the pm-AMM faucet for them, but that faucet was offline on 8 December 2026 (`DEPLOYMENT_DISABLED`). A self-hosted copy can use the backup faucet (`/api/faucet`), which sends from the keeper wallet. SOL is also available at https://faucet.solana.com.
 
 1. Press **Connect wallet** (top right), then open **Market** or **World**.
 2. Pick a card marked **Open now**.
@@ -363,6 +550,50 @@ A second 4-hour USD/MXN product was settled on 8 December 2026 at 19.8965 pesos 
 | `tests/` | Unit, adversarial and devnet tests |
 | `docs/` | [VERIFIED.md](docs/VERIFIED.md), [RUNBOOKS.md](docs/RUNBOOKS.md) |
 
+## API
+
+| Method and path | What it does |
+|---|---|
+| `GET /api/products` | Lock products and their steps |
+| `GET /api/corridors` | Currencies, caps, volatility and room for new locks |
+| `GET /api/price` | Current reference rate |
+| `GET /api/quote` | Live quote from the pools |
+| `GET /api/positions` | A wallet's locks |
+| `GET /api/resolution-log` | Every settlement price accepted or rejected |
+| `GET /api/stats` | Markets, locks and claims, team wallets separate |
+| `GET /api/flights/search` | Cheapest fare for any two airports and a date |
+| `POST /api/flights/quote` | Quote for an open fare lock |
+| `/api/v1/quote`, `/api/v1/corridors`, `/api/v1/locks` | Partner API: quotes and reads |
+| `/api/actions/lock/{productId}` | Solana Action |
+
+## Risk rules
+
+Checked when we quote, as shares of the capital behind the locks:
+
+| Rule | Value |
+|---|---|
+| Largest single lock | $5,000 |
+| One free-floating currency | 25% |
+| One managed currency | 10% |
+| All currencies together | 60% |
+| One expiry date | 20% |
+| New sales in 24 hours | 15% |
+| Settlement price confidence band | at most 0.5% |
+| Settlement price timing | within 120 seconds of expiry |
+| Unexplained price jump | at most 10% |
+
+## Tech stack
+
+| Layer | Used |
+|---|---|
+| Chain | Solana devnet, pm-AMM, SPL Token |
+| Programs | Anchor (Rust) source |
+| Web | Next.js 15, React 19, TypeScript, Tailwind CSS 4 |
+| 3D and motion | three.js, react-three-fiber, drei, Motion |
+| Data | Coinbase reference rates (Pyth with a key), Google Flights through SerpApi |
+| Tests | Vitest |
+| Hosting | Vercel |
+
 ## Run it yourself
 
 Needs Node.js 22.
@@ -375,7 +606,7 @@ npm run keeper:create             # products for enabled corridors
 npm run dev                       # http://localhost:3000
 ```
 
-Each ladder costs about 0.1 SOL to create and the pm-AMM faucet gives 0.2 SOL per hour. More devnet SOL: https://faucet.solana.com
+Each ladder costs about 0.1 SOL to create. Devnet SOL: https://faucet.solana.com
 
 **A lock that settles the same day**
 
