@@ -17,6 +17,10 @@ import { keeperClient, nowSecs, CONFIG } from "./_env";
 async function createProduct(corridorId: string, tenorSecs: number, demo: boolean): Promise<LockProduct> {
   const seedArg = process.argv.find((a) => a.startsWith("--seed="));
   const seedBudget = seedArg ? Number(seedArg.slice(7)) : CONFIG.seedBudgetUsdc;
+  // --min=N: smallest deposit per step. Thin far steps make every buy move the price a lot.
+  const minArg = process.argv.find((a) => a.startsWith("--min="));
+  // --replace: open a new lock even if one is fresh, and stop selling the older ones (holders keep theirs)
+  const replace = process.argv.includes("--replace");
   const c = CORRIDORS.find((x) => x.id === corridorId)!;
   const { client } = keeperClient();
   const now = nowSecs();
@@ -25,7 +29,7 @@ async function createProduct(corridorId: string, tenorSecs: number, demo: boolea
   const verdict = checkObservation(obs, { maxLagSecs: 600 });
   if (!verdict.ok) throw new Error(`refusing to create ${corridorId}: spot rejected — ${verdict.reason}`);
 
-  const plan = planProduct(c, obs.price, tenorSecs, now, seedBudget);
+  const plan = planProduct(c, obs.price, tenorSecs, now, seedBudget, minArg ? Number(minArg.slice(6)) : CONFIG.minSeedPerRung);
   console.log(`\n${corridorId} ${tenorSecs / 86400 >= 1 ? tenorSecs / 86400 + "d" : tenorSecs / 3600 + "h"}  spot ${obs.price}  cap ${(plan.cap * 100).toFixed(0)}%  ${plan.n} rungs`);
 
   const rungs: LockProduct["rungs"] = [];
@@ -71,7 +75,12 @@ async function createProduct(corridorId: string, tenorSecs: number, demo: boolea
     status: "open",
     closesAt: closesAtFor(expiryTs, tenorSecs, tenorSecs < 86_400 ? Math.max(900, tenorSecs * 0.1) : 86_400),
   };
-  saveProducts([...loadProducts().filter((p) => p.id !== product.id), product]);
+  // never overwrite an existing product: someone may be holding it
+  if (loadProducts().some((x) => x.id === product.id)) product.id = `${product.id}-${now}`;
+  const older = loadProducts().map((x) =>
+    replace && x.corridorId === corridorId && !x.demo && x.status !== "resolved" && Math.round(x.tenorDays) === Math.round(product.tenorDays) ? { ...x, closesAt: Math.min(x.closesAt, now) } : x,
+  );
+  saveProducts([...older, product]);
   console.log(`  → saved ${product.id}  (expires ${new Date(expiryTs * 1000).toISOString()}, min lock ${formatQuote(c, c.minDelivered)})`);
   return product;
 }
@@ -93,7 +102,7 @@ async function main() {
     for (const d of only14 ? c.tenorsDays.filter((t) => t === Number(only14.slice(8))) : c.tenorsDays) {
       // skip if there's already an open product of this corridor+tenor expiring later than the tenor/2 mark (roll when it nears expiry)
       const live = existing.find((p) => p.corridorId === c.id && !p.demo && Math.round(p.tenorDays) === d && p.status !== "resolved" && p.closesAt > nowSecs() + d * 86_400 * 0.25);
-      if (live) {
+      if (live && !args.includes("--replace")) {
         console.log(`${c.id} ${d}d: ${live.id} is still fresh, skipping`);
         continue;
       }
