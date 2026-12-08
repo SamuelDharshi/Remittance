@@ -55,7 +55,7 @@ export function WalletButton({ className = "" }: { className?: string }) {
         <Wallet size={15} aria-hidden /><span className="mono max-sm:hidden">{addr.slice(0, 4)}…{addr.slice(-4)}</span><ChevronDown size={13} aria-hidden />
       </button>
       {open && (
-        <div role="dialog" aria-label="Wallet" className="absolute right-0 top-full z-[70] mt-2 w-[min(18rem,calc(100vw-2rem))] space-y-2 rounded-[18px] border border-ink/10 bg-surface p-4 text-left font-sans text-sm font-normal text-ink shadow-2xl">
+        <div role="dialog" aria-label="Wallet" className="absolute right-0 top-full z-[70] mt-2 w-[min(18rem,calc(100vw-2rem))] space-y-2 rounded-xl border border-ink/10 bg-surface p-4 text-left font-sans text-sm font-normal text-ink shadow-2xl">
           <div className="label">Wallet in this browser</div>
           <a className="mono inline-flex min-h-11 items-center gap-1.5 text-xs underline underline-offset-2" target="_blank" rel="noreferrer" href={solscanAcct(addr)}>{addr.slice(0, 8)}…{addr.slice(-8)} <ExternalLink size={12} aria-hidden /><span className="sr-only">on Solscan devnet</span></a>
           <dl className="grid grid-cols-2 gap-2">

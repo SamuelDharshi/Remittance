@@ -1,14 +1,14 @@
 // "Golden-hour harbour": the 3D art colours. UI chrome uses the CSS tokens, not these.
 export const ART = {
-  ink: "#0E1B2C", paper: "#F6F1E8", coralDeep: "#C2431F", coral: "#F26B3A", teal: "#0F6E6E", sea: "#1C8C8C", gold: "#F2B134", mint: "#BFE8D4",
-  sand: "#F0CF96", rock: "#B07F5C", wood: "#8A5A3B",
+  ink: "#0B1220", paper: "#F6F8FB", coralDeep: "#1D4ED8", coral: "#3B82F6", teal: "#0F766E", sea: "#2563EB", gold: "#F59E0B", mint: "#E0EBFF",
+  sand: "#E6D9BC", rock: "#8B93A5", wood: "#8A5A3B",
 };
 
 export const SKY = {
   day: {
-    top: "#8fd0cc", bottom: "#ffd9a6", fog: "#f4d2a9",
-    sun: "#ffcb8c", sunPower: 2.3, fillSky: "#cfe8ff", fillGround: "#c49070", fill: 1.35, bounce: 0.55,
-    deep: "#136f7c", shallow: "#46c1ad", foam: "#fff5df", glint: "#ffd27a",
+    top: "#a9c8f2", bottom: "#eef4fc", fog: "#dde8f7",
+    sun: "#fff4e2", sunPower: 2.0, fillSky: "#dbeafe", fillGround: "#a8a49a", fill: 1.35, bounce: 0.55,
+    deep: "#1e4f8f", shallow: "#5b9bd8", foam: "#ffffff", glint: "#e0efff",
   },
   night: {
     top: "#0e1b2c", bottom: "#20455c", fog: "#152c44",

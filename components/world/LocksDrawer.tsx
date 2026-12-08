@@ -24,7 +24,7 @@ export function LocksDrawer({ city, onClose, onLocked, onPreview }: { city: Plac
   const rows = feed.rows.filter((r) => MARKETS[city].includes(r.id));
   const soon = !!corridor && !corridor.enabled;
   return (
-    <motion.aside role="dialog" aria-label={`${name} market`} initial={{ x: "110%" }} animate={{ x: 0 }} exit={{ x: "110%" }} transition={{ type: "spring", stiffness: 220, damping: 28 }} className="absolute bottom-3 right-3 top-3 z-40 flex w-[min(420px,calc(100%-1.5rem))] touch-auto flex-col rounded-[20px] border border-ink/10 bg-surface text-ink shadow-2xl">
+    <motion.aside role="dialog" aria-label={`${name} market`} initial={{ x: "110%" }} animate={{ x: 0 }} exit={{ x: "110%" }} transition={{ type: "spring", stiffness: 220, damping: 28 }} className="absolute bottom-3 right-3 top-3 z-40 flex w-[min(420px,calc(100%-1.5rem))] touch-auto flex-col rounded-xl border border-ink/10 bg-surface text-ink shadow-2xl">
       <header className="flex items-start justify-between gap-3 p-5 pb-2">
         <div className="min-w-0">
           <h2 className="flex items-center gap-2 text-2xl"><Flag id={city} className="h-5 w-7 shrink-0" />{name}</h2>

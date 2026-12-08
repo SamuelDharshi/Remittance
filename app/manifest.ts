@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Guarantee what arrives. Runs on Solana devnet.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f6f1e8",
-    theme_color: "#f6f1e8",
+    background_color: "#f6f8fb",
+    theme_color: "#f6f8fb",
     icons: [
       { src: "/pwa-icon/192", sizes: "192x192", type: "image/png" },
       { src: "/pwa-icon/512", sizes: "512x512", type: "image/png" },

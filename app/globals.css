@@ -5,42 +5,42 @@
   --font-sans: var(--f-sub), system-ui, sans-serif;
   --font-sub: var(--f-sub), system-ui, sans-serif;
   --font-title: var(--f-title), system-ui, sans-serif;
-  --font-hero: var(--f-hero), Georgia, serif;
+  --font-hero: var(--f-title), system-ui, sans-serif;
   --font-mono: var(--f-num), ui-monospace, monospace;
 
-  /* "golden-hour harbour". Contrast noted against paper (#f6f1e8) unless said otherwise. */
-  --color-ink: #0e1b2c;       /* 15.4 */
-  --color-paper: #f6f1e8;
-  --color-surface: #fffcf6;
-  --color-coral: #c2431f;     /* 4.5 as text; 5.1 with white on it */
-  --color-coral-bright: #f26b3a; /* decoration only (5.7 on ink) */
-  --color-teal: #0f6e6e;      /* 5.4 */
-  --color-sea: #1c8c8c;       /* decoration only */
-  --color-gold: #f2b134;      /* decoration only (9.2 on ink) */
-  --color-mint: #bfe8d4;
-  --color-horizon: #fbd9b4;
-  --color-muted: #46546a;     /* 6.8 */
+  /* clean fintech: cool neutrals, one blue for actions, green for good news */
+  --color-ink: #0b1220;
+  --color-paper: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-coral: #1d4ed8;
+  --color-coral-bright: #3b82f6;
+  --color-teal: #0f766e;
+  --color-sea: #2563eb;
+  --color-gold: #f59e0b;
+  --color-mint: #e0ebff;
+  --color-horizon: #e9f0fb;
+  --color-muted: #52607a;
 
   /* older names, still used across the app and the 3D world folders */
-  --color-sand: #f6f1e8;
-  --color-terra: #c2431f;
-  --color-olive: #0f6e6e;
-  --color-clay: #0f6e6e;
-  --color-sky: #bfe8d4;
-  --color-lock: #c2431f;
-  --color-lock-deep: #a83817; /* coral text on tinted fills: 5.4 */
-  --color-lock-bright: #f26b3a;
-  --color-lock-soft: #fce6dc;
+  --color-sand: #f6f8fb;
+  --color-terra: #1d4ed8;
+  --color-olive: #0f766e;
+  --color-clay: #1e40af;
+  --color-sky: #e0ebff;
+  --color-lock: #1d4ed8;
+  --color-lock-deep: #1e40af;
+  --color-lock-bright: #3b82f6;
+  --color-lock-soft: #e8effd;
 
-  --color-moss: #0a5757;
-  --color-moss-soft: #bfe8d4;
+  --color-moss: #047857;
+  --color-moss-soft: #d1fae5;
   --color-warn: #7a4a05;
   --color-warn-soft: #fcebc4;
   --color-danger: #9b1c1c;
   --color-danger-soft: #f9ddd9;
 
-  --shadow-card: 0 1px 2px rgb(14 27 44 / 0.06), 0 10px 30px -12px rgb(14 27 44 / 0.18);
-  --shadow-lift: 0 22px 44px -18px rgb(14 27 44 / 0.34);
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.05), 0 1px 3px rgb(11 18 32 / 0.08);
+  --shadow-lift: 0 12px 28px -14px rgb(11 18 32 / 0.28);
 }
 
 @layer base {
@@ -48,34 +48,32 @@
   body {
     color: var(--color-ink); font-family: var(--font-sans); font-variant-numeric: tabular-nums;
     background-color: var(--color-paper);
-    background-image: radial-gradient(70rem 40rem at 100% 0%, rgb(242 177 52 / 0.16), transparent 60%), radial-gradient(60rem 40rem at 0% 100%, rgb(191 232 212 / 0.35), transparent 60%);
-    background-attachment: fixed;
   }
-  h1, h2, h3 { font-family: var(--font-title); font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
-  h1[style*="--font-hero"] { font-weight: 400; }
+  h1, h2, h3 { font-family: var(--font-title); font-weight: 650; letter-spacing: -0.022em; text-wrap: balance; }
+  .font-hero { font-weight: 700 !important; letter-spacing: -0.035em; }
   button, summary, input[type="range"] { cursor: pointer; }
   button:disabled { cursor: default; }
   :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 2px; }
 }
 
-@utility card { @apply rounded-[20px] bg-surface border border-ink/10 shadow-card p-5; }
+@utility card { @apply rounded-xl bg-surface border border-ink/10 shadow-card p-5; }
 /* hover lift: only transform and the opacity of a pre-drawn shadow are animated */
 @utility lift {
   position: relative;
   transition: transform 0.22s ease-out;
   &::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow-lift); opacity: 0; transition: opacity 0.22s ease-out; pointer-events: none; }
-  &:hover { transform: translateY(-3px); }
+  &:hover { transform: translateY(-2px); }
   &:hover::after, &:focus-within::after { opacity: 1; }
 }
-@utility btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-lock text-white transition-transform duration-200 hover:-translate-y-px hover:brightness-110 active:translate-y-0 active:scale-[0.98] disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100; }
-@utility btn-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold border border-ink/20 bg-surface transition-transform duration-200 hover:-translate-y-px hover:bg-white active:translate-y-0 active:scale-[0.98] disabled:opacity-60; }
-@utility input { @apply w-full min-h-11 rounded-2xl border border-ink/25 bg-white px-3 py-3 text-base focus:border-teal; }
+@utility btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold bg-lock text-white transition-transform duration-200 hover:-translate-y-px hover:brightness-110 active:translate-y-0 active:scale-[0.98] disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100; }
+@utility btn-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold border border-ink/20 bg-surface transition-transform duration-200 hover:-translate-y-px hover:bg-white active:translate-y-0 active:scale-[0.98] disabled:opacity-60; }
+@utility input { @apply w-full min-h-11 rounded-lg border border-ink/20 bg-white px-3 py-3 text-base focus:border-teal; }
 @utility label { @apply text-xs font-semibold uppercase tracking-wide text-teal; }
 @utility mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 @utility subtitle { @apply text-base text-muted sm:text-lg; font-family: var(--font-sub); }
 @utility page { @apply mx-auto w-full max-w-3xl px-4 pt-32 pb-16; }
 @utility skeleton { @apply animate-pulse rounded-xl bg-ink/[0.07]; }
-@utility icon-chip { @apply grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-mint text-moss; }
+@utility icon-chip { @apply grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-mint text-moss; }
 
 @keyframes bob { 50% { transform: translateY(-6px); } }
 .bob { animation: bob 3s ease-in-out infinite; }

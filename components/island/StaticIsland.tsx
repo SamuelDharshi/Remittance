@@ -24,5 +24,5 @@ export function IslandArt({ show = ["demo", "airport", "agent", "money"], classN
 }
 
 export function Vignette({ show }: { show: string[] }) {
-  return <div className="flex justify-center rounded-[20px] border border-ink/10 bg-sky"><IslandArt show={show} className="h-32 w-full max-w-sm" /></div>;
+  return <div className="flex justify-center rounded-xl border border-ink/10 bg-sky"><IslandArt show={show} className="h-32 w-full max-w-sm" /></div>;
 }

@@ -21,7 +21,7 @@ const ICON = { airport: Plane, money: Home, demo: Timer };
 const HOME_VIEW: Cam = { x: 0, z: -0.6, zoom: 38 };
 const NAV = [["/market", "Market"], ["/positions", "My locks"], ["/how-it-works", "How it works"], ["/stats", "Stats"], ["/about", "About"], ["/world", "World"], ["/", "Home"]] as const;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const card = "rounded-[20px] border border-ink/10 bg-surface shadow-xl";
+const card = "rounded-xl border border-ink/10 bg-surface shadow-xl";
 
 function Panel({ d, onClose, onLocked }: { d: DistrictId; onClose: () => void; onLocked: () => void }) {
   const { data, error } = useCatalogue();
@@ -30,7 +30,7 @@ function Panel({ d, onClose, onLocked }: { d: DistrictId; onClose: () => void; o
   const p = list.find((x) => x.productId === id) ?? list[0];
   return (
     <motion.aside role="dialog" aria-label={DISTRICTS[d].title} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }} transition={{ type: "spring", stiffness: 240, damping: 28 }}
-      className="fixed inset-x-0 bottom-0 z-40 flex max-h-[82dvh] flex-col rounded-t-[20px] border border-ink/10 bg-surface shadow-2xl md:inset-x-auto md:bottom-4 md:right-4 md:top-10 md:max-h-none md:w-[420px] md:rounded-[20px]">
+      className="fixed inset-x-0 bottom-0 z-40 flex max-h-[82dvh] flex-col rounded-t-[20px] border border-ink/10 bg-surface shadow-2xl md:inset-x-auto md:bottom-4 md:right-4 md:top-10 md:max-h-none md:w-[420px] md:rounded-xl">
       <header className="flex items-start justify-between gap-3 p-5 pb-3">
         <div><h2 className="text-2xl">{DISTRICTS[d].title}</h2><p className="mt-1 text-sm">{DISTRICTS[d].blurb}</p></div>
         <button aria-label="Close panel" onClick={onClose} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl hover:bg-ink/5"><X size={18} /></button>

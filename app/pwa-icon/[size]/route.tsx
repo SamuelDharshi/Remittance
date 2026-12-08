@@ -12,7 +12,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ size: s
   const inner = Math.round(size * 0.62);
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center", justifyContent: "center", background: "#f6f1e8" }}>
+      <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center", justifyContent: "center", background: "#f6f8fb" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img alt="" width={inner} height={inner} src={`data:image/svg+xml;base64,${svg.toString("base64")}`} />
       </div>
