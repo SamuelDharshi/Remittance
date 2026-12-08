@@ -5398,3 +5398,80 @@
             "name": "winning_side",
             "type": "u8"
           },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "name",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "initial_price_bps",
+            "type": "u16"
+          },
+          {
+            "name": "group",
+            "type": "pubkey"
+          },
+          {
+            "name": "unclaimed_excess_yes",
+            "type": "u64"
+          },
+          {
+            "name": "unclaimed_excess_no",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Side",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Yes"
+          },
+          {
+            "name": "No"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SwapDirection",
+      "docs": [
+        "Direction of a swap. Six combinations covering all USDC/YES/NO pairs."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "UsdcToYes"
+          },
+          {
+            "name": "UsdcToNo"
+          },
+          {
+            "name": "YesToUsdc"
+          },
+          {
+            "name": "NoToUsdc"
+          },
+          {
+            "name": "YesToNo"
+          },
+          {
+            "name": "NoToYes"
+          }
+        ]
+      }
+    }
+  ]
+}
