@@ -296,7 +296,16 @@ A real lock was bought on devnet on 7 December 2026 (4-hour USD/MXN demo product
 | 3 | [D3CwZ4wR…4o8x](https://solscan.io/account/D3CwZ4wRJv2FS3oBK1aeMHghhPPnPRVwVButJh9T4o8x?cluster=devnet) | [32mDjn8U…](https://solscan.io/tx/32mDjn8UdfKGAYV8abEGGE6gguRaU4GTRJfaWwPZ8aC4eMhRJM9gWJoWo4HM5REBYe5aWAnEXrJYdUoPkjauCr7v?cluster=devnet) |
 | 4 | [Cv3mEUzD…phHG](https://solscan.io/account/Cv3mEUzD8ZjXB4Y8ET63mi7y3JptZaqudNVjzpRzphHG?cluster=devnet) | [HkN1UF9x…](https://solscan.io/tx/HkN1UF9xfvwx1NXNW558NWy5RWrhCyX9mEs5b7sY7jBsBjZ1orTky8C3XGhfUDdw95ZyPy5xJqnpkoDmKRTkfuB?cluster=devnet) |
 
-That buy came from the team's own test wallet. **That demo product was not settled:** the watcher stopped before expiry, so no payout has been demonstrated yet.
+That buy came from the team's own test wallet. That product was not settled: the watcher stopped before expiry, and the late price was rejected by the lag guard.
+
+A second 4-hour USD/MXN product was settled on 8 December 2026 at 19.8965 pesos per dollar (Coinbase rates). The peso did not cross any of the four levels, so every step resolved "no" and nothing was owed. The claim step ran for all four. **No payout has been demonstrated yet.**
+
+| Step | Level | Resolve transaction | Claim transaction |
+|---|---|---|---|
+| 1 | 19.8021 | [XiJ4mqys…](https://solscan.io/tx/XiJ4mqys7rBWmn6Sc8hSJkNxwoaHRQW5fq7peS33UJW5asKffdYwQn9L8R3foQz4me2iks86sPZbjXN4iksgZMd?cluster=devnet) | [3pYzTZ92…](https://solscan.io/tx/3pYzTZ922PJYVvpNCtcsfveVXx5mgFadzdqdvTvBiGEU64YhJb3sSzrQ6WCvv5YrYqQV7BrMMVCnVYQERrEq2MMn?cluster=devnet) |
+| 2 | 19.7525 | [3VbNKCXe…](https://solscan.io/tx/3VbNKCXeWmhdkgdFLWkpYHrpjiJG6PNT6FTY6wD6U6D83B5jJ9T8GTdhv573u7kBuQ3555A4eiEAudJCYDeT7ZBK?cluster=devnet) | [5fX6Dhob…](https://solscan.io/tx/5fX6DhoBqcbiHcvuoeLgsvRa6QiepZeFnGBzFvoiU4QMccM7XqhKBq78auS9aabpWyxYe2qu3LRDPn48AU8rM5Cq?cluster=devnet) |
+| 3 | 19.7029 | [5YMX7ybZ…](https://solscan.io/tx/5YMX7ybZKUQ6VQhFveJZncFzyFYKH77UNB5zC3HGJRDiHJUXDSjgU6xPrmeCn7XtinTRxDZMqyadkPEzcDxmwGyo?cluster=devnet) | [42LrmTDp…](https://solscan.io/tx/42LrmTDp1iciwrN6FqKjK1WRqcQQANxgmWa8VTQ4cPwN1e5EnMTFcEBrB2bogBLocaVWhoQJeCUeXmYL85vpCUTQ?cluster=devnet) |
+| 4 | 19.6534 | [4ZfN5oVd…](https://solscan.io/tx/4ZfN5oVdPBbP7XSp7zCTfgMF3xdLQtQRbec8qvajJ7jZsbW38k5kBR3hkrKj1PJBaLzBa2zWbqMAinJbqWSY1vSX?cluster=devnet) | [4WV2Gkfy…](https://solscan.io/tx/4WV2Gkfyjrz34crMEERjo3ZMvrMZszy43VaXu1LuxV5QEEt55juSwRFNveE6jhXBpuiQvU5gBvvmThWFzuJi9nbD?cluster=devnet) |
 
 ## Architecture
 
