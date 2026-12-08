@@ -232,9 +232,11 @@ The keeper, our operator script, decides resolution, and every price it accepts 
 | Program | Role | Status |
 |---|---|---|
 | **pm-AMM** [`GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`](https://explorer.solana.com/address/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet) | Holds every yes/no market the app trades | **Deployed on devnet** (not written by us). The app runs on this |
-| **rate_lock** [`programs/rate_lock/`](programs/rate_lock) | Our Anchor design: positions, exposure caps, attestations, LP vault | **Builds for Solana, not deployed yet** |
+| **rate_lock** [`EuAVe3pYgSMQj3tHzWL6MpB5aD79c4JUb5GPvuGCiBT4`](https://explorer.solana.com/address/EuAVe3pYgSMQj3tHzWL6MpB5aD79c4JUb5GPvuGCiBT4?cluster=devnet), source in [`programs/rate_lock/`](programs/rate_lock) | Our Anchor design: positions, exposure caps, attestations, LP vault | **Deployed and initialised on devnet.** The web app does not call it yet |
 
 USDC mint used on devnet: `3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ`
+
+On 9 December 2026: [deploy transaction](https://explorer.solana.com/tx/5XcqqoeqBVA3ar4zfUsZDwYxA6qTbKEsNLynQ8wTTrL4S5B6BYuL2m9DYkaKQ9zgKCL62p9CpeFkFwHVAe84rgW1?cluster=devnet), [initialize transaction](https://explorer.solana.com/tx/4g81wMZHdUKiq15dw44KBVnxo9rtXbiL6NcrhYgprPzqVmtu7mpHxpYhBoMXmcvrAUikFTiNA1s98qGaUF1V1p4?cluster=devnet). Only `initialize` has been run so far.
 
 ### rate_lock instructions
 
@@ -558,7 +560,7 @@ A Chennai to Dubai fare lock was also bought by the team wallet on the same day,
 | `lib/` | Pricing, quote, risk, pm-AMM wrapper, rate sources |
 | `config/` | Corridors, limits, event calendar |
 | `keeper/` | Operator scripts |
-| `programs/rate_lock/` | Anchor program source (not deployed) |
+| `programs/rate_lock/` | Anchor program (deployed on devnet, not used by the app yet) |
 | `tests/` | Unit, adversarial and devnet tests |
 | `docs/` | [VERIFIED.md](docs/VERIFIED.md), [RUNBOOKS.md](docs/RUNBOOKS.md) |
 

@@ -1,6 +1,6 @@
 //! rate_lock: PRD §8 (position object, caps, attestations) and §9 (underwriting vault).
 //!
-//! Builds for SBF. Not yet deployed and never run against pm-AMM. Do not trust it with anything.
+//! Deployed and initialised on devnet. Its pm-AMM calls have never been run. Do not trust it with anything of value.
 //!
 //! Where it departs from the PRD, and why:
 //!  * `buy_lock` opens the position and reserves exposure; each rung is bought by its own `buy_rung`. One pm-AMM swap
@@ -22,7 +22,7 @@ pub use instructions::*;
 
 declare_program!(pm_amm);
 
-// id reserved for devnet
+// devnet program id
 declare_id!("EuAVe3pYgSMQj3tHzWL6MpB5aD79c4JUb5GPvuGCiBT4");
 
 #[program]

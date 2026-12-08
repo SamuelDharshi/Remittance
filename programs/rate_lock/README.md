@@ -1,6 +1,6 @@
 # rate_lock (Phase B/C source)
 
-**Not deployed yet.** It builds for Solana (`cargo-build-sbf`, Solana tools 4.3.2, 9 December 2026). No IDL is generated and it has never been run against pm-AMM or any chain. Do not use it with anything of value.
+**Deployed on devnet** on 9 December 2026 as [`EuAVe3pYgSMQj3tHzWL6MpB5aD79c4JUb5GPvuGCiBT4`](https://explorer.solana.com/address/EuAVe3pYgSMQj3tHzWL6MpB5aD79c4JUb5GPvuGCiBT4?cluster=devnet), built with `cargo-build-sbf` (Solana tools 4.3.2). Only `initialize` has been run. The other instructions, including the pm-AMM calls, have never been exercised on-chain, no IDL is generated, and the web app does not use this program. Do not use it with anything of value.
 
 ## What was checked
 Only the host compiler, from this folder:
@@ -14,7 +14,7 @@ Result on 2026-12-08 (rustc 1.94 stable, anchor-lang/anchor-spl 1.2.2): `check` 
 
 A host build says nothing about stack frame limits, compute units, transaction size, account validation at run time, or whether the pm-AMM calls succeed.
 
-`idls/pm_amm.json` is copied from `@pm-amm/sdk@0.2.0`. The program id in `src/lib.rs` is reserved for devnet.
+`idls/pm_amm.json` is copied from `@pm-amm/sdk@0.2.0`. Deploy: [transaction](https://explorer.solana.com/tx/5XcqqoeqBVA3ar4zfUsZDwYxA6qTbKEsNLynQ8wTTrL4S5B6BYuL2m9DYkaKQ9zgKCL62p9CpeFkFwHVAe84rgW1?cluster=devnet). Initialise (`npx tsx keeper/init-program.ts`): [transaction](https://explorer.solana.com/tx/4g81wMZHdUKiq15dw44KBVnxo9rtXbiL6NcrhYgprPzqVmtu7mpHxpYhBoMXmcvrAUikFTiNA1s98qGaUF1V1p4?cluster=devnet).
 
 ## Instructions
 `initialize`, `upsert_corridor`, `set_paused`, `create_product`, `attach_rung`, `seed_rung`, `submit_attestation`, `dispute_attestation`, `resolve_dispute`, `resolve_product`, `buy_lock`, `buy_rung`, `unlock_rung`, `unlock`, `claim_rung`, `claim_lock`, `release_position`, `deposit_lp`, `withdraw_lp`, `accrue_all`.
