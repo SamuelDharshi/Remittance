@@ -199,7 +199,7 @@ The keeper decides resolution. That is a **trusted operator, not a trustless ora
 
 ## Using the app
 
-No wallet extension and no sign-up. Your browser creates a **burner wallet** and the pm-AMM faucet funds it with test money.
+No wallet extension and no sign-up. Your browser creates a **burner wallet** and the pm-AMM faucet funds it with devnet money. If that faucet has hit its daily cap, a small backup faucet (`/api/faucet`) sends devnet funds from the keeper wallet: once per wallet, 30 wallets a day.
 
 1. Open the app and press **Open market**, or **Explore the world**.
 2. Pick a card marked **Open now**.

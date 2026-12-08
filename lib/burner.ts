@@ -2,7 +2,7 @@
 // DEVNET ONLY. Built on the pm-AMM burner kit (lib/burnerKit.ts).
 import { Connection, PublicKey } from "@solana/web3.js";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
-import { createBurnerClient, ensureFunded, exportBurner, fundBurner, getBalances, importBurner, loadOrCreateBurner, resetBurner } from "./burnerKit";
+import { createBurnerClient, exportBurner, fundBurner, getBalances, importBurner, loadOrCreateBurner, resetBurner, type FundResult } from "./burnerKit";
 import { buyLockTx } from "./pmamm";
 import { settlementSide } from "./pricing";
 import { CONFIG } from "@/config";
@@ -18,14 +18,32 @@ export const exportKey = () => exportBurner(KEY);
 export const importKey = (secret: string) => importBurner(secret, KEY);
 export const newWallet = () => resetBurner(KEY);
 export const balances = () => getBalances(conn(), keypair().publicKey);
-export const requestFunds = () => fundBurner(conn(), keypair().publicKey);
+/** The pm-AMM faucet first; if it refuses (it has a daily cap), our own small backup faucet. */
+export async function requestFunds(): Promise<FundResult> {
+  const c = conn(), kp = keypair();
+  const first = await fundBurner(c, kp.publicKey);
+  if (first.funded) return first;
+  try {
+    const res = await fetch("/api/faucet", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: kp.publicKey.toBase58() }) });
+    const j = await res.json();
+    if (!res.ok) return { funded: false, reason: j.error ?? first.reason };
+    return { funded: true, signature: j.signature, usdc: j.usdc, sol: j.sol };
+  } catch {
+    return first;
+  }
+}
 
 /** Buy: fund if low, then one swap per rung (one transaction each, see lib/pmamm.ts). */
 export async function buyWithBurner(p: P, q: Quote, onStatus: (s: string) => void): Promise<{ signatures: string[] }> {
   const c = conn(), kp = keypair();
   onStatus("Funding your wallet…");
-  const { balances: b, fund } = await ensureFunded(c, kp.publicKey);
-  if (b.usdc < q.premiumUsd || b.sol < 0.01) throw new Error(fund && !fund.funded ? `Not enough test funds. Faucet: ${fund.reason}` : "Not enough test funds in this wallet.");
+  let b = await getBalances(c, kp.publicKey);
+  let fund: FundResult | null = null;
+  if (b.sol < 0.01 || b.usdc < q.premiumUsd) {
+    fund = await requestFunds();
+    if (fund.funded) b = await getBalances(c, kp.publicKey);
+  }
+  if (b.usdc < q.premiumUsd || b.sol < 0.01) throw new Error(fund && !fund.funded ? `Not enough funds. Faucet: ${fund.reason}` : "Not enough funds in this wallet.");
   const res = await buyLockTx(
     createBurnerClient(c, kp),
     q.rungs.map((r) => ({ market: new PublicKey(p.rungs[r.index].market), yesMint: new PublicKey(p.rungs[r.index].yesMint), noMint: new PublicKey(p.rungs[r.index].noMint), usdcInRaw: r.usdcInRaw, minOutRaw: r.minOutRaw })),
