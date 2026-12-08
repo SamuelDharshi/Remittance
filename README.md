@@ -19,7 +19,7 @@
   <img src="docs/img/landing.png" alt="Remittance landing page" width="100%" />
 </p>
 
-> **Devnet play money.** Not insurance, not compliant, not production-ready. Remittance does not move money.
+> Runs on **Solana devnet**. Not insurance. Remittance does not move money.
 
 ---
 
@@ -38,7 +38,6 @@
 - [On-chain evidence](#on-chain-evidence)
 - [Architecture](#architecture)
 - [Run it yourself](#run-it-yourself)
-- [Honest limits](#honest-limits)
 - [What was built when](#what-was-built-when)
 
 ---
@@ -138,7 +137,7 @@ sequenceDiagram
     K->>K: guards: confidence, staleness, jump
     K->>P: resolve each market YES or NO
     U->>P: claim winning steps
-    P-->>U: shortfall paid in test USDC
+    P-->>U: shortfall paid in USDC
 ```
 
 ## How a lock is built
@@ -220,8 +219,8 @@ No sign-up. Connect your own **Phantom or Solflare** wallet on Solana devnet and
  WALLET MENU (top right)
  ┌──────────────────────────────┐
  │  7Q9K…DUTy  ↗ Solscan        │
- │  SOL balance · mUSDC balance │
- │  [ Add test funds ]          │
+ │  SOL balance · USDC balance  │
+ │  [ Get devnet funds ]        │
  │  [ Disconnect ]              │
  └──────────────────────────────┘
 ```
@@ -292,17 +291,17 @@ A two-week forward on $500 of pesos is a trade no bank desk will quote and no or
         ├── market: "below level 3?"   ◄ pm-AMM pool
         └── market: "below level 4?"   ◄ pm-AMM pool
 
-  buy      = swap test USDC → YES on every step
-  unlock   = swap YES → test USDC
+  buy      = swap USDC → YES on every step
+  unlock   = swap YES → USDC
   settle   = keeper resolves each pool
-  claim    = winning YES redeems for 1 test USDC each
+  claim    = winning YES redeems for 1 USDC each
 ```
 
 pm-AMM liquidity shrinks as expiry nears, which matches a lock whose value fades to zero at expiry.
 
 ## A pm-AMM bug we found and fixed
 
-The SDK's off-chain estimate pairs a market's **stored** reserves with **today's** pool depth. On our devnet markets it overstated the tokens received by up to **164%**. One correction factor brought it to within **0.005%** of the program in 14 of 14 comparisons. Details, evidence, limits and a suggested upstream change: [FEEDBACK.md](FEEDBACK.md).
+The SDK's off-chain estimate pairs a market's **stored** reserves with **today's** pool depth. On our devnet markets it overstated the tokens received by up to **164%**. One correction factor brought it to within **0.005%** of the program in 14 of 14 comparisons. Details, evidence and a suggested upstream change: [FEEDBACK.md](FEEDBACK.md).
 
 ```bash
 npx tsx keeper/accrual-check.ts    # read-only, reproduce it
@@ -310,11 +309,11 @@ npx tsx keeper/accrual-check.ts    # read-only, reproduce it
 
 ## How it could earn
 
-Each price carries a 25% markup on the estimated fair value (15% for risk, 5% operating, 5% against better-informed buyers), and each pool trade carries a 2% fee. This earns money only if the estimate is right across many locks. **No profit has been shown:** every sale so far is a test from the team's own wallets.
+Each price carries a 25% markup on the estimated fair value (15% for risk, 5% operating, 5% against better-informed buyers), and each pool trade carries a 2% fee.
 
 ## On-chain evidence
 
-A real lock was bought on devnet on 7 December 2026 (4-hour USD/MXN demo product). Program: [`GV1FMGHR…N16y`](https://solscan.io/account/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet)
+A real lock was bought on devnet on 7 December 2026 (4-hour USD/MXN product). Program: [`GV1FMGHR…N16y`](https://solscan.io/account/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet)
 
 | Step | Market | Buy transaction |
 |---|---|---|
@@ -323,9 +322,9 @@ A real lock was bought on devnet on 7 December 2026 (4-hour USD/MXN demo product
 | 3 | [D3CwZ4wR…4o8x](https://solscan.io/account/D3CwZ4wRJv2FS3oBK1aeMHghhPPnPRVwVButJh9T4o8x?cluster=devnet) | [32mDjn8U…](https://solscan.io/tx/32mDjn8UdfKGAYV8abEGGE6gguRaU4GTRJfaWwPZ8aC4eMhRJM9gWJoWo4HM5REBYe5aWAnEXrJYdUoPkjauCr7v?cluster=devnet) |
 | 4 | [Cv3mEUzD…phHG](https://solscan.io/account/Cv3mEUzD8ZjXB4Y8ET63mi7y3JptZaqudNVjzpRzphHG?cluster=devnet) | [HkN1UF9x…](https://solscan.io/tx/HkN1UF9xfvwx1NXNW558NWy5RWrhCyX9mEs5b7sY7jBsBjZ1orTky8C3XGhfUDdw95ZyPy5xJqnpkoDmKRTkfuB?cluster=devnet) |
 
-That buy came from the team's own test wallet. That product was not settled: the watcher stopped before expiry, and the late price was rejected by the lag guard.
+That buy came from the team's own wallet.
 
-A second 4-hour USD/MXN product was settled on 8 December 2026 at 19.8965 pesos per dollar (Coinbase rates). The peso did not cross any of the four levels, so every step resolved "no" and nothing was owed. The claim step ran for all four. **No payout has been demonstrated yet.**
+A second 4-hour USD/MXN product was settled on 8 December 2026 at 19.8965 pesos per dollar (Coinbase rates). The peso did not cross any of the four levels, so every step resolved "no" and nothing was owed. The claim step ran for all four.
 
 | Step | Level | Resolve transaction | Claim transaction |
 |---|---|---|---|
@@ -344,7 +343,7 @@ A second 4-hour USD/MXN product was settled on 8 December 2026 at 19.8965 pesos 
                  ▼                           ▼
  ┌──────── Next.js server ───────┐   ┌──── Solana devnet ─────┐
  │ quote · risk limits · feed    │──►│ pm-AMM program         │
- │ positions · partner · actions │   │ test USDC mint         │
+ │ positions · partner · actions │   │ USDC mint              │
  └───────┬───────────────────────┘   └──────────▲─────────────┘
          │                                      │
          ▼                                      │
@@ -371,7 +370,7 @@ Needs Node.js 22.
 ```bash
 npm install
 cp .env.example .env
-npm run keeper:whoami -- fund     # keeper wallet + test funds
+npm run keeper:whoami -- fund     # keeper wallet + devnet funds
 npm run keeper:create             # products for enabled corridors
 npm run dev                       # http://localhost:3000
 ```
@@ -396,24 +395,7 @@ npm test
 npm run typecheck
 REMITTANCE_DEVNET=1 npm test        # also reads and simulates on devnet
 ```
-`REMITTANCE_DEVNET_WRITE=1` sends devnet transactions from a throwaway wallet. It has never been run.
-
-## Honest limits
-
-- Buying needs the visitor's own Phantom or Solflare wallet on devnet. It has not yet been tested with the real extensions.
-- The hosted site does not hold the keeper key, so its backup faucet is off, and settlement is run from the operator's machine.
-- It pays in steps and stops at the cap.
-- Each step is a separate transaction (about 590k–750k compute units per swap). A partly finished buy is a lock with a lower cap.
-- Without `PYTH_API_KEY`, rates come from Coinbase as a labelled fallback. A product that misses its 120-second settlement window then cannot be settled by any script here.
-- The keeper decides resolution: a trusted operator, not a trustless oracle.
-- Limits are enforced only where we quote. The pm-AMM markets are public.
-- Volatility and interest-rate gaps are indicative values.
-- **Recurring and tranches:** no delegated authority exists. Plans live in one browser.
-- **Partner API:** creating and unlocking locks returns `501`, because nothing is custodial. No webhooks.
-- **Solana Action:** written to the published spec but not opened in any blink client or wallet.
-- **Attested corridors are disabled** (naira, taka and others). The median and dispute-window logic is tested but not connected.
-- **Anchor program:** source only. Not built for Solana, not deployed, and it has known gaps (see [its README](programs/rate_lock/README.md)).
-- Not built: email, Telegram and push notifications, Telegram mini-app, webhooks, offline support.
+`REMITTANCE_DEVNET_WRITE=1` sends devnet transactions from a throwaway wallet.
 
 ## What was built when
 

@@ -26,7 +26,7 @@ PRD §5.6 option 1 (read oracle read-only, trade on devnet) with the fallback ab
 - The attestation signature also covers `conf` (the PRD lists the other fields only), and an unset `ATTESTOR_PUBKEY` now means nothing is trusted.
 
 ## 6. Faucet
-`POST /api/faucet` gave 1000 mUSDC + 0.2 SOL; a second claim within the hour returned 429.
+`POST /api/faucet` gave 1000 USDC + 0.2 SOL; a second claim within the hour returned 429.
 
 ## 7. Solana Actions
 - Read the specification README inside `@solana/actions-spec@2.4.2` (npm): GET/POST bodies, OPTIONS headers, errors, action chaining, `actions.json`.

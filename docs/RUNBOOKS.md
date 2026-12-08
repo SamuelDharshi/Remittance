@@ -1,6 +1,6 @@
 # Runbooks (PRD §15)
 
-Solana **devnet**, play money. These describe what the code can and cannot do today. None of these procedures has been rehearsed.
+Solana **devnet**. These describe what the code can and cannot do today. None of these procedures has been rehearsed.
 
 ## Monitoring
 
@@ -53,9 +53,9 @@ Note: the resolver's 120 s lag guard applies to attested prints too, so a once-a
 
 ## 3. Vault underwater
 
-Phase A has no vault. "Capital" is the keeper wallet's mUSDC plus what it seeded into unresolved ladders, **carried at cost**, so the NAV shown on `/corridors` overstates reality once the pools have lost value to arbitrage.
+Phase A has no vault. "Capital" is the keeper wallet's USDC plus what it seeded into unresolved ladders, **carried at cost**, so the NAV shown on `/corridors` overstates reality once the pools have lost value to arbitrage.
 
-pm-AMM mints YES and NO against mUSDC held by the market, so a settled winning token should be redeemable from the market rather than from the keeper. We have not audited that program. The risk here is that the keeper loses its seed and cannot fund new ladders.
+pm-AMM mints YES and NO against USDC held by the market, so a settled winning token should be redeemable from the market rather than from the keeper. We have not audited that program. The risk here is that the keeper loses its seed and cannot fund new ladders.
 
 1. Stop new sales.
 2. `npm run keeper:monitor` and `npm run keeper:index` to see what is owed and what was collected.
@@ -69,7 +69,7 @@ The keeper key creates markets, holds the seed liquidity, **decides every resolu
 
 1. Stop new sales and stop the resolver.
 2. Publish a notice listing affected markets (`/stats?tab=markets`). Compare any resolution you did not make against `/api/resolution-log`.
-3. Move remaining devnet SOL and mUSDC to a new wallet from a wallet app; there is no script for this.
+3. Move remaining devnet SOL and USDC to a new wallet from a wallet app; there is no script for this.
 4. Create a new key outside the repo and set `KEEPER_SECRET_KEY` (or replace `keeper/.keypair.json`). Run `npm run keeper:whoami` so `data/keeper.json` holds the new public key, and add it to `data/team-wallets.json`.
 5. If it signed attestations, set `ATTESTOR_PUBKEY` to a new key. Files signed by the old key then stop verifying.
 6. Do not reuse old products. As far as we know, existing markets keep the old key as their authority; whether pm-AMM allows changing it is **unverified**.

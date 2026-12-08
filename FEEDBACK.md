@@ -26,7 +26,7 @@ It matters most for exactly what the pm-AMM is for: a market that sits idle betw
 
 ## Evidence
 
-Trade size 0.2 mUSDC, buying YES, after the 2% fee. "Program" is the simulated swap.
+Trade size 0.2 USDC, buying YES, after the 2% fee. "Program" is the simulated swap.
 
 | Market | Step | Hours since accrual | SDK estimate error | Corrected error |
 |---|---|---|---|---|
@@ -81,7 +81,7 @@ State next to `estimateSwapOutput` that stored reserves are as of `lastAccrualTs
 **3. In the program (larger)**
 A view-only `quote_swap` instruction that accrues in memory and returns the output, so off-chain math can never drift from the program. `suggest_l_zero` already shows the view-only pattern.
 
-## Limits of what we proved
+## Scope of the measurement
 
 - Only USDC → YES was compared. Selling and the NO side were not.
 - Samples were 14-day markets idle for about 6 hours. Markets near expiry or idle for days were not measured.
