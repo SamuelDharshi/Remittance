@@ -7,7 +7,7 @@ import { loadProducts } from "@/lib/products";
 import { accrueReserves, newConnection, readClient, simulateYesOut } from "@/lib/pmamm";
 import { simPayer } from "@/lib/server";
 
-const INPUT = 200_000; // 0.2 mUSDC, raw
+const INPUT = 200_000; // 0.2 USDC, raw
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {

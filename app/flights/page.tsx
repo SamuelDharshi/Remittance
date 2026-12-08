@@ -84,7 +84,7 @@ function FlightCard({ p, reload, party = 1 }: { p: FlightView; reload: () => voi
 
       {error && <p role="alert" className="text-sm text-lock">{error}</p>}
       {sigs.length > 0 && <ul className="space-y-1">{sigs.map((s) => <li key={s}><TxLink hash={s} /></li>)}</ul>}
-      <p className="text-xs text-muted">Settled by our operator from the same search (this route, date, economy, 1 adult, cheapest), signed and archived. Runs on Solana devnet, no real money.</p>
+      <p className="text-xs text-muted">Settled by our operator from the same search (this route, date, economy, 1 adult, cheapest), signed and archived. Runs on Solana devnet.</p>
     </article>
   );
 }

@@ -11,7 +11,7 @@ export type Travel = { label: string; to: string; settled: boolean; payout: numb
 
 function landed(t: Travel) {
   if (!t.settled) return "Your lock is waiting to be settled. Check My locks a little later.";
-  if (t.payout && t.payout > 0) return `Less would arrive than before, so we owe you ${t.payout.toFixed(2)} mUSDC. Claim it in My locks.`;
+  if (t.payout && t.payout > 0) return `Less would arrive than before, so we owe you ${t.payout.toFixed(2)} USDC. Claim it in My locks.`;
   return "The rate did not cross a step, so there is no payout. The fee was the most you could lose.";
 }
 
@@ -19,7 +19,7 @@ export function ReceiptCard({ receipt, preview, travel, onClose }: { receipt: Re
   const steps = travel
     ? [`The days on your ${travel.label} lock ran out, so the plane took you to ${travel.to}.`, landed(travel), "We don't send your money. Send it the way you usually do."]
     : receipt
-    ? [`You paid a $${receipt.fee.toFixed(2)} fee in devnet mUSDC.`, `${meaning(receipt.assetId)} Your cap is $${receipt.maxPayout.toFixed(2)}.`, "We don't send your money. You send it yourself when you are ready.", "Nothing more to pay. The fee is the most you can lose."]
+    ? [`You paid a $${receipt.fee.toFixed(2)} fee in devnet USDC.`, `${meaning(receipt.assetId)} Your cap is $${receipt.maxPayout.toFixed(2)}.`, "We don't send your money. You send it yourself when you are ready.", "Nothing more to pay. The fee is the most you can lose."]
     : ["This was only a preview flight.", "Nothing was bought and no money moved.", "Open the market here to see live locks."];
   return (
     <motion.div role="status" initial={{ opacity: 0, y: 24, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} className="absolute left-1/2 top-36 z-50 max-h-[calc(100%-10rem)] w-[min(440px,calc(100%-2rem))] -translate-x-1/2 touch-auto overflow-y-auto rounded-xl border border-ink/10 bg-surface p-5 text-ink shadow-2xl lg:top-24 lg:max-h-[calc(100%-7rem)]">

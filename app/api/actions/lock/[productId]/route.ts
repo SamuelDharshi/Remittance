@@ -28,7 +28,7 @@ export async function GET(req: Request, { params }: Ctx) {
     type: "action",
     icon: iconUrl(req),
     title: `Remittance (devnet): guarantee ${c.quote}`,
-    description: `Solana DEVNET, no real money; set your wallet to devnet and hold mUSDC. Enter the ${c.quote} that must arrive. We pay the shortfall in steps up to a ${(p.cap * 100).toFixed(0)}% cap until ${expires} UTC. Buying takes ${p.rungs.length} signatures. We do not send your money. Not insurance.`,
+    description: `Solana devnet: set your wallet to devnet and hold USDC. Enter the ${c.quote} that must arrive. We pay the shortfall in steps up to a ${(p.cap * 100).toFixed(0)}% cap until ${expires} UTC. Buying takes ${p.rungs.length} signatures. We do not send your money. Not insurance.`,
     label: open ? "Buy step 1" : "Sales closed",
     disabled: !open,
     links: {
@@ -73,12 +73,12 @@ export async function POST(req: Request, { params }: Ctx) {
     tx.feePayer = account;
     tx.recentBlockhash = (await connection.getLatestBlockhash()).blockhash;
     const sim = await connection.simulateTransaction(tx); // so the user gets a reason instead of a failed signature
-    if (sim.value.err) return actionError("This wallet cannot make that purchase on devnet. It needs devnet SOL for fees and enough test mUSDC.", 422);
+    if (sim.value.err) return actionError("This wallet cannot make that purchase on devnet. It needs devnet SOL for fees and enough USDC.", 422);
 
     return actionJson({
       type: "transaction",
       transaction: tx.serialize({ requireAllSignatures: false, verifySignatures: false }).toString("base64"),
-      message: `Devnet step ${step + 1} of ${p.rungs.length}: $${quoted.usdcIn.toFixed(4)} of test mUSDC. All steps together are about $${q.premiumUsd.toFixed(2)}.`,
+      message: `Devnet step ${step + 1} of ${p.rungs.length}: $${quoted.usdcIn.toFixed(4)} of USDC. All steps together are about $${q.premiumUsd.toFixed(2)}.`,
       links: { next: nextAction({ productId: p.id, amount, step, steps: p.rungs.length, icon: iconUrl(req) }) },
     });
   } catch (e) {

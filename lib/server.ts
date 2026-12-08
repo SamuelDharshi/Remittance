@@ -16,7 +16,7 @@ import { sourceFor, settlementLabel } from "./sources";
 import { trueLoss } from "./pricing";
 import { checkObservation } from "./sources/guards";
 
-/** Any devnet wallet holding mUSDC + SOL; used ONLY as the simulation payer so quotes are exact. Nothing is ever signed or sent. */
+/** Any devnet wallet holding USDC + SOL; used ONLY as the simulation payer so quotes are exact. Nothing is ever signed or sent. */
 export function simPayer(): PublicKey {
   if (process.env.KEEPER_PUBKEY) return new PublicKey(process.env.KEEPER_PUBKEY);
   const f = path.join(process.cwd(), "data", "keeper.json");

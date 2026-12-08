@@ -3,7 +3,7 @@
  * wallet extension and no devnet setup.
  *
  * On first load, a keypair is created in the browser (localStorage) and funded
- * by the pm-AMM faucet (1,000 mUSDC + a little devnet SOL for fees). The
+ * by the pm-AMM faucet (1,000 USDC + a little devnet SOL for fees). The
  * returned client signs with it directly — no popups.
  *
  * DEVNET ONLY: the secret key lives in localStorage. Never use this pattern
@@ -28,7 +28,7 @@ import bs58 from "bs58";
 export const DEVNET = {
   rpc: "https://api.devnet.solana.com",
   programId: new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"),
-  usdcMint: new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ"), // mUSDC, 6 dp
+  usdcMint: new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ"), // USDC, 6 dp
   faucetUrl: "https://pm-amm-devnet.vercel.app/api/faucet",
 };
 
@@ -93,7 +93,7 @@ export type FundResult =
   | { funded: false; reason: string; retryAfterSecs?: number };
 
 /**
- * Ask the faucet for mUSDC (+ devnet SOL for fees) as a "player" wallet.
+ * Ask the faucet for USDC (+ devnet SOL for fees) as a "player" wallet.
  * Never throws: a refusal (e.g. 1 claim per wallet per hour) comes back as
  * `{ funded: false, reason }` so the UI can show it.
  */
@@ -121,7 +121,7 @@ export async function fundBurner(connection: Connection, owner: PublicKey): Prom
 /** Below these, `ensureFunded` asks the faucet for a top-up. */
 export const LOW = { sol: 0.003, usdc: 10 };
 
-/** Fund the wallet if it is low on SOL or mUSDC. */
+/** Fund the wallet if it is low on SOL or USDC. */
 export async function ensureFunded(connection: Connection, owner: PublicKey) {
   const before = await getBalances(connection, owner);
   if (before.sol >= LOW.sol && before.usdc >= LOW.usdc) return { balances: before, fund: null };

@@ -35,7 +35,7 @@ export async function readBook(conn: Connection, products: LockProduct[], keeper
       open.push({ corridorId: p.corridorId, managed: p.managed, notional: owed / lossFraction(p.cap), cap: p.cap, expiryTs: p.expiryTs, createdTs: p.createdTs });
     }
   }
-  // NAV in Phase A = the keeper's free mUSDC plus what it has seeded into unresolved ladders (carried at cost).
+  // NAV in Phase A = the keeper's free USDC plus what it has seeded into unresolved ladders (carried at cost).
   const navUsd = u64(infos[infos.length - 1], 64) + live.reduce((a, p) => a + p.rungs.reduce((s: number, r: { seedUsdc: number }) => s + r.seedUsdc, 0), 0);
   return { open, navUsd, byProduct };
 }

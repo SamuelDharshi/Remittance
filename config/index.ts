@@ -1,4 +1,4 @@
-// Central config (PRD §12). Devnet / play money only. Throws at startup if the RPC isn't devnet.
+// Central config (PRD §12). Devnet only. Throws at startup if the RPC isn't devnet.
 
 const rpcUrl = process.env.NEXT_PUBLIC_RPC_URL ?? "https://api.devnet.solana.com";
 
@@ -11,7 +11,7 @@ export function assertDevnet(url: string = rpcUrl): void {
 export const CONFIG = {
   rpcUrl,
   pmAmmProgramId: "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
-  usdcMint: "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ", // devnet mUSDC, 6 dp
+  usdcMint: "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ", // devnet USDC, 6 dp
   faucetUrl: "https://pm-amm-devnet.vercel.app/api/faucet",
   hermesUrl: process.env.HERMES_URL ?? "https://hermes.pyth.network",
   loadBps: 2500,

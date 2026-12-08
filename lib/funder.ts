@@ -1,5 +1,5 @@
 // Backup devnet faucet, used ONLY when the shared pm-AMM faucet refuses (it has a global daily cap).
-// Sends a little devnet SOL + mUSDC from the keeper wallet. Server only, devnet only, hard limits. Play tokens, no value.
+// Sends a little devnet SOL + USDC from the keeper wallet. Server only, devnet only, hard limits. Play tokens, no value.
 import fs from "node:fs";
 import path from "node:path";
 import { Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";

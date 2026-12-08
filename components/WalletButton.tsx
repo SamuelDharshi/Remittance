@@ -32,9 +32,9 @@ export function WalletButton({ className = "" }: { className?: string }) {
 
   async function funds() {
     setBusy(true);
-    setMsg("Asking the faucet…");
+    setMsg("Requesting funds…");
     const r = await requestFunds();
-    setMsg(r.funded ? "Funds added." : `Faucet: ${r.reason}`);
+    setMsg(r.funded ? "Funds added." : r.reason ?? "No funds were sent.");
     setBusy(false);
     refresh();
   }
@@ -64,9 +64,9 @@ export function WalletButton({ className = "" }: { className?: string }) {
               <div className="label">Your wallet</div>
               <a className="mono inline-flex min-h-11 items-center gap-1.5 text-xs underline underline-offset-2" target="_blank" rel="noreferrer" href={solscanAcct(addr)}>{addr.slice(0, 8)}…{addr.slice(-8)} <ExternalLink size={12} aria-hidden /><span className="sr-only">on Solscan devnet</span></a>
               <dl className="grid grid-cols-2 gap-2">
-                {([["SOL", bal?.sol.toFixed(3)], ["mUSDC", bal?.usdc.toFixed(2)]] as const).map(([k, v]) => <div key={k} className="rounded-xl bg-white/70 p-2"><dt className="text-xs text-muted">{k}</dt><dd className="mono font-bold">{v ?? "…"}</dd></div>)}
+                {([["SOL", bal?.sol.toFixed(3)], ["USDC", bal?.usdc.toFixed(2)]] as const).map(([k, v]) => <div key={k} className="rounded-xl bg-white/70 p-2"><dt className="text-xs text-muted">{k}</dt><dd className="mono font-bold">{v ?? "…"}</dd></div>)}
               </dl>
-              <button type="button" disabled={busy} onClick={funds} className={item}><Coins size={15} aria-hidden />Add test funds</button>
+              <button type="button" disabled={busy} onClick={funds} className={item}><Coins size={15} aria-hidden />Get devnet funds</button>
               <button type="button" onClick={disconnect} className={item}><LogOut size={15} aria-hidden />Disconnect</button>
             </>
           ) : (
@@ -76,7 +76,7 @@ export function WalletButton({ className = "" }: { className?: string }) {
             </>
           )}
           {msg && <p role="status" className="break-words rounded-lg bg-white/70 p-2 text-xs">{msg}</p>}
-          <p className="text-xs text-muted">Solana devnet only. Never send real funds here.</p>
+          <p className="text-xs text-muted">Solana devnet only.</p>
         </div>
       )}
     </div>

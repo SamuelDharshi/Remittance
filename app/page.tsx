@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { ArrowLeftRight, ArrowRight, Ban, Briefcase, Clock, Coins, Droplets, FileCheck2, Footprints, HandCoins, Hourglass, Lock, Map, PencilLine, Plane, Send, Zap } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Briefcase, Clock, Droplets, HandCoins, Hourglass, Lock, Map, PencilLine, Plane, Zap } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { PayoutDemo } from "@/components/PayoutDemo";
 import { Reveal } from "@/components/Reveal";
@@ -22,14 +22,6 @@ const why = [
   [Zap, "Solana", "Every step of a lock is its own transaction, and you can open each one on Solscan."],
   [Droplets, "pm-AMM", "No desk will quote a two-week forward on $500. A curve can seed that market instantly."],
   [Hourglass, "Fixed term", "pm-AMM liquidity thins as expiry nears, matching a lock whose option value fades to zero."],
-] as const;
-
-const limits = [
-  [Footprints, "It pays in steps", "A small move may pay nothing."],
-  [Ban, "It stops at the cap", "Nothing beyond it is covered."],
-  [Send, "We don't move money", "We pay the shortfall. You still send it."],
-  [Coins, "No real money yet", "Runs on Solana devnet. Not insurance."],
-  [FileCheck2, "Trusted operator", "Our keeper resolves the markets, and every price it accepts or rejects is logged."],
 ] as const;
 
 const more = [
@@ -133,25 +125,11 @@ export default function Landing() {
           <Cards items={why} />
           <ul className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 font-title text-lg font-semibold">
             <li className="flex items-center gap-2"><img src="/logos/solana.png" alt="" className="h-7 w-7 object-contain" />Solana devnet</li>
-            <li className="flex items-center gap-2"><img src="/logos/usdc.svg" alt="" className="h-7 w-7 object-contain" />USDC <span className="font-sans text-sm font-normal text-muted">(devnet token)</span></li>
+            <li className="flex items-center gap-2"><img src="/logos/usdc.svg" alt="" className="h-7 w-7 object-contain" />USDC</li>
             <li>pm-AMM</li>
             <li>Coinbase rates</li>
           </ul>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:py-28">
-        <Heading eyebrow="Honest limits" title="Know this before you lock." />
-        <ul className="mt-10 grid gap-x-8 sm:grid-cols-2">
-          {limits.map(([Icon, title, text], i) => (
-            <li key={title} className="border-t border-ink/15">
-              <Reveal delay={(i % 2) * 0.08} className="flex gap-4 py-5">
-                <span className="icon-chip bg-warn-soft text-warn"><Icon size={20} aria-hidden /></span>
-                <div><h3 className="text-lg">{title}</h3><p className="text-muted">{text}</p></div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-20">

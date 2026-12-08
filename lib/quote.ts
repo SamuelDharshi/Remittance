@@ -41,7 +41,7 @@ export function disclosures(c: Corridor, capPct: number, settlement: { kind: "py
     "We don't move your money. We pay you the shortfall if the rate moves against you; you still send through whoever you already use.",
     "It pays in steps, so a small move in the rate may pay nothing.",
     `It stops at the cap: nothing beyond a ${(capPct * 100).toFixed(0)}% fall is covered.`,
-    "Solana devnet, no real money. Not insurance, not compliant, not production-ready.",
+    "Runs on Solana devnet. Not insurance.",
   ];
   d.push(
     settlement.kind === "pyth"
