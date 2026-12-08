@@ -1,0 +1,56 @@
+{
+  "name": "remittance",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Remittance — guarantee the amount that arrives. Rate locks on Solana, built on pm-AMM.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run -c vitest.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "keeper:create": "tsx keeper/create-products.ts",
+    "keeper:maintain": "tsx keeper/maintain.ts",
+    "keeper:attest": "tsx keeper/attest.ts",
+    "keeper:resolve": "tsx keeper/resolve.ts",
+    "keeper:index": "tsx keeper/index-traction.ts",
+    "keeper:demo": "tsx keeper/demo.ts",
+    "keeper:whoami": "tsx keeper/whoami.ts",
+    "keeper:monitor": "tsx keeper/monitor.ts"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "dotenv": "^18.0.10",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.1",
+    "@pm-amm/sdk": "^0.2.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0",
+    "geist": "^1.9.2",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "tweetnacl": "^1.0.3",
+    "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "@rolldown/binding-win32-x64-msvc": "^1.3.4"
+  }
+}

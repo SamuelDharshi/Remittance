@@ -1,0 +1,27 @@
+node_modules
+.next
+.env
+.env.local
+*.log
+*.tsbuildinfo
+.vercel
+keeper/.keypair.json
+data/runtime
+
+# devnet secret keys and local planning docs: never commit
+keeper/.keypair.json
+keeper/.demo-buyer.json
+PRD-remittance-full.md
+PRD.md
+
+# Rust build output
+programs/*/target
+
+# local environment, editor and tooling
+.env.*
+!.env.example
+keeper/.*.json
+.claude/
+coverage/
+*.pem
+.DS_Store
