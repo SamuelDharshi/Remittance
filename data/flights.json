@@ -194,7 +194,7 @@
     "date": "2026-12-29",
     "createdTs": 1796741466,
     "expiryTs": 1797346264,
-    "closesAt": 1797259864,
+    "closesAt": 1796754322,
     "fareAtCreation": {
       "from": "ZRH",
       "to": "MAA",
@@ -256,6 +256,79 @@
         "yesMint": "55ittiCvCpkt7hEuJSWNkzFzE4T8i3b135qSPLQ56Bx4",
         "noMint": "BHd6MTXXECoTyR7RyeSSR73nbMg92VPT7V9AY63oNZTb",
         "seedUsdc": 25
+      }
+    ],
+    "status": "open"
+  },
+  {
+    "id": "maa-dxb-2026-12-22-1796754071",
+    "from": "MAA",
+    "to": "DXB",
+    "date": "2026-12-22",
+    "createdTs": 1796754071,
+    "expiryTs": 1797315624,
+    "closesAt": 1797229224,
+    "fareAtCreation": {
+      "from": "MAA",
+      "to": "DXB",
+      "date": "2026-12-22",
+      "fetchedAt": 1796754069,
+      "rawHash": "c4767fcb9457b52397260b07ec765a9aae66920d40b3abe3ff76ec9676727d3b",
+      "price": 229,
+      "airline": "IndiGo",
+      "flights": "6E 1471",
+      "stops": 0,
+      "departs": "2026-12-22 18:15",
+      "arrives": "2026-12-22 21:15",
+      "durationMin": 270
+    },
+    "cap": 0.25,
+    "sigma": 0.35,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 234.72499999999997,
+        "rungNotionalPerUnit": 0.05,
+        "market": "5mHHSNGpXxvTn3Kca8GGN87hHAAZAvdJZMoUuwcNtYHS",
+        "yesMint": "F2Gi3jXVWWSkFW8jUBysxuXfSmff117ptUEeo4YdBfbn",
+        "noMint": "2S14Rf5iKTAt1AbqqirGR5y5R1MjHXUcjt2ZeUDxJiwK",
+        "seedUsdc": 25
+      },
+      {
+        "index": 1,
+        "strike": 246.17499999999998,
+        "rungNotionalPerUnit": 0.05,
+        "market": "BuRWweYEZkhiHKB9haDvuHaNL3ezjAc49CrqRxrmkQeV",
+        "yesMint": "B1cePpsRrGdF6FWhmysYisbKuWhpxKL7219KdiJQJ1Mh",
+        "noMint": "BcAn9ZeRUkFSyPqaqRnoHuyWTsRLsGwYVAkjQJr2piy3",
+        "seedUsdc": 25
+      },
+      {
+        "index": 2,
+        "strike": 257.625,
+        "rungNotionalPerUnit": 0.05,
+        "market": "Eh4LU7q1JUzrwgAPnbaCMcoKKK8WpxuXk3Qymy3XiwxE",
+        "yesMint": "5j4FEqKWa6gswpn9AQzpeyzRqJtPfpRXqURtMh5hNn1F",
+        "noMint": "76r813GNU8CMmWHkkmAwGUFeQ7Q9sJuGG1eTvYz1EtdH",
+        "seedUsdc": 25
+      },
+      {
+        "index": 3,
+        "strike": 269.075,
+        "rungNotionalPerUnit": 0.05,
+        "market": "Ba2kPj5tF45MyVAfmtcJ4unkaqmEYXanSbCYGhi6rhBT",
+        "yesMint": "Bmvdh4ocfduEYSeUzzVTbcLuxoeXa4QHFjmA4BEiT7X8",
+        "noMint": "A9gn52bvf6k3KerdDc82sAAmzJK6y22mkknjQUv5a6in",
+        "seedUsdc": 25
+      },
+      {
+        "index": 4,
+        "strike": 280.52500000000003,
+        "rungNotionalPerUnit": 0.05,
+        "market": "6S8APSYLoFJ9oy72u3TZf3nELHM4ZKca1LfjionRnLsC",
+        "yesMint": "7bfBs1pthD9dKjzcWTfWz4TSKrLRYx5WZ2CagDVLz6NX",
+        "noMint": "Dir1bhAYSwukBzjBUJZBieGAdYubWBnwnsMfau9sgKtq",
+        "seedUsdc": 15
       }
     ],
     "status": "open"

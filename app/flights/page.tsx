@@ -102,7 +102,8 @@ export default function Flights() {
   }, []);
   useEffect(load, [load]);
 
-  const onSale = (list ?? []).filter((p) => p.status === "open");
+  // one lock per route and date: the newest replaces any older one, which can drift too far from the fare to sell
+  const onSale = Object.values(Object.fromEntries([...(list ?? [])].filter((p) => p.status === "open").sort((a, b) => a.id.localeCompare(b.id)).map((p) => [`${p.from}-${p.to}-${p.date}`, p])));
   const match = found && onSale.find((p) => p.from === found.from && p.to === found.to && p.date === found.date);
   const otherDates = found && !match ? onSale.filter((p) => p.from === found.from && p.to === found.to) : [];
   const mine = (list ?? []).filter((p) => p.held > 0 && p.id !== match?.id);
