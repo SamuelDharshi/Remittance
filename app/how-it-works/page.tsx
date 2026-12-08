@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calculator, Droplets, FileCheck2, Gauge, Layers, Radio, ShieldAlert, TrendingUp, TriangleAlert } from "lucide-react";
 import { Footer } from "@/components/Footer";
-import { Vignette } from "@/components/island/StaticIsland";
+import { Pitch } from "@/components/Pitch";
 import { getCorridor } from "@/config/corridors";
 import { money, pct } from "@/lib/format";
 import { priceLadder, yearsFromDays } from "@/lib/pricing";
@@ -43,10 +43,11 @@ export default async function How({ searchParams }: { searchParams: Promise<{ ta
   const next = TABS[TABS.findIndex(([k]) => k === tab) + 1];
   return (
     <>
+      <h1 className="sr-only">How Remittance works</h1>
+      <div className="mx-auto max-w-6xl px-3 pt-24"><Pitch /></div>
       <article className="page space-y-4">
-        <Vignette show={["airport", "demo", "money"]} />
-        <h1 className="font-hero text-5xl font-normal sm:text-6xl">How Remittance works</h1>
-        <p className="subtitle">You say how much must arrive. If it gets more expensive to send, we pay the shortfall. You still send the money yourself.</p>
+        <h2 className="text-3xl">The details</h2>
+        <p className="subtitle">How the steps are sized, priced and settled, and what it does not do.</p>
         <nav aria-label="Sections" className="flex w-full gap-1 overflow-x-auto rounded-2xl border border-ink/10 bg-surface p-1">
           {TABS.map(([k, t]) => <Link key={k} href={`/how-it-works?tab=${k}`} scroll={false} aria-current={tab === k ? "page" : undefined} className={`flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold ${tab === k ? "bg-ink text-surface" : "text-muted"}`}>{t}</Link>)}
         </nav>
