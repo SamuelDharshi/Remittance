@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { ArrowLeftRight, ArrowRight, Ban, Briefcase, Clock, Coins, Droplets, FileCheck2, Footprints, HandCoins, Hourglass, Lock, PencilLine, Send, Zap } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Ban, Briefcase, Clock, Coins, Droplets, FileCheck2, Footprints, HandCoins, Hourglass, Lock, Map, PencilLine, Plane, Send, Zap } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { PayoutDemo } from "@/components/PayoutDemo";
 import { Reveal } from "@/components/Reveal";
@@ -30,6 +30,11 @@ const limits = [
   [Send, "We don't move money", "We pay the shortfall. You still send it."],
   [Coins, "No real money yet", "Runs on Solana devnet. Not insurance."],
   [FileCheck2, "Trusted operator", "Our keeper resolves the markets, and every price it accepts or rejects is logged."],
+] as const;
+
+const more = [
+  [Plane, "Lock a flight fare", "Chennai to Dubai. If the cheapest fare rises, we pay the difference in steps. It doesn't book a ticket or hold a seat.", "/flights", "See the fare"],
+  [Map, "Walk the currency islands", "Fly from Chennai to Istanbul, Manila, Rio or Mexico City, each with its own live rate and locks.", "/world", "Explore the world"],
 ] as const;
 
 function Heading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
@@ -104,6 +109,24 @@ export default function Landing() {
         <Reveal delay={0.1} className="min-w-0"><PayoutDemo /></Reveal>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:pb-28">
+        <Heading eyebrow="Also here" title="More to try." />
+        <ul className="mt-10 grid gap-4 md:grid-cols-2">
+          {more.map(([Icon, title, text, href, cta], i) => (
+            <li key={title}>
+              <Reveal delay={i * 0.1} className="h-full">
+                <div className="card lift flex h-full flex-col p-6">
+                  <span className="icon-chip"><Icon size={22} aria-hidden /></span>
+                  <h3 className="mt-5 text-xl">{title}</h3>
+                  <p className="mt-2 flex-1 text-muted">{text}</p>
+                  <Link href={href} className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-lock underline underline-offset-4">{cta} <ArrowRight size={16} aria-hidden /></Link>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="border-y border-ink/10 bg-surface/60">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:py-28">
           <Heading eyebrow="Built on" title="Why Solana and pm-AMM." />
@@ -112,7 +135,7 @@ export default function Landing() {
             <li className="flex items-center gap-2"><img src="/logos/solana.png" alt="" className="h-7 w-7 object-contain" />Solana devnet</li>
             <li className="flex items-center gap-2"><img src="/logos/usdc.svg" alt="" className="h-7 w-7 object-contain" />USDC <span className="font-sans text-sm font-normal text-muted">(devnet token)</span></li>
             <li>pm-AMM</li>
-            <li>Pyth</li>
+            <li>Coinbase rates</li>
           </ul>
         </div>
       </section>
