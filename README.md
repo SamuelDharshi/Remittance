@@ -2,11 +2,16 @@
   <img src="docs/img/logo.svg" alt="Remittance" width="320" />
 </p>
 
-<h3 align="center">Guarantee the amount that arrives.</h3>
+<h3 align="center">Rates move. Home shouldn't pay.</h3>
+
+<p align="center">
+  <a href="https://remittance-mocha.vercel.app"><b>Live site</b></a> ·
+  <a href="FEEDBACK.md"><b>pm-AMM feedback and fix</b></a>
+</p>
 
 <p align="center">
   Lock today's exchange rate for money you are about to send home.<br/>
-  If the rate moves against you, Remittance pays the shortfall.<br/>
+  If the rate moves against you, Remittance pays the shortfall in steps, up to a cap.<br/>
   Built on <b>Solana devnet</b> with <b>pm-AMM</b>.
 </p>
 
@@ -28,6 +33,8 @@
 - [Using the app](#using-the-app)
 - [Screens](#screens)
 - [Why pm-AMM](#why-pm-amm)
+- [A pm-AMM bug we found and fixed](#a-pm-amm-bug-we-found-and-fixed)
+- [How it could earn](#how-it-could-earn)
 - [On-chain evidence](#on-chain-evidence)
 - [Architecture](#architecture)
 - [Run it yourself](#run-it-yourself)
@@ -99,7 +106,7 @@ The figures above are an illustration of the idea, not a live quote.
                           │  live quote + steps   │
                           │  [ Guarantee for $x ] │
                           └───────────┬───────────┘
-                                      │ burner wallet signs
+                                      │ your wallet signs
                                       ▼
                           ┌───────────────────────┐
                           │  MY LOCKS             │
@@ -124,8 +131,8 @@ sequenceDiagram
     W->>R: read live rate
     W->>P: simulate the swaps (exact price)
     W-->>U: fee, payout table, disclosures
-    U->>W: confirm
-    W->>P: buy YES on each step (one transaction per step)
+    U->>W: connect your wallet and confirm
+    W->>P: buy YES on each step (you approve one transaction per step)
     Note over U,P: time passes until expiry
     K->>R: read settlement rate
     K->>K: guards: confidence, staleness, jump
@@ -199,13 +206,13 @@ The keeper decides resolution. That is a **trusted operator, not a trustless ora
 
 ## Using the app
 
-No wallet extension and no sign-up. Your browser creates a **burner wallet** and the pm-AMM faucet funds it with devnet money. If that faucet has hit its daily cap, a small backup faucet (`/api/faucet`) sends devnet funds from the keeper wallet: once per wallet, 30 wallets a day.
+No sign-up. Connect your own **Phantom or Solflare** wallet on Solana devnet and approve each step; the site never holds your keys. The pm-AMM faucet sends it devnet money. If that faucet has hit its daily cap, a small backup faucet (`/api/faucet`) sends devnet funds from the keeper wallet: once per wallet, 30 wallets a day.
 
-1. Open the app and press **Open market**, or **Explore the world**.
+1. Press **Connect wallet** (top right), then open **Market** or **World**.
 2. Pick a card marked **Open now**.
 3. Type the amount your family must receive.
 4. Read the fee, the payout table and the disclosures.
-5. Press **Guarantee for $x**. Each step confirms as its own transaction ("Confirming 2 of 4").
+5. Press **Guarantee for $x**. You approve each step in your wallet as its own transaction ("Approve 2 of 4").
 6. Open **My locks** to watch the countdown and the payout if it settled now.
 7. After settlement, press **Claim**. Before sales close you can **Unlock**, which may return less than you paid.
 
@@ -214,9 +221,8 @@ No wallet extension and no sign-up. Your browser creates a **burner wallet** and
  ┌──────────────────────────────┐
  │  7Q9K…DUTy  ↗ Solscan        │
  │  SOL balance · mUSDC balance │
- │  [ Get test funds ]          │
- │  [ Copy secret key ]         │
- │  [ New wallet ]              │
+ │  [ Add test funds ]          │
+ │  [ Disconnect ]              │
  └──────────────────────────────┘
 ```
 
@@ -247,7 +253,7 @@ If every card says **Between locks**, no product is open. Create one with the ke
 | `/world`, `/island` | 3D views |
 | `/market`, `/lock/[productId]` | Choose and buy |
 | `/positions` | Your locks, claim and unlock |
-| `/flights` | Flight fare lock (Chennai to Dubai): pays if the cheapest fare rises |
+| `/flights` | Search a fare for any two airports; lock it where a lock is open |
 | `/corridors` | Volatility, cap, model premium, settlement source, exposure room |
 | `/recurring` | Monthly or four-part plans with calendar export. You confirm every lock |
 | `/stats` | Markets, locks, claims, team wallets kept separate |
@@ -260,6 +266,15 @@ If every card says **Between locks**, no product is open. Create one with the ke
 
 A second, smaller product on the same pm-AMM mechanics, in the **opposite direction**: it pays when a fare goes **up** (`lib/fare.ts`). The fare is the cheapest one-way economy result for one route and date from Google Flights through SerpApi.
 
+```
+  From ─ To ─ Date ─ Travellers ──► Search
+                                      │
+                 a lock is open? ─────┴───── no lock for this route
+                        │                            │
+              price + "Lock this fare"        real fare shown only
+```
+
+- **Search** shows the current fare for any two airports. Only routes the operator has opened and funded can be locked; the risk limits can pause a listed one.
 - It does **not** book a ticket or hold a seat. It pays cash in steps, up to 25%.
 - The operator settles it: the same search is run again, signed and archived in `data/attestations/`. Run `npx tsx keeper/flight.ts resolve` after expiry (there is a 12-hour window).
 - Needs `SERPAPI_KEY` in `.env`. Create one with `npx tsx keeper/flight.ts create`.
@@ -284,6 +299,18 @@ A two-week forward on $500 of pesos is a trade no bank desk will quote and no or
 ```
 
 pm-AMM liquidity shrinks as expiry nears, which matches a lock whose value fades to zero at expiry.
+
+## A pm-AMM bug we found and fixed
+
+The SDK's off-chain estimate pairs a market's **stored** reserves with **today's** pool depth. On our devnet markets it overstated the tokens received by up to **164%**. One correction factor brought it to within **0.005%** of the program in 14 of 14 comparisons. Details, evidence, limits and a suggested upstream change: [FEEDBACK.md](FEEDBACK.md).
+
+```bash
+npx tsx keeper/accrual-check.ts    # read-only, reproduce it
+```
+
+## How it could earn
+
+Each price carries a 25% markup on the estimated fair value (15% for risk, 5% operating, 5% against better-informed buyers), and each pool trade carries a 2% fee. This earns money only if the estimate is right across many locks. **No profit has been shown:** every sale so far is a test from the team's own wallets.
 
 ## On-chain evidence
 
@@ -311,7 +338,7 @@ A second 4-hour USD/MXN product was settled on 8 December 2026 at 19.8965 pesos 
 
 ```
  ┌───────────────────────── browser ──────────────────────────┐
- │  Next.js pages · react-three-fiber · burner wallet         │
+ │  Next.js pages · react-three-fiber · your wallet           │
  └───────────────┬───────────────────────────┬────────────────┘
                  │ /api/*                    │ signed transactions
                  ▼                           ▼
@@ -373,6 +400,8 @@ REMITTANCE_DEVNET=1 npm test        # also reads and simulates on devnet
 
 ## Honest limits
 
+- Buying needs the visitor's own Phantom or Solflare wallet on devnet. It has not yet been tested with the real extensions.
+- The hosted site does not hold the keeper key, so its backup faucet is off, and settlement is run from the operator's machine.
 - It pays in steps and stops at the cap.
 - Each step is a separate transaction (about 590k–750k compute units per swap). A partly finished buy is a lock with a lower cap.
 - Without `PYTH_API_KEY`, rates come from Coinbase as a labelled fallback. A product that misses its 120-second settlement window then cannot be settled by any script here.
@@ -388,9 +417,9 @@ REMITTANCE_DEVNET=1 npm test        # also reads and simulates on devnet
 
 ## What was built when
 
-The visual starting point (the 3D island world and page layout) came from an earlier project of the author's on a different chain. For this hackathon, on 7–8 December 2026, the product was rebuilt on Solana: the pricing engine, price sources and guards, pm-AMM integration, keeper, risk limits, quote and buy flow, API routes, landing page, the restyled world, and the Anchor program source.
+The visual starting point (the 3D island world and page layout) came from an earlier project of the author's on a different chain. For this hackathon, on 7–8 December 2026, the product was rebuilt on Solana: the pricing engine, price sources and guards, pm-AMM integration, keeper, risk limits, quote and buy flow, wallet connection, flight fare locks and search, the accrual fix, API routes, landing page, the restyled world, and the Anchor program source.
 
-**Open-source components:** [pm-AMM SDK](https://github.com/sparkfun-labs/pm-amm) and its burner-wallet kit (`lib/burnerKit.ts`), `@solana/web3.js`, Anchor, Next.js, React, three.js with react-three-fiber, Tailwind CSS, Motion, Zod, TweetNaCl.
+**Open-source components:** [pm-AMM SDK](https://github.com/sparkfun-labs/pm-amm) and its wallet kit (`lib/burnerKit.ts`), `@solana/web3.js`, Anchor, Next.js, React, three.js with react-three-fiber, Tailwind CSS, Motion, Zod, TweetNaCl.
 
 ## License
 
