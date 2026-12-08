@@ -47,5 +47,5 @@ PRD §5.6 option 1 (read oracle read-only, trade on devnet) with the fallback ab
 - **Never run:** the write test (buy, then unlock). The resolved-product check skipped: nothing had resolved yet.
 
 ## 10. Anchor program (`programs/rate_lock`)
-Host `cargo check` passed and 5 unit tests of its integer math passed. **Not verified:** an SBF build, deployment, any instruction on chain, compute units, or any pm-AMM CPI. Anchor CLI and Solana CLI are not installed.
+Host `cargo check` passed and 5 unit tests of its integer math passed. On 9 December 2026 it was built with `cargo-build-sbf`, deployed to devnet as `EuAVe3pYgSMQj3tHzWL6MpB5aD79c4JUb5GPvuGCiBT4` and initialised. **Not verified:** any other instruction on chain, compute units, or any pm-AMM CPI.
 

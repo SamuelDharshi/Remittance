@@ -601,7 +601,7 @@ Checked when we quote, as shares of the capital behind the locks:
 | Layer | Used |
 |---|---|
 | Chain | Solana devnet, pm-AMM, SPL Token |
-| Programs | Anchor (Rust) source |
+| Programs | Anchor (Rust), deployed on devnet |
 | Web | Next.js 15, React 19, TypeScript, Tailwind CSS 4 |
 | 3D and motion | three.js, react-three-fiber, drei, Motion |
 | Data | Coinbase reference rates (Pyth with a key), Google Flights through SerpApi |
@@ -644,7 +644,7 @@ REMITTANCE_DEVNET=1 npm test        # also reads and simulates on devnet
 
 ## What was built when
 
-The visual starting point (the 3D island world and page layout) came from an earlier project of the author's on a different chain. For this hackathon, on 7–8 December 2026, the product was rebuilt on Solana: the pricing engine, price sources and guards, pm-AMM integration, keeper, risk limits, quote and buy flow, wallet connection, flight fare locks and search, the accrual fix, API routes, landing page, the restyled world, and the Anchor program source.
+The visual starting point (the 3D island world and page layout) came from an earlier project of the author's on a different chain. For this hackathon, on 7–9 December 2026, the product was rebuilt on Solana: the pricing engine, price sources and guards, pm-AMM integration, keeper, risk limits, quote and buy flow, wallet connection, flight fare locks and search, the accrual fix, API routes, landing page, the restyled world, and the Anchor program.
 
 **Open-source components:** [pm-AMM SDK](https://github.com/sparkfun-labs/pm-amm) and its wallet kit (`lib/burnerKit.ts`), `@solana/web3.js`, Anchor, Next.js, React, three.js with react-three-fiber, Tailwind CSS, Motion, Zod, TweetNaCl.
 
