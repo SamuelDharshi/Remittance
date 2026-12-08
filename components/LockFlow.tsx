@@ -8,6 +8,7 @@ import { TxLink } from "./TxLink";
 import { Tabs } from "./Tabs";
 import { PayoutDisclosure } from "./PayoutDisclosure";
 import { QuoteBreakdown } from "./QuoteBreakdown";
+import { PayoutStairs } from "./PayoutStairs";
 import { SourceBadge } from "./SourceBadge";
 import { timeLeft, type P } from "./useProducts";
 import { CONFIG } from "@/config";
@@ -198,7 +199,7 @@ export function LockFlow({ p, initial, onLocked }: { p: P; initial?: number; onL
         <div className="card space-y-3 p-4">
           <Tabs label="Lock details" tabs={TABS} value={tab} onChange={setTab} />
           <div role="tabpanel">
-            {tab === "pays" && <PayoutDisclosure rows={quote.payoutTable} capPct={quote.capPct} steps={quote.rungs.length} spot={quote.spot} quote={p} />}
+            {tab === "pays" && <><PayoutStairs q={quote} /><PayoutDisclosure rows={quote.payoutTable} capPct={quote.capPct} steps={quote.rungs.length} spot={quote.spot} quote={p} /></>}
             {tab === "steps" && <QuoteBreakdown q={quote} />}
             {tab === "terms" && (
               <div className="space-y-3">
