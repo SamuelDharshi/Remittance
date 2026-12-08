@@ -75,60 +75,6 @@ export const Lamp = ({ p }: { p: P3 }) => <group position={p}><Cyl p={[0, 0.8, 0
 export const Road = ({ p, s }: { p: V2; s: V2 }) => <group><Box p={[p[0], 0.03, p[1]]} s={[s[0], 0.04, s[1]]} c="#4c4f55" />{Array.from({ length: Math.floor(Math.max(...s) / 2) }, (_, i) => { const along = s[0] > s[1]; const k = -Math.max(...s) / 2 + 1 + i * 2; return <Box key={i} p={[p[0] + (along ? k : 0), 0.06, p[1] + (along ? 0 : k)]} s={along ? [0.8, 0.02, 0.1] : [0.1, 0.02, 0.8]} c="#f2d65c" />; })}</group>;
 type V2 = [number, number];
 
-function Taxi({ z, speed, offset }: { z: number; speed: number; offset: number }) {
-  const g = useRef<THREE.Group>(null), still = useContext(Still);
-  useFrame(({ clock }) => { if (g.current) { const t = ((still ? 0 : clock.elapsedTime) * speed + offset) % 18; g.current.position.x = speed > 0 ? -9 + t : 9 + t; } });
-  return <group ref={g} position={[0, 0.3, z]}><Box p={[0, 0, 0]} s={[1.2, 0.34, 0.62]} c="#f5b81f" /><Box p={[-0.05, 0.3, 0]} s={[0.62, 0.28, 0.56]} c="#f8cc52" /><Box p={[-0.05, 0.5, 0]} s={[0.22, 0.1, 0.16]} c="#222" />{[[-0.38, 0.33], [0.38, 0.33], [-0.38, -0.33], [0.38, -0.33]].map(([x, w]) => <mesh key={`${x}${w}`} position={[x, -0.17, w]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.14, 0.14, 0.08, 12]} /><M c="#222" /></mesh>)}</group>;
-}
-
-/** Empire State style tower with a live beacon. */
-function BeaconTower({ p }: { p: P3 }) {
-  const beacon = useRef<THREE.Mesh>(null), still = useContext(Still);
-  useFrame(({ clock }) => { if (beacon.current && !still) beacon.current.scale.setScalar(1 + Math.sin(clock.elapsedTime * 3) * 0.25); });
-  return <group position={p}>
-    <Tower p={[0, 0, 0]} s={[4.4, 4, 3.8]} wall="#d8cbb0" /><Tower p={[0, 4, 0]} s={[3.2, 4.5, 2.8]} wall="#d8cbb0" /><Tower p={[0, 8.5, 0]} s={[2.1, 3, 1.9]} wall="#d8cbb0" />
-    <Cyl p={[0, 12.1, 0]} a={[0.45, 0.8, 1.2]} c="#c9d2d8" seg={8} m={0.7} /><Cyl p={[0, 13.7, 0]} a={[0.04, 0.16, 2.2]} c="#c9d2d8" m={0.8} />
-    <mesh ref={beacon} position={[0, 14.9, 0]}><sphereGeometry args={[0.2, 16, 16]} /><meshStandardMaterial color="#2dd4bf" emissive="#14b8a6" emissiveIntensity={2.5} /></mesh>
-  </group>;
-}
-
-export function Manhattan() {
-  return <group>
-    <Road p={[0, 6.2]} s={[20, 2.6]} /><Road p={[4, -2]} s={[2, 13.4]} />
-    <Taxi z={5.6} speed={3} offset={0} /><Taxi z={5.6} speed={3} offset={9} /><Taxi z={6.9} speed={-2.4} offset={4} />
-    <BeaconTower p={[-3.6, 0, -3.6]} />
-    <Tower p={[-8.2, 0, -6.8]} s={[2.6, 7, 2.6]} wall="#9a5b47" /><Tower p={[-8.3, 0, -2.6]} s={[2.4, 5, 2.4]} wall="#7d8b99" glass="#b8d8e8" />
-    <Tower p={[0.8, 0, -7]} s={[2.6, 9, 2.4]} wall="#5f7f99" glass="#a9d3e6" roof="#3f5566" /><Tower p={[7.8, 0, -6.8]} s={[3, 6, 3]} wall="#c28f5c" />
-    <Tower p={[7.9, 0, -2.4]} s={[2.4, 8, 2.4]} wall="#44505c" glass="#8fc4d8" /><Tower p={[7.9, 0, 1.2]} s={[2.4, 3.2, 2.2]} wall="#b36a55" />
-    <Lamp p={[-7, 0, 4.6]} /><Lamp p={[2.4, 0, 4.6]} /><Lamp p={[6, 0, 4.6]} /><Tree p={[-7.5, 0, 2]} s={0.8} /><Tree p={[1.2, 0, 8.3]} s={0.7} /><Tree p={[-4, 0, 8.3]} s={0.7} c="#d99a2b" />
-  </group>;
-}
-
-function BurjKhalifa({ p }: { p: P3 }) {
-  const tiers: [number, number][] = [[1.9, 3.4], [1.55, 3], [1.22, 2.8], [0.94, 2.6], [0.68, 2.4], [0.46, 2.1], [0.28, 1.8]];
-  let y = 0;
-  return <group position={p}>
-    <Cyl p={[0, 0.2, 0]} a={[2.7, 2.9, 0.4]} c="#d9d2c4" />
-    {tiers.map(([r, h], i) => { const at = y + h / 2; y += h; return <group key={i}>
-      {[0, 1, 2].map((k) => { const a = (k * Math.PI * 2) / 3 + i * 0.5; return <Cyl key={k} p={[Math.cos(a) * r * 0.45, at - k * 0.22, Math.sin(a) * r * 0.45]} a={[r * 0.5, r * 0.56, h]} c={i % 2 ? "#dcebf3" : "#c6dcea"} seg={14} m={0.15} />; })}
-      <Cyl p={[0, y, 0]} a={[r * 0.62, r * 0.62, 0.12]} c="#ffffff" seg={14} m={0.1} /></group>; })}
-    <Cyl p={[0, 19.4, 0]} a={[0.03, 0.16, 2.8]} c="#eef3f6" m={0.3} />
-  </group>;
-}
-const SailHotel = ({ p }: { p: P3 }) => <group position={p}><Cyl p={[0, 0.2, 0]} a={[1.5, 1.7, 0.4]} c="#d9d2c4" /><mesh position={[0, 0.4, 0]} castShadow><cylinderGeometry args={[0.05, 1.5, 7, 3, 1]} /><M c="#f6f4ee" r={0.4} /></mesh><mesh position={[0, 3.6, 0]} rotation={[0, -0.5, 0]} scale={[1, 1, 0.45]} castShadow><coneGeometry args={[1.35, 7, 32, 1, false, 0, Math.PI]} /><meshStandardMaterial color="#f6f4ee" side={THREE.DoubleSide} /></mesh><Box p={[-0.7, 4, 0.1]} s={[0.18, 8, 0.18]} c="#c9d2d8" /></group>;
-
-export function Dubai() {
-  const plane = useRef<THREE.Group>(null), still = useContext(Still);
-  useFrame(({ clock }) => { const t = still ? 1 : clock.elapsedTime * 0.28; const g = plane.current; if (g) { g.position.set(-27 + Math.cos(t) * 13, 15 + Math.sin(t * 2) * 0.5, 1 + Math.sin(t) * 9); g.rotation.set(0, -t - Math.PI / 2, 0.18); } });
-  return <group>
-    <BurjKhalifa p={[-30.5, 0, -2.5]} /><SailHotel p={[-22, 0, -4]} />
-    <Tower p={[-34, 0, 3]} s={[2, 5.5, 2]} wall="#c9a86a" glass="#6fb6c9" /><Tower p={[-26, 0, -5.4]} s={[1.8, 7, 1.8]} wall="#8fb0c2" glass="#dff2f8" />
-    <Box p={[-28, 0.05, 7.4]} s={[14, 0.06, 2]} c="#565b61" />{[-33, -31, -29, -27, -25, -23].map((x) => <Box key={x} p={[x, 0.1, 7.4]} s={[0.9, 0.02, 0.12]} c="#f4efe4" />)}
-    <group ref={plane}><mesh rotation={[0, 0, -Math.PI / 2]} castShadow><capsuleGeometry args={[0.34, 1.9, 8, 16]} /><M c="#f7f4ee" r={0.4} /></mesh><Box p={[0.1, 0, 0]} s={[0.7, 0.08, 3.4]} c="#0f766e" /><Box p={[-1.05, 0.38, 0]} s={[0.45, 0.65, 0.08]} c="#c4553a" /><Box p={[-1.1, 0.08, 0]} s={[0.4, 0.06, 1.2]} c="#0f766e" /></group>
-    <Palm p={[-34.5, 0, -5]} /><Palm p={[-20.5, 0, 1.5]} s={0.9} /><Palm p={[-33, 0, 5.4]} s={0.8} /><Palm p={[-19.8, 0, -6]} s={1.1} /><Palm p={[-26, 0, 2]} s={0.75} />
-  </group>;
-}
-
 function Pagoda({ p, tiers = 5 }: { p: P3; tiers?: number }) {
   return <group position={p}><Box p={[0, 0.3, 0]} s={[4.2, 0.6, 4.2]} c="#b9ab93" />
     {Array.from({ length: tiers }, (_, i) => { const w = 2.6 - i * 0.34, y = 0.6 + i * 1.45; return <group key={i}><Box p={[0, y + 0.5, 0]} s={[w, 1, w]} c="#b5332a" /><Box p={[0, y + 0.5, w / 2 + 0.01]} s={[w * 0.35, 0.65, 0.05]} c="#f2c56b" /><Pyramid p={[0, y + 1.22, 0]} w={w * 1.12} h={0.5} c="#2f4a45" />{[-1, 1].flatMap((sx) => [-1, 1].map((sz) => <Box key={`${sx}${sz}`} p={[sx * w * 0.76, y + 1.12, sz * w * 0.76]} s={[0.18, 0.18, 0.18]} c="#e8b730" />))}</group>; })}
@@ -146,9 +92,3 @@ export function MoneyQuarter() {
     <Tree p={[34.5, 0, -6]} c="#d97a8e" /><Tree p={[19.5, 0, 0.5]} c="#d97a8e" s={0.85} /><Tree p={[32, 0, 5]} c="#d97a8e" s={0.7} />
   </group>;
 }
-
-export function Liberty({ p }: { p: P3 }) {
-  const g = "#6fbfae";
-  return <group position={p}><Cyl p={[0, -0.9, 0]} a={[2.2, 2.5, 1.2]} c="#9d8f78" seg={10} /><Box p={[0, 0.4, 0]} s={[1.8, 1.4, 1.8]} c="#c9b99a" /><Box p={[0, 1.4, 0]} s={[1.2, 0.7, 1.2]} c="#c9b99a" /><Cyl p={[0, 2.9, 0]} a={[0.28, 0.65, 2.4]} c={g} seg={12} /><Ball p={[0, 4.4, 0]} r={0.28} c={g} />{[-2, -1, 0, 1, 2].map((i) => <mesh key={i} position={[i * 0.14, 4.75 - Math.abs(i) * 0.05, 0]} rotation={[0, 0, -i * 0.35]}><coneGeometry args={[0.05, 0.34, 6]} /><M c={g} /></mesh>)}<mesh position={[0.46, 4.4, 0]} rotation={[0, 0, -0.45]} castShadow><cylinderGeometry args={[0.09, 0.11, 1.3, 8]} /><M c={g} /></mesh><mesh position={[0.76, 5.15, 0]}><sphereGeometry args={[0.2, 12, 12]} /><meshStandardMaterial color="#ffd25a" emissive="#ffb120" emissiveIntensity={1.6} /></mesh></group>;
-}
-

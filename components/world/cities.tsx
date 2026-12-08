@@ -1,12 +1,25 @@
 "use client";
 // Original low-poly takes on each city's landmarks. Coordinates are local to the island centre.
-import { useFrame } from "@react-three/fiber";
-import { useContext, useRef } from "react";
-import * as THREE from "three";
-import { Still } from "./night";
-import { Box, Cyl, Lamp, M, Palm, Pyramid, Ball, Road, Tower, Tree, type P3 } from "./props";
+import { useMemo } from "react";
+import { Box, Cyl, Lamp, M, Palm, Pyramid, Ball, Tower, Tree } from "./props";
+import { signTexture } from "./sign";
 
-const Torus = ({ p, a, c, ry = 0 }: { p: P3; a: [number, number, number]; c: string; ry?: number }) => <mesh position={p} rotation={[0, ry, 0]} castShadow><torusGeometry args={[a[0], a[1], 10, 48, a[2]]} /><M c={c} /></mesh>;
+/** Central station: red brick with a clock. */
+function ClockTower() {
+  const face = useMemo(() => signTexture([""], "#f8f4e8", "#2b2b2b", { w: 128, h: 128, round: true }), []);
+  return <group position={[2.3, 0, -4.6]}>
+    <Box p={[0, 0.8, 0]} s={[2.6, 1.6, 1.8]} c="#b0402f" />{[-0.8, 0, 0.8].map((x) => <Box key={x} p={[x, 0.7, 0.92]} s={[0.45, 0.9, 0.06]} c="#f4ead2" />)}
+    <Box p={[0, 3.2, 0]} s={[1.25, 3.4, 1.25]} c="#b0402f" />{[1.75, 3.6, 4.95].map((y) => <Box key={y} p={[0, y, 0]} s={[1.5, 0.18, 1.5]} c="#f4ead2" />)}
+    {[0, Math.PI / 2].map((a) => <group key={a} rotation={[0, a, 0]}><mesh position={[0, 4.25, 0.64]}><planeGeometry args={[1.05, 1.05]} /><meshBasicMaterial map={face} transparent toneMapped={false} /></mesh><Box p={[0, 4.42, 0.66]} s={[0.08, 0.38, 0.02]} c="#2b2b2b" /><Box p={[0.14, 4.25, 0.66]} s={[0.3, 0.07, 0.02]} c="#2b2b2b" /></group>)}
+    <Pyramid p={[0, 5.75, 0]} w={1.05} h={1.4} c="#7c2f24" /><Cyl p={[0, 6.75, 0]} a={[0.03, 0.05, 0.7]} c="#e8b730" m={0.7} />
+  </group>;
+}
+
+/** A painted fishing boat. */
+const FishingBoat = ({ x, z, c }: { x: number; z: number; c: string }) => <group position={[x, -1.15, z]}>
+  <mesh rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.6]} castShadow><capsuleGeometry args={[0.45, 1.8, 6, 12]} /><M c={c} /></mesh>
+  <Box p={[0, 0.3, 0]} s={[0.7, 0.1, 1.7]} c="#f4ead2" />{[1.35, -1.35].map((k) => <mesh key={k} position={[0, 0.45, k]} rotation={[Math.sign(k) * 0.8, 0, 0]} castShadow><coneGeometry args={[0.16, 0.8, 8]} /><M c="#f2b84b" /></mesh>)}
+</group>;
 
 export function Chennai() {
   const bands = ["#e8734a", "#f2b84b", "#4aa89a", "#d9547a", "#5b86c9", "#e8734a", "#f2b84b"];
@@ -18,7 +31,8 @@ export function Chennai() {
     </group>
     <group position={[5.5, 0, -3.5]}>{[0, 1, 2, 3].map((i) => <Cyl key={i} p={[0, 0.8 + i * 1.5, 0]} a={[0.6 - i * 0.07, 0.67 - i * 0.07, 1.5]} c={i % 2 ? "#f4efe4" : "#c4443a"} />)}<Cyl p={[0, 6.7, 0]} a={[0.35, 0.35, 0.7]} c="#ffd766" /></group>
     <group position={[3, 0.5, 2]}><Box p={[0, 0, 0]} s={[1.1, 0.5, 0.8]} c="#f2c01f" /><Box p={[0, 0.5, 0]} s={[1, 0.45, 0.8]} c="#2f7d4f" />{[[-0.35, 0.42], [0.35, 0.42], [-0.35, -0.42]].map(([x, z]) => <mesh key={`${x}${z}`} position={[x, -0.3, z]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.18, 0.18, 0.1, 12]} /><M c="#222" /></mesh>)}</group>
-    <Palm p={[-7.5, 0, -4]} /><Palm p={[-7, 0, 1.5]} s={0.85} /><Palm p={[7.5, 0, 1]} /><Palm p={[1.8, 0, -6.4]} s={0.9} /><Tower p={[7, 0, -6.4]} s={[2, 3, 2]} wall="#e3a38a" />
+    <ClockTower /><FishingBoat x={-12.6} z={0} c="#2f78b7" /><FishingBoat x={-13.4} z={4.4} c="#c4443a" />
+    <Palm p={[-7.5, 0, -4]} /><Palm p={[-7, 0, 1.5]} s={0.85} /><Palm p={[7.5, 0, 1]} /><Palm p={[0.2, 0, -6.8]} s={0.9} /><Tower p={[7, 0, -6.4]} s={[2, 3, 2]} wall="#e3a38a" />
   </group>;
 }
 
@@ -59,28 +73,6 @@ export function Tokyo() {
   </group>;
 }
 
-export function Cannes() {
-  return <group>
-    <Box p={[-2, 1.3, -4.5]} s={[8, 2.6, 3]} c="#f4efe2" /><Box p={[-2, 3.1, -4.5]} s={[5, 1, 2.4]} c="#f4efe2" /><Box p={[-2, 3.75, -4.5]} s={[5.4, 0.2, 2.8]} c="#c9a24a" />
-    {[-5, -3.5, -2, -0.5, 1].map((x) => <Cyl key={x} p={[x, 1.2, -2.85]} a={[0.14, 0.14, 2.4]} c="#c9a24a" seg={10} />)}
-    <Box p={[-2, 0.06, 0]} s={[1.8, 0.05, 6]} c="#c0202f" />{[-1.5, 0, 1.5].flatMap((z) => [-3.2, -0.8].map((x) => <group key={`${x}${z}`}><Cyl p={[x, 0.4, z]} a={[0.05, 0.08, 0.8]} c="#c9a24a" seg={8} /><Ball p={[x, 0.85, z]} r={0.1} c="#e8c35a" m={0.7} /></group>))}
-    {[[4, 1, "#e4574a"], [6.4, -1, "#2f78b7"], [6, 3, "#f2b84b"], [-6.5, 2.5, "#e4574a"]].map(([x, z, c]) => <group key={`${x}${z}`} position={[x as number, 0, z as number]}><Cyl p={[0, 0.65, 0]} a={[0.04, 0.04, 1.3]} c="#f4efe4" seg={6} /><Pyramid p={[0, 1.45, 0]} w={0.95} h={0.45} c={c as string} seg={10} /></group>)}
-    <Tower p={[5.5, 0, -5]} s={[3.4, 3.2, 2.4]} wall="#f0d2b6" roof="#b8644a" /><Palm p={[-7.5, 0, -2]} /><Palm p={[2.8, 0, -2]} s={0.85} /><Palm p={[7.8, 0, -2.5]} /><Palm p={[-7.6, 0, -6]} s={0.8} />
-  </group>;
-}
-
-export function Portugal() {
-  const tram = useRef<THREE.Group>(null), still = useContext(Still);
-  useFrame(({ clock }) => { if (tram.current && !still) tram.current.position.x = Math.sin(clock.elapsedTime * 0.35) * 6; });
-  return <group>
-    <group position={[-4.5, 0, -3.5]}><Box p={[0, 0.5, 0.6]} s={[5, 1, 4]} c="#e6d9bd" /><Box p={[0, 2.8, 0]} s={[2.6, 3.8, 2.6]} c="#ece0c6" /><Box p={[0, 4.85, 0]} s={[3, 0.3, 3]} c="#cdbb95" /><Box p={[0, 5.6, 0]} s={[1.8, 1.2, 1.8]} c="#ece0c6" />{[-1.3, 1.3].flatMap((x) => [-1.3, 1.3].map((z) => <group key={`${x}${z}`}><Cyl p={[x, 5.3, z]} a={[0.3, 0.3, 0.7]} c="#ece0c6" seg={10} /><Ball p={[x, 5.75, z]} r={0.3} c="#cdbb95" /></group>))}{[-2, -1, 0, 1, 2].map((x) => <Box key={x} p={[x, 1.2, 2.55]} s={[0.4, 0.45, 0.2]} c="#cdbb95" />)}</group>
-    {[[1, "#e8c14a"], [3.4, "#7fb2c4"], [5.8, "#e08a78"]].map(([x, c], i) => <group key={x}><Box p={[x as number, 1 + (i % 2) * 0.35, -5]} s={[2.1, 2 + (i % 2) * 0.7, 2.2]} c={c as string} /><Pyramid p={[x as number, 2.5 + (i % 2) * 0.7, -5]} w={1.65} h={1} c="#b5533a" /></group>)}
-    <Box p={[0, 0.05, 1]} s={[17, 0.04, 1.2]} c="#6a625a" />
-    <group ref={tram} position={[0, 0, 1]}><Box p={[0, 0.7, 0]} s={[2.4, 0.9, 1]} c="#f2c01f" /><Box p={[0, 1.4, 0]} s={[2.3, 0.5, 0.98]} c="#f7ecd0" /><Box p={[0, 1.73, 0]} s={[2.5, 0.16, 1.1]} c="#c78c14" />{[-0.7, 0, 0.7].map((k) => <Box key={k} p={[k, 1.42, 0.5]} s={[0.46, 0.34, 0.06]} c="#33535c" />)}</group>
-    <Tree p={[7.5, 0, -1.5]} s={0.8} /><Tree p={[-7.6, 0, 3]} s={0.7} /><Lamp p={[3, 0, 3]} /><Palm p={[7, 0, 5]} s={0.7} />
-  </group>;
-}
-
 export function Taiwan() {
   return <group>
     <group position={[-2.5, 0, -3]}><Tower p={[0, 0, 0]} s={[3.2, 2.4, 3.2]} wall="#4f8f8a" glass="#bfe8e0" />
@@ -98,26 +90,5 @@ export function Vietnam() {
     <group position={[0, 0, -2.5]}><Cyl p={[0, 0.06, 0]} a={[2.6, 2.6, 0.1]} c="#5f9fa6" /><Cyl p={[0, 1.1, 0]} a={[0.4, 0.45, 2.2]} c="#b9ab93" /><Box p={[0, 2.9, 0]} s={[2.3, 1.2, 2.3]} c="#a8432f" /><Pyramid p={[0, 4.1, 0]} w={2.35} h={1.2} c="#6e3b2c" /><Pyramid p={[0, 4.95, 0]} w={1.05} h={0.7} c="#6e3b2c" /></group>
     {[[-4.5, 1.5], [-3.6, 2.4], [4.2, 1.8]].map(([x, z]) => <group key={x} position={[x, 0, z]}><Cyl p={[0, 0.45, 0]} a={[0.18, 0.24, 0.9]} c="#3f6f86" seg={10} /><Ball p={[0, 1.05, 0]} r={0.2} c="#e9bd93" /><Pyramid p={[0, 1.36, 0]} w={0.5} h={0.32} c="#e6cf93" seg={18} /></group>)}
     <Palm p={[-7.6, 0, 0]} /><Palm p={[7.6, 0, 1]} s={0.9} /><Tree p={[2.8, 0, -6]} /><Tree p={[7, 0, 4]} s={0.7} />
-  </group>;
-}
-
-export function Australia() {
-  const shells: [number, number, number][] = [[-3.4, 2.3, 0], [-1.7, 2.9, 0], [0.2, 2.1, 0], [-2.4, 1.5, 1.8], [-0.8, 1.9, 1.8]];
-  return <group>
-    <Box p={[-1.6, 0.35, -3]} s={[8, 0.7, 5.4]} c="#cbbd9c" />
-    {shells.map(([x, r, z]) => <mesh key={`${x}${z}`} position={[x, 0.7, -3.8 + z]} rotation={[0, 0, -0.42]} scale={[0.62, 1.25, 0.8]} castShadow><sphereGeometry args={[r, 24, 18, 0, Math.PI, 0, Math.PI / 2]} /><meshStandardMaterial color="#f7f5ee" side={THREE.DoubleSide} roughness={0.35} /></mesh>)}
-    <group position={[5, 0, -2]} rotation={[0, Math.PI / 2, 0]}><Torus p={[0, 0.4, 0]} a={[3.6, 0.18, Math.PI]} c="#6e7780" /><Box p={[0, 1.4, 0]} s={[8.4, 0.2, 0.9]} c="#5a626b" />{[-2.6, -1.3, 0, 1.3, 2.6].map((x) => <Box key={x} p={[x, 1.4 + Math.sqrt(12.96 - x * x) / 2 - 0.5, 0]} s={[0.08, Math.sqrt(12.96 - x * x) - 1, 0.08]} c="#6e7780" />)}{[-4, 4].map((x) => <Box key={x} p={[x, 1.2, 0]} s={[0.8, 2.4, 1.2]} c="#cbbd9c" />)}</group>
-    <Tower p={[7.4, 0, -6]} s={[1.8, 5, 1.8]} wall="#8aa5b8" glass="#d6edf5" />
-    <group position={[-6, 0, 2.6]}><Ball p={[0, 0.7, 0]} r={0.45} c="#b9814f" /><Ball p={[0.3, 1.35, 0]} r={0.27} c="#b9814f" />{[-0.12, 0.12].map((z) => <Pyramid key={z} p={[0.28, 1.68, z]} w={0.09} h={0.28} c="#8a5c36" />)}<mesh position={[-0.55, 0.3, 0]} rotation={[0, 0, 1.2]}><coneGeometry args={[0.18, 1, 10]} /><M c="#b9814f" /></mesh></group>
-    <Palm p={[-7.6, 0, -1]} s={0.8} /><Tree p={[7.6, 0, 2]} s={0.8} /><Road p={[0, 1.4]} s={[10, 1]} />
-  </group>;
-}
-
-export function Lagos() {
-  return <group>
-    <Tower p={[-4, 0, -4]} s={[2.4, 6.5, 2.4]} wall="#7f9a8c" glass="#c6e4d8" /><Tower p={[-0.8, 0, -5]} s={[2.2, 4.5, 2.2]} wall="#c9a86a" /><Tower p={[2.4, 0, -3.8]} s={[2.4, 3, 2.4]} wall="#b36a55" />
-    <group position={[6.2, 0, -3]}><Cyl p={[0, 2, 0]} a={[0.25, 0.7, 4]} c="#eee6d4" /><Torus p={[0, 4.4, 0]} a={[0.8, 0.14, Math.PI * 2]} c="#2f7d4f" /><Ball p={[0, 4.4, 0]} r={0.45} c="#eee6d4" /></group>
-    <group position={[3, 0.45, 2]}><Box p={[0, 0, 0]} s={[1.8, 0.7, 0.9]} c="#f2c01f" /><Box p={[0, 0.55, 0]} s={[1.6, 0.45, 0.88]} c="#f2c01f" /><Box p={[0, 0.2, 0.46]} s={[1.8, 0.12, 0.02]} c="#222" /></group>
-    <Palm p={[-7, 0, -1]} /><Palm p={[-6.4, 0, 3]} s={0.85} /><Palm p={[7.4, 0, 1]} /><Tree p={[7, 0, -6]} />
   </group>;
 }
