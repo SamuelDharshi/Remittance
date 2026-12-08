@@ -24,7 +24,7 @@ const World = dynamic(() => import("./World"), { ssr: false, loading: () => <div
 const chip = "rounded-2xl border-b-4 border-ink/15 bg-surface shadow-lg";
 const secondaryBtn = "min-h-11 rounded-xl border-b-4 border-ink/15 bg-paper px-4 py-2.5 font-semibold";
 const primaryBtn = "inline-flex min-h-11 items-center gap-2 rounded-xl border-b-4 px-4 py-2.5 font-semibold text-white";
-const NAV = [["/", "Home"], ["/market", "Market"], ["/positions", "My locks"], ["/how-it-works", "How it works"], ["/stats", "Stats"], ["/about", "About"], ["/island", "Island"]] as const;
+const NAV = [["/", "Home"], ["/market", "Market"], ["/flights", "Flights"], ["/positions", "My locks"], ["/how-it-works", "How it works"], ["/stats", "Stats"], ["/about", "About"], ["/island", "Island"]] as const;
 const LOGOS = [["Solana", "/logos/solana.png"], ["USDC", "/logos/usdc.svg"]] as const;
 type Pending = { to: PlaceId; receipt: Receipt | null; preview: string | null; travel?: Travel; positionId?: string };
 
@@ -82,7 +82,7 @@ export function WorldHome() {
   const [mode, setMode] = useState<"walk" | "fly">("walk");
   const [card, setCard] = useState<PlaceId | "intro" | null>("intro");
   const [seen, setSeen] = useState<Set<PlaceId>>(new Set());
-  useEffect(() => { try { setSeen(new Set(JSON.parse(localStorage.getItem("latch.seen") ?? "[]"))); } catch { /* first visit */ } }, []);
+  useEffect(() => { try { setSeen(new Set((JSON.parse(localStorage.getItem("latch.seen") ?? "[]") as PlaceId[]).filter((id) => IDS.includes(id)))); } catch { /* first visit */ } }, []);
   useEffect(() => { try { if (seen.size) localStorage.setItem("latch.seen", JSON.stringify([...seen])); } catch { /* storage blocked */ } }, [seen]);
   const arrive = useCallback((p: PlaceId) => {
     setHere(p);
@@ -184,8 +184,9 @@ export function WorldHome() {
           <h1 className={card === "intro" ? "pr-8 text-3xl leading-tight" : "pr-8 text-2xl font-bold"} style={card === "intro" ? { fontFamily: "var(--font-hero)" } : undefined}>{card !== "intro" && <Flag id={card} className="mr-2 inline-block h-5 w-7 align-middle" />}{place ? place.title : "Guarantee what arrives."}</h1>
           <p className="mt-2 text-muted">{place ? place.text : "You're home in Chennai. Pick a country and fly there: the clouds open when you land."}</p>
           {!place && <p className="mt-2 text-sm text-muted">We pay the shortfall. We don&apos;t send your money.</p>}
+          {card !== "intro" && seen.has(card) && <Link href="/positions" aria-label={`Passport stamp for ${PLACES[card].name}. Open My locks`} className="mt-3 inline-flex min-h-11 -rotate-2 items-center gap-2 rounded-xl border-2 border-dashed border-lock px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-lock hover:bg-lock-soft"><Stamp size={18} aria-hidden />Visited {PLACES[card].name}<span className="font-semibold normal-case tracking-normal underline">My locks</span></Link>}
           <div className="mt-4 flex flex-wrap gap-2">
-            {!place && <button onClick={() => fly(here, "newyork")} className={`${primaryBtn} border-ink/35 bg-lock`}><Plane size={16} />Fly to New York</button>}
+            {!place && <button onClick={() => fly(here, "mexico")} className={`${primaryBtn} border-ink/35 bg-lock`}><Plane size={16} />Fly to Mexico City</button>}
             {!place && <button onClick={() => setCard(null)} className={secondaryBtn}>Look around</button>}
             {about
               ? <Link data-primary href="/about" className={`${primaryBtn} border-black/40 bg-ink`}>About<kbd className="rounded-md bg-white/15 px-1.5 py-0.5 text-[11px] max-sm:hidden">Enter</kbd></Link>

@@ -43,7 +43,7 @@ export function LocksDrawer({ city, onClose, onLocked, onPreview }: { city: Plac
               : <div className="h-40 animate-pulse rounded-2xl bg-ink/5" />}
           </>
         ) : soon ? (
-          <p className="rounded-xl bg-lock-soft p-4 text-sm"><b>{corridor.quote} to {country}</b><br />Coming soon, needs a verified official-rate feed.</p>
+          <p className="rounded-xl bg-lock-soft p-4 text-sm"><b>{corridor.quote} to {country}</b><br />{PLACES[city].text}</p>
         ) : (
           <>
             {!feed.at && <div className="h-28 animate-pulse rounded-xl bg-ink/5" />}
