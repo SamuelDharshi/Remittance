@@ -540,5 +540,449 @@
     ],
     "status": "open",
     "closesAt": 1797809069
+  },
+  {
+    "id": "usdsgd-14d-2026-12-08",
+    "corridorId": "usdsgd",
+    "label": "Singapore dollars received",
+    "tenorDays": 14,
+    "expiryTs": 1797930049,
+    "createdTs": 1796720445,
+    "spotAtCreation": 1.2931883333333334,
+    "forwardAtCreation": 1.2921962984474886,
+    "spotObservation": {
+      "price": 1.2931883333333334,
+      "conf": 0.0006465941666666667,
+      "publishTime": 1796720445,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "sigma": 0.05,
+    "rateDiff": -0.02,
+    "cap": 0.03,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 1.2883388770833333,
+        "rungNotionalPerUnit": 0.007556675062972307,
+        "market": "3kHgxS4eCW94Qr1JLussiQceQhpPy4HaWH5B5dYtAYJX",
+        "marketId": 39368591387806,
+        "yesMint": "4bwh3rXZfue9hHiAFzdugAXhdZZ6WwG2rjnctH3kTcjH",
+        "noMint": "AzqXDGufyAuBzRCHPXg5LYWfuBgcTze5Krr433Avqi1C",
+        "seededPriceBps": 4774,
+        "fairDigitalAtCreation": 0.3819337120455395,
+        "seedUsdc": 37.499233362365004
+      },
+      {
+        "index": 1,
+        "strike": 1.2786399645833335,
+        "rungNotionalPerUnit": 0.007671751332966714,
+        "market": "47gZAnEFXKbeofZFMBbhALfdWEyu1XA17xQFcgn71aj3",
+        "marketId": 279721138434192,
+        "yesMint": "4mdB2Jt6MTLDRDKaeoeCcLNx2Tof7tCPrD3fNLRxyvKi",
+        "noMint": "EYBe3RgaCtZNsPkAiGQMYtbZJ42w4Yb5T4o1RNVX7gLS",
+        "seededPriceBps": 1773,
+        "fairDigitalAtCreation": 0.14183750040973392,
+        "seedUsdc": 13.92597029184209
+      },
+      {
+        "index": 2,
+        "strike": 1.2689410520833333,
+        "rungNotionalPerUnit": 0.007789476417360275,
+        "market": "J7wTMbCsRhrXot96fWSLTw847bxGNAodq7c7AGjVDKN3",
+        "marketId": 175283158656600,
+        "yesMint": "bUGDpoGGmR5H24ErkmdnTNE7sHTf8waboY88r5xze3D",
+        "noMint": "txMrts8ic2xY2VNWaW8XNGbCgUwx6QwtScnspJj6HKU",
+        "seededPriceBps": 402,
+        "fairDigitalAtCreation": 0.03218053872802007,
+        "seedUsdc": 3.159567991591075
+      },
+      {
+        "index": 3,
+        "strike": 1.2592421395833333,
+        "rungNotionalPerUnit": 0.007909932238247208,
+        "market": "FSbw9yYc5YpJefmto31Ksb9ZKA3B1rm2pqNYMwVN9Qbw",
+        "marketId": 263474514239148,
+        "yesMint": "8riXAdiyzuNav4B8fbka6MvoeoAQJyCh26kdv4rd6ceH",
+        "noMint": "D7pDQMG2MUg8ibJZhjW1b2bm6Rvttq8gt1wi1od165Yc",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.004229145303701887,
+        "seedUsdc": 2
+      }
+    ],
+    "status": "open",
+    "closesAt": 1797809089
+  },
+  {
+    "id": "usdmyr-14d-2026-12-08",
+    "corridorId": "usdmyr",
+    "label": "Ringgit your family receives",
+    "tenorDays": 14,
+    "expiryTs": 1797930067,
+    "createdTs": 1796720463,
+    "spotAtCreation": 4.13999,
+    "forwardAtCreation": 4.138402058630137,
+    "spotObservation": {
+      "price": 4.13999,
+      "conf": 0.0020699950000000003,
+      "publishTime": 1796720463,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "sigma": 0.07,
+    "rateDiff": -0.01,
+    "cap": 0.05,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 4.1141150625,
+        "rungNotionalPerUnit": 0.012658227848101111,
+        "market": "JBWxrTuNWMzqtw8RVcxueZTpcsyWbcF5QLMyYSSfBDo8",
+        "marketId": 65680367766276,
+        "yesMint": "GQNXvpZxbAo2sDLCNuu7QbXV5LXZEZdHtj68dNHkSLa4",
+        "noMint": "HgiSggNMo7jgB5sVgTYHbNGkR2C2FLpkEftiMdTAQWEg",
+        "seededPriceBps": 4204,
+        "fairDigitalAtCreation": 0.33633480570271757,
+        "seedUsdc": 42.2907962725358
+      },
+      {
+        "index": 1,
+        "strike": 4.0623651875,
+        "rungNotionalPerUnit": 0.01298279779292466,
+        "market": "6DmJW7nR87DoC8oa9r4uASxNmtWFzaSfFdiUpVxiE6i8",
+        "marketId": 156747338759823,
+        "yesMint": "GUwDCiAcH33hZKQ6ZekwwxzVR2HmWVecwegBRCTp2VcG",
+        "noMint": "5K1j8FNUYK6z8ZFmegARfB18dBkDhXj3ZLr8W85bwjfA",
+        "seededPriceBps": 1115,
+        "fairDigitalAtCreation": 0.08917867205568525,
+        "seedUsdc": 11.213341550787332
+      },
+      {
+        "index": 2,
+        "strike": 4.0106153125,
+        "rungNotionalPerUnit": 0.013320013320013091,
+        "market": "51Dhx2UQwaEJmKGjXfTZa4wh2QXpDvVLQqGPS3xzECXE",
+        "marketId": 150494562014163,
+        "yesMint": "3Tjwa3KT2cVbWj9TXSqu1R3saCFm4SwWzpDVRGtqwhQC",
+        "noMint": "8JNXPW1me3KbaNjVC1fcY9bCpbhtu477rQcq32t6bpY1",
+        "seededPriceBps": 141,
+        "fairDigitalAtCreation": 0.011273894719427469,
+        "seedUsdc": 2
+      },
+      {
+        "index": 3,
+        "strike": 3.9588654375,
+        "rungNotionalPerUnit": 0.0136705399863295,
+        "market": "FQvC6N2sMPheJfGcmcFva5Me3FzcfYUjWLP1Hyz5UkeK",
+        "marketId": 107414937088141,
+        "yesMint": "J1fnw1HaPkcudbFNj4prVGSQf5ZaXofYDoKGqywj5ZxT",
+        "noMint": "2aT98UbV2qsSA2JP1tNsU2rZzqy4Fd4N1X28PV3dEuV4",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.0006225593295445253,
+        "seedUsdc": 2
+      }
+    ],
+    "status": "open",
+    "closesAt": 1797809107
+  },
+  {
+    "id": "usdjpy-14d-2026-12-08",
+    "corridorId": "usdjpy",
+    "label": "Yen your family receives",
+    "tenorDays": 14,
+    "expiryTs": 1797930088,
+    "createdTs": 1796720480,
+    "spotAtCreation": 160.57641666666666,
+    "forwardAtCreation": 160.36084832648402,
+    "spotObservation": {
+      "price": 160.57641666666666,
+      "conf": 0.08028820833333333,
+      "publishTime": 1796720481,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "sigma": 0.1,
+    "rateDiff": -0.035,
+    "cap": 0.06,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 159.61295816666666,
+        "rungNotionalPerUnit": 0.012145748987854255,
+        "market": "J9GsMye12TQ8PKxvsHjYZoDt5kaUEoD7KLMcL6sbX22R",
+        "marketId": 173960368629571,
+        "yesMint": "be5o5nz61uk811jstmVS3a8g2DPkE8FxSGqiU1B9A2R",
+        "noMint": "5235bxe3CGFCqmSsVGbUu54rSnudesmh6xXc54XhFE8j",
+        "seededPriceBps": 5118,
+        "fairDigitalAtCreation": 0.40947373362142836,
+        "seedUsdc": 32.28836394222492
+      },
+      {
+        "index": 1,
+        "strike": 157.68604116666666,
+        "rungNotionalPerUnit": 0.012444414946571891,
+        "market": "F3k5iEJSBdUSjDS5F2tUskn43x3aFXWF4a1YxcuUADRu",
+        "marketId": 188776660656037,
+        "yesMint": "Aj2EyK99q4Z3mchqrwyMXgiX6G9roZ96GRb4suiNARs4",
+        "noMint": "9NuXnUsjyTKHKqtq3FSVya9L2jBe7FQgpyjMpKhkoUab",
+        "seededPriceBps": 2474,
+        "fairDigitalAtCreation": 0.19792095031295887,
+        "seedUsdc": 15.606724316544549
+      },
+      {
+        "index": 2,
+        "strike": 155.75912416666665,
+        "rungNotionalPerUnit": 0.012754234405822906,
+        "market": "4SeunWXArVJiZzPFyeBap2UhwhjA2N61cfzEyPGwGFfH",
+        "marketId": 134708385966007,
+        "yesMint": "4PTsy8tkGujiitDVvTTgBa6bzsim596xQucH7Yec1qDE",
+        "noMint": "EKXTGEueGonwq8qU6ecBBmM3hMW4vYHMnTnvmaiBuegb",
+        "seededPriceBps": 873,
+        "fairDigitalAtCreation": 0.0698555246438155,
+        "seedUsdc": 5.5083401397362355
+      },
+      {
+        "index": 3,
+        "strike": 153.83220716666665,
+        "rungNotionalPerUnit": 0.013075769726977882,
+        "market": "2cRRYpP5htsKAWCUTtrztQ43BVoKg57Lfxz1z68i6XH3",
+        "marketId": 37526389951572,
+        "yesMint": "3NhmV7zPFVSAfsqHtiqZveUdFbL85YGVV44dYLjBKoYQ",
+        "noMint": "6i3TSYJMwDsZADimqLUz4eJirbYg4iV8QcTkEfJeZqTB",
+        "seededPriceBps": 217,
+        "fairDigitalAtCreation": 0.017322644609831628,
+        "seedUsdc": 2
+      },
+      {
+        "index": 4,
+        "strike": 151.90529016666665,
+        "rungNotionalPerUnit": 0.0134096191668156,
+        "market": "2D65PUY5YQd2qMHxu1cJsYUQCmMowpzbTXj3qDWDXqxQ",
+        "marketId": 133984744273688,
+        "yesMint": "H96dvo7EufLaCxbmLo5Syi1H1hxYgkxXcMeA6h6fGpx3",
+        "noMint": "5ckJKgUXgkBCGCmavwB6BWkDzh51mFThqnVvVGuiNtmY",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.0029247155793560853,
+        "seedUsdc": 2
+      }
+    ],
+    "status": "open",
+    "closesAt": 1797809128
+  },
+  {
+    "id": "usdcny-14d-2026-12-08",
+    "corridorId": "usdcny",
+    "label": "Yuan your family receives",
+    "tenorDays": 14,
+    "expiryTs": 1797930106,
+    "createdTs": 1796720502,
+    "spotAtCreation": 6.671503333333333,
+    "forwardAtCreation": 6.666385467762557,
+    "spotObservation": {
+      "price": 6.671503333333333,
+      "conf": 0.0033357516666666664,
+      "publishTime": 1796720503,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "sigma": 0.035,
+    "rateDiff": -0.02,
+    "cap": 0.03,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 6.646485195833333,
+        "rungNotionalPerUnit": 0.007556675062972307,
+        "market": "9Ta5s9rnuTHcoNeCy5xb3vtLfiYTBo6q6pKbcqdLkzVf",
+        "marketId": 106055855375195,
+        "yesMint": "5Sm2ybYnnQJgsnhkPYN6vD9fU6cmAeqp4vuKDi7MYG4R",
+        "noMint": "2TUgKw1tJxcGwuqFR2MmXP4ez3dhCuQdmPXZPewsuqBj",
+        "seededPriceBps": 4158,
+        "fairDigitalAtCreation": 0.33260954738006937,
+        "seedUsdc": 45.83228135849263
+      },
+      {
+        "index": 1,
+        "strike": 6.596448920833333,
+        "rungNotionalPerUnit": 0.007671751332966714,
+        "market": "Q1BaroQJwHASSwawe917HWaMJEmGPLKRvr9Jetx1DYF",
+        "marketId": 103711187175400,
+        "yesMint": "7PWUWVKNnL9bfS7BQkCPnmfQH38NkXvS3bxPvgmpYPxB",
+        "noMint": "7FZn4uS37uBYUCqr9MAK4Jcv2xoG4ofyuJQVKWfWoJJG",
+        "seededPriceBps": 780,
+        "fairDigitalAtCreation": 0.06237484133460952,
+        "seedUsdc": 8.595006668502094
+      },
+      {
+        "index": 2,
+        "strike": 6.546412645833333,
+        "rungNotionalPerUnit": 0.007789476417360275,
+        "market": "B1T9mUBgkmSyFXrRdRw2G2wXcCS7TgNAkqwiwm4QRxxw",
+        "marketId": 171539359242696,
+        "yesMint": "9H3zt3nV1vqPTCfXWBuLPtjcdJ9iC21iyWRzLosJapnp",
+        "noMint": "BpysfAevP1mVdwUDzeTbWpc5NZUNfYwmjr7ckSkWJLq8",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.004073051602527189,
+        "seedUsdc": 2
+      },
+      {
+        "index": 3,
+        "strike": 6.496376370833333,
+        "rungNotionalPerUnit": 0.007909932238247208,
+        "market": "HGWYw4mTmGA9LUxy4HQQKSY1RxfRXjZ7Sgj1XfJRvq4q",
+        "marketId": 72902382989082,
+        "yesMint": "4VroJt2hXqYGseuStHgWJMawThTBAy8Z8uLVVLqKkL2H",
+        "noMint": "CPFPwCSy6WoM1yuwMNkchTWj36tt4p33YqVm4YcACkpW",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.00008317768552534854,
+        "seedUsdc": 2
+      }
+    ],
+    "status": "open",
+    "closesAt": 1797809146
+  },
+  {
+    "id": "usdtwd-14d-2026-12-08",
+    "corridorId": "usdtwd",
+    "label": "Taiwan dollars received",
+    "tenorDays": 14,
+    "expiryTs": 1797930124,
+    "createdTs": 1796720520,
+    "spotAtCreation": 32.966166333333334,
+    "forwardAtCreation": 32.934554940958904,
+    "spotObservation": {
+      "price": 32.966166333333334,
+      "conf": 0.016483083166666666,
+      "publishTime": 1796720521,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "sigma": 0.06,
+    "rateDiff": -0.025,
+    "cap": 0.04,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 32.801335501666664,
+        "rungNotionalPerUnit": 0.010101010101010166,
+        "market": "69RrhBot2k3zXRFQgNsKo9vKEyzbfkg3zSU5H69yotWK",
+        "marketId": 190545705861585,
+        "yesMint": "DWe5itA8rs1giMgEVbWJGFiBQz5D5satpYJHjtvccifK",
+        "noMint": "82GuSxxcM7JzGc9eAvpNqqN6H1BogSkBBYgRDeYie9iv",
+        "seededPriceBps": 4591,
+        "fairDigitalAtCreation": 0.36728555184985623,
+        "seedUsdc": 40.112635215879294
+      },
+      {
+        "index": 1,
+        "strike": 32.47167383833333,
+        "rungNotionalPerUnit": 0.010307153164295979,
+        "market": "A9Ug5NCRvq3KzstMme5JV59rxrEFJwaDJ6r4NYjafr2x",
+        "marketId": 248145085755918,
+        "yesMint": "6hSCbXGRCXv7YCEZ6B9F2t3DEfo8xnqCRjuA135ekdtH",
+        "noMint": "GAALRTbSus5FjqT1vNj4tgzLqnzM8TSyoXvwYRjPNisR",
+        "seededPriceBps": 1442,
+        "fairDigitalAtCreation": 0.11533053265295085,
+        "seedUsdc": 12.595680832694544
+      },
+      {
+        "index": 2,
+        "strike": 32.142012175,
+        "rungNotionalPerUnit": 0.010519671786240359,
+        "market": "BpfC8PMnWoWSw8y56NsF7oy2seqv3eebZHgAg3JyeK51",
+        "marketId": 168882814773807,
+        "yesMint": "CmbL17bFrKVfDHoFyGt8m82ou62JmjeKxvTDcZ9uGWyV",
+        "noMint": "6vGZpnpNF75dfSNZ4EHQdh9QR1VRPdFb3JBA2F1fT6Gx",
+        "seededPriceBps": 242,
+        "fairDigitalAtCreation": 0.01936539003920318,
+        "seedUsdc": 2.1149670128416282
+      },
+      {
+        "index": 3,
+        "strike": 31.812350511666665,
+        "rungNotionalPerUnit": 0.010738831615120237,
+        "market": "BUiihr4pCr4GrUMa2dakWN7hvU2BijAqN3PigNeakMEa",
+        "marketId": 45931000738012,
+        "yesMint": "FRh66dGCwjQ3MNEwHF42Uvjer5GQdEXXkC3J3FCEtV7d",
+        "noMint": "EDyzgHDuG53SDfpGCA5CfJrKkJVv8pojmpumKfCTaJpw",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.0016180831291668363,
+        "seedUsdc": 2
+      }
+    ],
+    "status": "open",
+    "closesAt": 1797809164
+  },
+  {
+    "id": "usdvnd-14d-2026-12-08",
+    "corridorId": "usdvnd",
+    "label": "Dong your family receives",
+    "tenorDays": 14,
+    "expiryTs": 1797930142,
+    "createdTs": 1796720537,
+    "spotAtCreation": 26026.7,
+    "forwardAtCreation": 26031.69142191781,
+    "spotObservation": {
+      "price": 26026.7,
+      "conf": 13.01335,
+      "publishTime": 1796720538,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "sigma": 0.035,
+    "rateDiff": 0.005,
+    "cap": 0.03,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 25929.099875,
+        "rungNotionalPerUnit": 0.007556675062972307,
+        "market": "4fmz6q4bMEa6L1kbhmkUuw6sF8oxx2KeFVmDHZQzqZ8t",
+        "marketId": 106145280552907,
+        "yesMint": "EosxHpDcBA56a3WQqJtHX7D8zW39FUxwz1Je2nJDZuEB",
+        "noMint": "6YLUTGN3bxGq1y1BZ9rfACi4HWtApjLTXJ36DdKXtTLz",
+        "seededPriceBps": 3543,
+        "fairDigitalAtCreation": 0.2834408630531054,
+        "seedUsdc": 46.79807869620646
+      },
+      {
+        "index": 1,
+        "strike": 25733.899625000002,
+        "rungNotionalPerUnit": 0.007671751332966714,
+        "market": "5vtopRydTsP23bWFmib4mgAbvzphENWrvt6kRwvKzGzH",
+        "marketId": 254447938499161,
+        "yesMint": "HjgMArzUWyiy1KdaAVKX6dehrCUmzYkh3uNqsGRvTKUe",
+        "noMint": "7EzwgMR6ExxU38ASrcfviJvXadnSVp2MudWCpECrERxA",
+        "seededPriceBps": 587,
+        "fairDigitalAtCreation": 0.046960228004190085,
+        "seedUsdc": 7.7534637104182655
+      },
+      {
+        "index": 2,
+        "strike": 25538.699375,
+        "rungNotionalPerUnit": 0.007789476417360275,
+        "market": "3vztoHrZnEipmNG5n6fZA4tUUkCh4NyM7QezFNfvLH1C",
+        "marketId": 165856232016104,
+        "yesMint": "5T8yMLX7rXbDb1PGUR57yiLDiLAXRvXDXxon2TCKKvKL",
+        "noMint": "HkQQGNdiREAWz4LhS3Dy65F2Z4xn5nKNFS3qwX1rxZM6",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.0026690934787522713,
+        "seedUsdc": 2
+      },
+      {
+        "index": 3,
+        "strike": 25343.499125000002,
+        "rungNotionalPerUnit": 0.007909932238247208,
+        "market": "J7d4XDmaBsXgSPhNXbw9BFVY46Qivj75gfukbMakP7Qs",
+        "marketId": 53364299149837,
+        "yesMint": "6K993JcTfTg4xquRb6wbJU4AxyGuKtGCy1sKSuLwxCKs",
+        "noMint": "9qc9tS6QDkDHFytYYNgqDYwPy3j4VLAqFQr5ectDzQ2j",
+        "seededPriceBps": 100,
+        "fairDigitalAtCreation": 0.000047069467469518234,
+        "seedUsdc": 2
+      }
+    ],
+    "status": "open",
+    "closesAt": 1797809182
   }
 ]

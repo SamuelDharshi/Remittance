@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "ts": 1796720329,
+    "productId": "usdmxn-4h-2026-12-07-1796668804",
+    "corridorId": "usdmxn",
+    "accepted": false,
+    "reason": "stale/early print: |publishTime − expiry| = 37120s > 120s",
+    "obs": {
+      "price": 19.825656,
+      "conf": 0.009912828,
+      "publishTime": 1796720329,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates (reference fallback: PYTH_API_KEY not set)"
+    }
+  }
+]
