@@ -3598,3 +3598,903 @@
           "name": "creator_usdc",
           "docs": [
             "Market creator's USDC ATA — receives 50% of the swap fee. OPTIONAL: pass",
+            "`None` when the swapper IS the creator (they keep their fee share), which",
+            "also avoids a duplicate-mutable-account error with `user_collateral`.",
+            "Validated in the handler when present (owner == market.authority)."
+          ],
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "direction",
+          "type": {
+            "defined": {
+              "name": "SwapDirection"
+            }
+          }
+        },
+        {
+          "name": "amount_in",
+          "type": "u64"
+        },
+        {
+          "name": "min_output",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "vault_commit",
+      "docs": [
+        "Commit USDC on YES or NO. Anyone, any number of times, until",
+        "commit_end_ts. Min commit: 1 USDC."
+      ],
+      "discriminator": [
+        93,
+        97,
+        93,
+        186,
+        110,
+        145,
+        241,
+        119
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "CommitmentVault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "collateral_mint"
+        },
+        {
+          "name": "vault_collateral",
+          "docs": [
+            "Vault's PDA-owned collateral ATA — receives the transferred USDC."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  99,
+                  111,
+                  108,
+                  108,
+                  97,
+                  116,
+                  101,
+                  114,
+                  97,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_collateral",
+          "docs": [
+            "User's USDC source."
+          ],
+          "writable": true
+        },
+        {
+          "name": "commit_position",
+          "docs": [
+            "CommitPosition tracks this signer's commits on this vault.",
+            "init_if_needed: first commit creates it, subsequent commits update."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  109,
+                  109,
+                  105,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "account",
+                "path": "signer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "side",
+          "type": {
+            "defined": {
+              "name": "Side"
+            }
+          }
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "vault_commit_group",
+      "docs": [
+        "Commit USDC on a specific leg of a multi-outcome vault. Same rules as",
+        "`vault_commit`: anyone, any number of times, until commit_end_ts."
+      ],
+      "discriminator": [
+        148,
+        85,
+        199,
+        203,
+        20,
+        165,
+        174,
+        124
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  103,
+                  114,
+                  111,
+                  117,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.vault_id",
+                "account": "CommitmentVaultGroup"
+              }
+            ]
+          }
+        },
+        {
+          "name": "collateral_mint"
+        },
+        {
+          "name": "vault_collateral",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  103,
+                  114,
+                  111,
+                  117,
+                  112,
+                  95,
+                  99,
+                  111,
+                  108,
+                  108,
+                  97,
+                  116,
+                  101,
+                  114,
+                  97,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_collateral",
+          "writable": true
+        },
+        {
+          "name": "commit_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  109,
+                  109,
+                  105,
+                  116,
+                  95,
+                  103,
+                  114,
+                  111,
+                  117,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "account",
+                "path": "signer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "leg_index",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "void_bet_vault",
+      "docs": [
+        "Fallback when the resolver never resolves: after `market.end_ts +",
+        "void_grace_secs`, anyone can void the vault and `claim_bet` then refunds",
+        "every committer pro-rata to their stake."
+      ],
+      "discriminator": [
+        166,
+        7,
+        212,
+        72,
+        200,
+        96,
+        93,
+        150
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "bet_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  101,
+                  116,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "bet_vault.vault_id",
+                "account": "BetVault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "market_vault",
+          "writable": true
+        },
+        {
+          "name": "vault_collateral",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "bet_vault"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "bet_vault.collateral_mint",
+                "account": "BetVault"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "vault_lp_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "bet_vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdraw_liquidity",
+      "docs": [
+        "Withdraw LP shares: auto-claims pending residuals, then mints",
+        "proportional YES+NO tokens from the pool reserves."
+      ],
+      "discriminator": [
+        149,
+        158,
+        33,
+        185,
+        47,
+        243,
+        253,
+        31
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "collateral_mint",
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "yes_mint",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "no_mint",
+          "writable": true,
+          "relations": [
+            "market"
+          ]
+        },
+        {
+          "name": "lp_position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              },
+              {
+                "kind": "account",
+                "path": "signer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_yes",
+          "writable": true
+        },
+        {
+          "name": "user_no",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "shares_to_burn",
+          "type": "u128"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "BetPosition",
+      "discriminator": [
+        29,
+        52,
+        8,
+        132,
+        175,
+        149,
+        65,
+        0
+      ]
+    },
+    {
+      "name": "BetVault",
+      "discriminator": [
+        103,
+        78,
+        21,
+        234,
+        18,
+        250,
+        230,
+        209
+      ]
+    },
+    {
+      "name": "CommitPosition",
+      "discriminator": [
+        144,
+        59,
+        6,
+        201,
+        179,
+        120,
+        138,
+        51
+      ]
+    },
+    {
+      "name": "CommitPositionGroup",
+      "discriminator": [
+        72,
+        88,
+        193,
+        73,
+        54,
+        37,
+        222,
+        238
+      ]
+    },
+    {
+      "name": "CommitmentVault",
+      "discriminator": [
+        14,
+        195,
+        87,
+        111,
+        213,
+        201,
+        5,
+        129
+      ]
+    },
+    {
+      "name": "CommitmentVaultGroup",
+      "discriminator": [
+        54,
+        104,
+        214,
+        215,
+        55,
+        178,
+        183,
+        152
+      ]
+    },
+    {
+      "name": "GroupMarket",
+      "discriminator": [
+        64,
+        120,
+        105,
+        242,
+        92,
+        182,
+        3,
+        113
+      ]
+    },
+    {
+      "name": "LpPosition",
+      "discriminator": [
+        105,
+        241,
+        37,
+        200,
+        224,
+        2,
+        252,
+        90
+      ]
+    },
+    {
+      "name": "Market",
+      "discriminator": [
+        219,
+        190,
+        213,
+        55,
+        0,
+        227,
+        198,
+        154
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "LZeroSuggestion",
+      "discriminator": [
+        177,
+        83,
+        48,
+        170,
+        82,
+        64,
+        221,
+        54
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "MarketAlreadyResolved",
+      "msg": "Market already resolved"
+    },
+    {
+      "code": 6001,
+      "name": "MarketNotResolved",
+      "msg": "Market not yet resolved"
+    },
+    {
+      "code": 6002,
+      "name": "MarketExpired",
+      "msg": "Market has expired"
+    },
+    {
+      "code": 6003,
+      "name": "MarketNotExpired",
+      "msg": "Market has not expired yet"
+    },
+    {
+      "code": 6004,
+      "name": "InsufficientLiquidity",
+      "msg": "Insufficient liquidity or balance"
+    },
+    {
+      "code": 6005,
+      "name": "InsufficientOutput",
+      "msg": "Swap output below minimum"
+    },
+    {
+      "code": 6006,
+      "name": "InsufficientBalance",
+      "msg": "Insufficient user token balance"
+    },
+    {
+      "code": 6007,
+      "name": "SlippageExceeded",
+      "msg": "Slippage tolerance exceeded"
+    },
+    {
+      "code": 6008,
+      "name": "Unauthorized",
+      "msg": "Unauthorized"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidPrice",
+      "msg": "Invalid price: must be in (0, 1)"
+    },
+    {
+      "code": 6010,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6011,
+      "name": "NoResidualsToClaim",
+      "msg": "No residuals to claim"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidDuration",
+      "msg": "Invalid duration"
+    },
+    {
+      "code": 6013,
+      "name": "InvalidBudget",
+      "msg": "Invalid budget or amount"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidWinningMint",
+      "msg": "Invalid winning mint: does not match resolved side"
+    },
+    {
+      "code": 6015,
+      "name": "InsufficientVault",
+      "msg": "Insufficient vault balance"
+    },
+    {
+      "code": 6016,
+      "name": "InvalidName",
+      "msg": "Invalid name: must be 1-64 bytes"
+    },
+    {
+      "code": 6017,
+      "name": "InvalidLegCount",
+      "msg": "Invalid leg count: must be between 2 and MAX_LEGS"
+    },
+    {
+      "code": 6018,
+      "name": "InvalidLegIndex",
+      "msg": "Invalid leg index: out of bounds for this group"
+    },
+    {
+      "code": 6019,
+      "name": "LegAlreadyAttached",
+      "msg": "Leg slot already attached"
+    },
+    {
+      "code": 6020,
+      "name": "LegMismatch",
+      "msg": "Leg market does not match the slot stored on the group"
+    },
+    {
+      "code": 6021,
+      "name": "GroupAlreadyResolved",
+      "msg": "Group market already resolved"
+    },
+    {
+      "code": 6022,
+      "name": "GroupNotResolved",
+      "msg": "Group market not yet resolved"
+    },
+    {
+      "code": 6023,
+      "name": "GroupNotExpired",
+      "msg": "Group market not yet expired"
+    },
+    {
+      "code": 6024,
+      "name": "GroupIncomplete",
+      "msg": "Group market has missing legs (must attach all N legs first)"
+    },
+    {
+      "code": 6025,
+      "name": "LegEndTsMismatch",
+      "msg": "Leg market end_ts does not match group end_ts"
+    },
+    {
+      "code": 6026,
+      "name": "LegMustCascadeResolve",
+      "msg": "Leg attached to a group must resolve via resolve_group_leg"
+    },
+    {
+      "code": 6027,
+      "name": "GroupCancelTooEarly",
+      "msg": "Group can only be cancelled after expiration"
+    },
+    {
+      "code": 6028,
+      "name": "VaultAlreadyLaunched",
+      "msg": "Vault is already launched"
+    },
+    {
+      "code": 6029,
+      "name": "VaultNotLaunched",
+      "msg": "Vault is not yet launched"
+    },
+    {
+      "code": 6030,
+      "name": "CommitPhaseClosed",
+      "msg": "Vault commit phase has not started or already ended"
+    },
+    {
+      "code": 6031,
+      "name": "CommitPhaseNotEnded",
+      "msg": "Vault commit phase has not yet ended"
+    },
+    {
+      "code": 6032,
+      "name": "CommitTooSmall",
+      "msg": "Commit amount below MIN_COMMIT_USDC"
+    },
+    {
+      "code": 6033,
+      "name": "VaultBelowMinTotal",
+      "msg": "Vault total below min_total threshold"
+    },
