@@ -147,6 +147,12 @@ export function keypairWallet(kp: Keypair) {
   };
 }
 
+/** A pm-AMM client that signs with any Anchor-style wallet, such as a browser extension. */
+export function createWalletClient(connection: Connection, wallet: ReturnType<typeof keypairWallet> | Omit<ReturnType<typeof keypairWallet>, "payer">): PmAmmClient {
+  const provider = new AnchorProvider(connection, wallet as ReturnType<typeof keypairWallet>, { commitment: "confirmed" });
+  return PmAmmClient.fromProvider(provider, DEVNET.programId, DEVNET.usdcMint);
+}
+
 /** A pm-AMM client that signs with the burner. */
 export function createBurnerClient(connection: Connection, kp: Keypair): PmAmmClient {
   const provider = new AnchorProvider(connection, keypairWallet(kp), { commitment: "confirmed" });

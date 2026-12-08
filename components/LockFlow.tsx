@@ -12,7 +12,7 @@ import { PayoutStairs } from "./PayoutStairs";
 import { SourceBadge } from "./SourceBadge";
 import { timeLeft, type P } from "./useProducts";
 import { CONFIG } from "@/config";
-import { buyWithBurner } from "@/lib/burner";
+import { buyWithWallet } from "@/lib/burner";
 import { inQuote, money, pct } from "@/lib/format";
 import { trueLoss } from "@/lib/pricing";
 import type { Quote, QuoteError } from "@/lib/quote";
@@ -92,7 +92,7 @@ export function LockFlow({ p, initial, onLocked }: { p: P; initial?: number; onL
     setErr(null);
     setStatus("Preparing…");
     try {
-      const { signatures } = await buyWithBurner(p, q, (s) => {
+      const { signatures } = await buyWithWallet(p, q, (s) => {
         const m = s.match(/(\d+) of (\d+)/);
         if (m) confirmed = Number(m[1]) - 1;
         setStatus(s);
@@ -189,7 +189,7 @@ export function LockFlow({ p, initial, onLocked }: { p: P; initial?: number; onL
         ) : (
           <button type="button" onClick={buy} disabled={!quote || !selling} className="btn-primary w-full py-4 text-lg">{quote ? `Guarantee for ${money(quote.premiumUsd)}` : quoting ? "Getting your price…" : "Guarantee"}</button>
         )}
-        {quote && !stale && !status && <p className="text-center text-xs text-muted">Price held for {secsLeft}s. No wallet to install: this browser has its own.</p>}
+        {quote && !stale && !status && <p className="text-center text-xs text-muted">Price held for {secsLeft}s. You approve each step in your own wallet.</p>}
         {err && <p role="alert" className="break-words rounded-xl bg-danger-soft p-3 text-sm text-danger">{err}</p>}
 
         <p className="rounded-xl bg-lock-soft p-3 text-sm">We pay the shortfall{maxPay != null ? `, up to ${money(maxPay)}` : ""}. It pays in steps and stops at the {pct(p.cap, 0)} cap. We don&apos;t send your money.</p>

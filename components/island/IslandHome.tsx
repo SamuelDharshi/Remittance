@@ -9,7 +9,7 @@ import { Logo } from "../Logo";
 import { LockFlow } from "../LockFlow";
 import { WalletButton } from "../WalletButton";
 import { timeLeft, useCatalogue } from "../useProducts";
-import { burnerAddress } from "@/lib/burner";
+import { walletAddress } from "@/lib/burner";
 import type { Position } from "@/lib/positionTypes";
 import { DISTRICTS, IDS, districtOf, productsIn, type DistrictId, type Marks } from "./districts";
 import { IslandArt } from "./StaticIsland";
@@ -66,7 +66,7 @@ export function IslandHome() {
   }, []);
 
   const loadMarks = useCallback(async () => {
-    const j: { positions?: Position[] } | null = await fetch(`/api/positions?owner=${burnerAddress()}`).then((r) => r.json()).catch(() => null);
+    const j: { positions?: Position[] } | null = await fetch(`/api/positions?owner=${walletAddress()}`).then((r) => r.json()).catch(() => null);
     if (!j?.positions) return;
     const m: Marks = {};
     for (const pos of j.positions) {
@@ -121,7 +121,7 @@ export function IslandHome() {
         <header className={`pointer-events-none z-30 flex flex-wrap items-start justify-between gap-2 p-3 md:p-4 ${isStatic ? "relative order-first pt-9 md:pt-10" : "absolute inset-x-0 top-6"}`}>
           <div className={`${card} pointer-events-auto px-4 py-3`}>
             <div className="flex items-center gap-2 text-xl font-semibold"><Logo className="h-6 w-6 text-lock" />Remittance</div>
-            <h1 className="mt-0.5 text-sm" style={{ fontWeight: 400 }}>Guarantee what arrives.</h1>
+            <h1 className="mt-0.5 text-sm" style={{ fontWeight: 400 }}>Rates move. Home shouldn&apos;t pay.</h1>
           </div>
           <div className="flex min-w-0 max-w-full flex-col items-end gap-2">
             <div className={`${card} pointer-events-auto p-2`}><WalletButton /></div>

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Plane } from "lucide-react";
 import { TxLink } from "./TxLink";
-import { burnerAddress, claimFareWithBurner } from "@/lib/burner";
+import { walletAddress, claimFareWithWallet } from "@/lib/burner";
 import { farePayout } from "@/lib/fare";
 import { money } from "@/lib/format";
 import type { FlightView } from "@/lib/flightTypes";
@@ -17,7 +17,7 @@ export function FarePositions({ settled, onCount }: { settled: boolean; onCount:
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(() => {
-    fetch(`/api/flights?owner=${burnerAddress()}`, { cache: "no-store" })
+    fetch(`/api/flights?owner=${walletAddress()}`, { cache: "no-store" })
       .then((r) => r.json())
       .then((j) => setList((j.flights ?? []).filter((f: FlightView) => f.held > 0)))
       .catch(() => {});
@@ -35,7 +35,7 @@ export function FarePositions({ settled, onCount }: { settled: boolean; onCount:
     setBusy(f.id);
     setError(null);
     try {
-      setTxs(await claimFareWithBurner(f.rungs, f.settlement!.price));
+      setTxs(await claimFareWithWallet(f.rungs, f.settlement!.price));
     } catch (e) {
       setError((e as Error).message.split("\n")[0].slice(0, 200));
     } finally {

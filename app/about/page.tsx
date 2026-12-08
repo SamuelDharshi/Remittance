@@ -10,7 +10,7 @@ const cards = [
   [Send, "Say what must arrive", "One number, in the currency your family receives."],
   [CalendarClock, "Hold it until payday", "Weeks, not hours. Pay a small premium once."],
   [HandCoins, "We pay the shortfall", "In steps, up to a cap. You send as you always do."],
-  [Wallet, "No wallet to install", "This browser makes its own wallet and funds it for you."],
+  [Wallet, "Your own wallet", "Connect Phantom or Solflare on devnet. We never hold your keys."],
 ] as const;
 
 const prior = [

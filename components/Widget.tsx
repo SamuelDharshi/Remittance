@@ -1,5 +1,5 @@
 "use client";
-// The buy flow without site chrome, for an iframe. The purchase is signed by a devnet burner wallet in this frame.
+// The buy flow without site chrome, for an iframe. The purchase is signed by the visitor's own devnet wallet.
 import { LockFlow } from "./LockFlow";
 import { useCatalogue } from "./useProducts";
 import { WalletButton } from "./WalletButton";
@@ -28,7 +28,7 @@ export function Widget({ corridor, amount, tenor, partnerRef }: { corridor: stri
           }}
         />
       )}
-      <p className="text-xs text-muted">The lock is held by a wallet kept by your browser for this page. Browsers may keep it separate for each site that embeds this, so copy its secret key if you want to keep it.</p>
+      <p className="text-xs text-muted">Buying needs your Phantom or Solflare wallet. If it is not found inside this frame, open the site directly.</p>
     </div>
   );
 }

@@ -12,7 +12,7 @@ import { PlacesBar } from "./PlacesBar";
 import { WalletButton } from "../WalletButton";
 import { ReceiptCard, type Travel } from "./ReceiptCard";
 import { dueTravel, journeyFor, readTravelled, saveTravelled, visiblePlaces } from "./journey";
-import { burnerAddress } from "@/lib/burner";
+import { walletAddress } from "@/lib/burner";
 import type { Position } from "@/lib/positionTypes";
 import { Ticker } from "./Ticker";
 import { tripSeconds } from "./Flight";
@@ -60,7 +60,7 @@ export function WorldHome() {
   const [flying, setFlying] = useState<{ from: PlaceId; to: PlaceId } | null>(null);
   const [webgl, setWebgl] = useState(true);
   const loadCounts = useCallback(async () => {
-    const j: { positions?: Position[] } | null = await fetch(`/api/positions?owner=${burnerAddress()}`).then((r) => r.json()).catch(() => null);
+    const j: { positions?: Position[] } | null = await fetch(`/api/positions?owner=${walletAddress()}`).then((r) => r.json()).catch(() => null);
     if (!j?.positions) return;
     setPositions(j.positions);
     const m: Partial<Record<PlaceId, number>> = {};
@@ -182,7 +182,7 @@ export function WorldHome() {
       <AnimatePresence mode="wait">
         {card && <motion.div key={card} initial={{ opacity: 0, y: 24, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} className={`${chip} absolute left-4 right-4 z-30 max-h-[calc(100%-15rem)] touch-auto overflow-y-auto p-6 max-md:bottom-24 md:left-auto md:right-24 md:top-1/3 md:max-h-[60%] md:w-[380px]`}>
           <button aria-label="Close" onClick={() => setCard(null)} className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-lg hover:bg-ink/5"><X size={16} /></button>
-          <h1 className={card === "intro" ? "pr-8 text-3xl leading-tight" : "pr-8 text-2xl font-bold"} style={card === "intro" ? { fontFamily: "var(--font-hero)" } : undefined}>{card !== "intro" && <Flag id={card} className="mr-2 inline-block h-5 w-7 align-middle" />}{place ? place.title : "Guarantee what arrives."}</h1>
+          <h1 className={card === "intro" ? "pr-8 text-3xl leading-tight" : "pr-8 text-2xl font-bold"} style={card === "intro" ? { fontFamily: "var(--font-hero)" } : undefined}>{card !== "intro" && <Flag id={card} className="mr-2 inline-block h-5 w-7 align-middle" />}{place ? place.title : "Rates move. Home shouldn't pay."}</h1>
           <p className="mt-2 text-muted">{place ? place.text : "You're home in Zug. Pick a country and fly there: the clouds open when you land."}</p>
           {!place && <p className="mt-2 text-sm text-muted">We pay the shortfall. We don&apos;t send your money.</p>}
           {card !== "intro" && seen.has(card) && <Link href="/positions" aria-label={`Passport stamp for ${PLACES[card].name}. Open My locks`} className="mt-3 inline-flex min-h-11 -rotate-2 items-center gap-2 rounded-xl border-2 border-dashed border-lock px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-lock hover:bg-lock-soft"><Stamp size={18} aria-hidden />Visited {PLACES[card].name}<span className="font-semibold normal-case tracking-normal underline">My locks</span></Link>}

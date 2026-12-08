@@ -9,7 +9,7 @@ import { Tabs } from "@/components/Tabs";
 import { FarePositions } from "@/components/FarePositions";
 import { TxLink } from "@/components/TxLink";
 import { SourceBadge } from "@/components/SourceBadge";
-import { burnerAddress, claimWithBurner, unlockWithBurner } from "@/lib/burner";
+import { walletAddress, claimWithWallet, unlockWithWallet } from "@/lib/burner";
 import { inQuote, money } from "@/lib/format";
 import type { Position } from "@/lib/positionTypes";
 
@@ -87,8 +87,9 @@ export default function Positions() {
   const [fares, setFares] = useState(0);
 
   const load = useCallback(async () => {
+    if (!walletAddress()) { setList([]); return; }
     try {
-      const r = await fetch(`/api/positions?owner=${burnerAddress()}`, { cache: "no-store" });
+      const r = await fetch(`/api/positions?owner=${walletAddress()}`, { cache: "no-store" });
       if (!r.ok) throw new Error();
       setList(((await r.json()) as { positions: Position[] }).positions);
       setFailed(false);
@@ -105,7 +106,7 @@ export default function Positions() {
     setStatus("");
     setNote(null);
     try {
-      const txs = await (kind === "claim" ? claimWithBurner : unlockWithBurner)(pos.product, setStatus);
+      const txs = await (kind === "claim" ? claimWithWallet : unlockWithWallet)(pos.product, setStatus);
       if (txs.length) {
         try { localStorage.removeItem(`latch.premium.${pos.productId}`); } catch { /* storage blocked */ }
         setNote({ text: kind === "claim" ? "Claimed. The payout is in your wallet." : "Unlocked. The proceeds are in your wallet.", txs });
@@ -124,6 +125,7 @@ export default function Positions() {
     <>
       <div className="page space-y-4">
         <h1 className="text-4xl">My locks</h1>
+        {list && !walletAddress() && <p className="card text-sm">Connect your wallet (top right) to see your locks.</p>}
         <Tabs label="Locks by state" tabs={TABS} value={tab} onChange={setTab} />
         {note && (
           <div role={note.error ? "alert" : "status"} className={`card text-sm ${note.error ? "text-danger" : ""}`}>
