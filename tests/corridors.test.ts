@@ -30,12 +30,12 @@ describe("headroom", () => {
 });
 
 describe("corridor rows", () => {
-  it("open with a sellable product, and names the fallback source honestly", () => {
+  it("open with a sellable product, and names the Coinbase source honestly", () => {
     const r = mxn(rows());
     expect(r.status).toBe("open");
     expect(r.tenors.find((t) => t.days === 14)!.openProductId).toBe("p14");
     expect(r.tenors.find((t) => t.days === 30)!.openProductId).toBeNull();
-    expect(r.settlement.name).toMatch(/fallback/);
+    expect(r.settlement.name).toMatch(/Coinbase/);
   });
   it("no sellable product after closesAt", () => expect(mxn(rows({ nowTs: NOW + 1000 })).status).toBe("no-product"));
   it("pauses after three rejected prints", () => expect(mxn(rows({ log: [entry(false), entry(false), entry(false)] })).status).toBe("paused"));

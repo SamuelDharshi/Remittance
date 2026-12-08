@@ -10,7 +10,7 @@ const cards = [
   [Send, "Say what must arrive", "One number, in the currency your family receives."],
   [CalendarClock, "Hold it until payday", "Weeks, not hours. Pay a small premium once."],
   [HandCoins, "We pay the shortfall", "In steps, up to a cap. You send as you always do."],
-  [Wallet, "No wallet to install", "This browser makes a devnet wallet and funds it with play money."],
+  [Wallet, "No wallet to install", "This browser makes its own wallet and funds it for you."],
 ] as const;
 
 const prior = [
@@ -66,7 +66,7 @@ export default function About() {
           <Link href="/market" className="btn-primary">Open market <ArrowRight size={18} aria-hidden /></Link>
           <Link href="/how-it-works" className="btn-ghost">How it works</Link>
         </div>
-        <p className="mt-4 text-xs text-muted">Built on pm-AMM. Solana devnet, play money.</p>
+        <p className="mt-4 text-xs text-muted">Built on pm-AMM. Runs on Solana devnet.</p>
       </Reveal>
       <Footer />
     </>

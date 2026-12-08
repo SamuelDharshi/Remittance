@@ -28,7 +28,7 @@ const limits = [
   [Footprints, "It pays in steps", "A small move may pay nothing."],
   [Ban, "It stops at the cap", "Nothing beyond it is covered."],
   [Send, "We don't move money", "We pay the shortfall. You still send it."],
-  [Coins, "Devnet play money", "Not insurance. Not production-ready."],
+  [Coins, "No real money yet", "Runs on Solana devnet. Not insurance."],
   [FileCheck2, "Trusted operator", "Our keeper resolves the markets, and every price it accepts or rejects is logged."],
 ] as const;
 
@@ -110,7 +110,7 @@ export default function Landing() {
           <Cards items={why} />
           <ul className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 font-title text-lg font-semibold">
             <li className="flex items-center gap-2"><img src="/logos/solana.png" alt="" className="h-7 w-7 object-contain" />Solana devnet</li>
-            <li className="flex items-center gap-2"><img src="/logos/usdc.svg" alt="" className="h-7 w-7 object-contain" />USDC <span className="font-sans text-sm font-normal text-muted">(mUSDC test token here)</span></li>
+            <li className="flex items-center gap-2"><img src="/logos/usdc.svg" alt="" className="h-7 w-7 object-contain" />USDC <span className="font-sans text-sm font-normal text-muted">(devnet token)</span></li>
             <li>pm-AMM</li>
             <li>Pyth</li>
           </ul>

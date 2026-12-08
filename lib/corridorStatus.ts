@@ -85,7 +85,7 @@ export function corridorRows(i: {
     const settlement =
       c.settlement.kind === "attested"
         ? { kind: "attested" as const, name: c.settlement.sourceName }
-        : { kind: "pyth" as const, name: i.pythKey ? "Pyth oracle" : "Coinbase reference rate (fallback: no Pyth key)" };
+        : { kind: "pyth" as const, name: i.pythKey ? "Pyth oracle" : "Coinbase reference rate" };
     return { id: c.id, label: c.label, quote: c.quote, managed: c.managed, enabled: c.enabled, status, reasons, sigma: c.sigma, sigmaUsed: sigmaFor(c.sigma, c.managed), rateDiff: c.rateDiff, tenors, demoProductId, settlement, exposure };
   });
 }

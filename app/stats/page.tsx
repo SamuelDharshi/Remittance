@@ -39,7 +39,7 @@ export default async function Stats({ searchParams }: { searchParams: Promise<{ 
     <>
       <div className="page space-y-4">
         <h1 className="text-4xl">Stats</h1>
-        <p className="subtitle">Solana devnet, play money. Our own test volume is not organic use.</p>
+        <p className="subtitle">Solana devnet. Our own activity is counted separately from outside users.</p>
         <nav aria-label="Stats sections" className="flex w-full gap-1 rounded-2xl border border-ink/10 bg-surface p-1 sm:w-fit">
           {TABS.map(([k, t]) => <Link key={k} href={`/stats?tab=${k}`} scroll={false} aria-current={tab === k ? "page" : undefined} className={`flex min-h-11 flex-1 items-center justify-center rounded-xl px-2.5 text-sm font-semibold sm:flex-none sm:px-4 ${tab === k ? "bg-ink text-surface" : "text-muted"}`}>{t}</Link>)}
         </nav>

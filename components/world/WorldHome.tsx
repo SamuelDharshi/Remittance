@@ -183,7 +183,7 @@ export function WorldHome() {
           <button aria-label="Close" onClick={() => setCard(null)} className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-lg hover:bg-ink/5"><X size={16} /></button>
           <h1 className={card === "intro" ? "pr-8 text-3xl leading-tight" : "pr-8 text-2xl font-bold"} style={card === "intro" ? { fontFamily: "var(--font-hero)" } : undefined}>{card !== "intro" && <Flag id={card} className="mr-2 inline-block h-5 w-7 align-middle" />}{place ? place.title : "Guarantee what arrives."}</h1>
           <p className="mt-2 text-muted">{place ? place.text : "You're home in Chennai. Pick a country and fly there: the clouds open when you land."}</p>
-          {!place && <p className="mt-2 text-sm text-muted">We pay the shortfall. We don&apos;t send your money. Devnet play money.</p>}
+          {!place && <p className="mt-2 text-sm text-muted">We pay the shortfall. We don&apos;t send your money.</p>}
           <div className="mt-4 flex flex-wrap gap-2">
             {!place && <button onClick={() => fly(here, "newyork")} className={`${primaryBtn} border-ink/35 bg-lock`}><Plane size={16} />Fly to New York</button>}
             {!place && <button onClick={() => setCard(null)} className={secondaryBtn}>Look around</button>}

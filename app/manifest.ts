@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Remittance (devnet)",
     short_name: "Remittance",
-    description: "Guarantee what arrives. Solana devnet, play money.",
+    description: "Guarantee what arrives. Runs on Solana devnet.",
     start_url: "/",
     display: "standalone",
     background_color: "#f6f1e8",

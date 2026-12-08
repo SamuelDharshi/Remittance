@@ -203,7 +203,7 @@ export function LockFlow({ p, initial, onLocked }: { p: P; initial?: number; onL
             {tab === "terms" && (
               <div className="space-y-3">
                 <ul className="list-disc space-y-2 pl-5 text-sm">{quote.disclosures.map((d) => <li key={d}>{d}</li>)}</ul>
-                {/fallback/i.test(p.sourceName) && <p className="rounded-xl bg-warn-soft p-3 text-sm text-warn">No Pyth key was set when this lock was created, so rates come from a Coinbase reference feed: {p.sourceName}.</p>}
+                {/coinbase/i.test(p.sourceName) && <p className="rounded-xl bg-warn-soft p-3 text-sm text-warn">This lock uses Coinbase exchange rates as its reference, not the Pyth oracle.</p>}
                 <a className="inline-flex min-h-11 items-center text-sm font-semibold text-lock underline" href={quote.settlementSource.evidenceUri ?? "/api/resolution-log"} target="_blank" rel="noreferrer">Public settlement log</a>
               </div>
             )}

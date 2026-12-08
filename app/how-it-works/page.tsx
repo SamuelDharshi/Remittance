@@ -91,7 +91,7 @@ export default async function How({ searchParams }: { searchParams: Promise<{ ta
               <p>Every observation, accepted or rejected, goes into a <a className="font-semibold text-lock underline" href="/api/resolution-log">public log</a>. pm-AMM markets are resolved by their authority, which is our keeper.</p>
             </Card>
             <Card icon={Radio} title="Where the rate comes from">
-              <p>Free-floating corridors use a public Pyth oracle, read from Pyth while all trading stays on Solana devnet. Without a Pyth API key the rate comes from a Coinbase reference fallback, and it is labelled that way.</p>
+              <p>Free-floating corridors use a public Pyth oracle, read from Pyth while all trading stays on Solana devnet. Without a Pyth API key the rate comes from Coinbase, and it is labelled that way.</p>
             </Card>
             <Card icon={FileCheck2} title="Trusted operator">
               <p className="rounded-xl bg-warn-soft p-3 text-warn">Free-floating corridors settle from a public Pyth oracle. Other corridors settle from an official published rate, archived and signed, with the raw evidence public so anyone can check our work. That is a trusted operator, not a trustless oracle.</p>
@@ -109,13 +109,13 @@ export default async function How({ searchParams }: { searchParams: Promise<{ ta
                 <li>It does not move your money. It pays the shortfall.</li>
                 <li>Sales stop before expiry.</li>
                 <li>Unlocking early sells back at the pool price, minus 2%, and may return less than you paid.</li>
-                <li>Devnet play money. Not insurance, not compliant, not production-ready.</li>
+                <li>Solana devnet, no real money. Not insurance, not compliant, not production-ready.</li>
               </ul>
             </Card>
             <Card icon={Gauge} title="Measured on devnet">
               <ul className="list-disc space-y-2 pl-5">
                 <li>Each swap costs about 590k to 750k compute units, so each step is its own transaction. If a later one fails you hold a smaller lock with a lower cap.</li>
-                <li>Without <span className="mono text-sm">PYTH_API_KEY</span>, rates come from a Coinbase reference fallback and are labelled so.</li>
+                <li>Without <span className="mono text-sm">PYTH_API_KEY</span>, rates come from Coinbase and are labelled so.</li>
               </ul>
             </Card>
           </>

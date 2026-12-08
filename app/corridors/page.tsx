@@ -70,7 +70,7 @@ function Card({ r }: { r: CorridorRow }) {
           </tbody>
         </table>
       </div>
-      {r.demoProductId && r.status === "open" && <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-lock underline" href={`/lock/${r.demoProductId}`}>A short demo lock is on sale</Link>}
+      {r.demoProductId && r.status === "open" && <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-lock underline" href={`/lock/${r.demoProductId}`}>A same-day lock is on sale</Link>}
       <Exposure r={r} />
     </li>
   );
@@ -87,7 +87,7 @@ export default async function Corridors() {
         <p className="subtitle">What each currency costs to protect, who decides the settlement rate, and how much room is left.</p>
         <div className="card space-y-2 p-4 text-sm text-muted">
           <p>Model premiums are estimates on indicative σ and rate gaps. Your price comes from the live pool when you enter an amount.</p>
-          <p>Capital behind the limits: <span className="mono font-bold text-ink">{d.navUsd == null ? "unavailable" : money(d.navUsd)}</span> of devnet play money. A corridor may owe up to {pct(L.corridorFreeFloat, 0)} of it ({pct(L.corridorManaged, 0)} if managed), all corridors together {pct(L.global, 0)}. Limits on one expiry date and on new sales in 24 hours can bind sooner.</p>
+          <p>Capital behind the limits: <span className="mono font-bold text-ink">{d.navUsd == null ? "unavailable" : money(d.navUsd)}</span> of devnet funds. A corridor may owe up to {pct(L.corridorFreeFloat, 0)} of it ({pct(L.corridorManaged, 0)} if managed), all corridors together {pct(L.global, 0)}. Limits on one expiry date and on new sales in 24 hours can bind sooner.</p>
           <p>The central-bank event calendar is empty and 5-day realised volatility is not measured, so those two pause rules cannot trigger yet.</p>
         </div>
         <ul className="space-y-3">{rows.map((r) => <Card key={r.id} r={r} />)}</ul>

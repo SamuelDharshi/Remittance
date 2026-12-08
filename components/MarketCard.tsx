@@ -34,7 +34,7 @@ export function MarketCard({ r, history, i, onLock }: { r: FeedRow; history: num
           <div><dt className="text-xs text-muted">Typical cost, $500, 14 days</dt><dd className="mono font-bold">{examplePremium(r)}</dd></div>
           <div className="text-right"><dt className="text-xs text-muted">Cap</dt><dd className="mono font-bold">{pct(r.capPct, 0)}</dd></div>
         </dl>
-        <p className="flex items-start gap-1.5 text-xs text-muted"><Icon size={13} className="mt-0.5 shrink-0" aria-hidden /><span>{attested ? `Attested: ${r.sourceName}` : /fallback/i.test(r.sourceName) ? "Coinbase reference rate (fallback)" : "Pyth oracle"}</span></p>
+        <p className="flex items-start gap-1.5 text-xs text-muted"><Icon size={13} className="mt-0.5 shrink-0" aria-hidden /><span>{attested ? `Attested: ${r.sourceName}` : /coinbase/i.test(r.sourceName) ? "Coinbase reference rate" : "Pyth oracle"}</span></p>
         <div className="mt-auto"><TenorChoices r={r} onLock={onLock} /></div>
       </article>
     </motion.li>

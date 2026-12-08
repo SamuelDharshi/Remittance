@@ -135,7 +135,7 @@ export function calendarFor(s: Schedule, describe: (c: Cycle) => string, url: st
       `DTSTART;VALUE=DATE:${compact(day)}`,
       `DTEND;VALUE=DATE:${compact(addDays(day, 1))}`,
       `SUMMARY:${summary}`,
-      `DESCRIPTION:${esc(`Nothing is bought automatically. To be sent on ${c.date}. Devnet play money.\n${url}`)}`,
+      `DESCRIPTION:${esc(`Nothing is bought automatically. To be sent on ${c.date}. Solana devnet.\n${url}`)}`,
       "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${summary}`, "TRIGGER:PT9H", "END:VALARM",
       "END:VEVENT",
     ];

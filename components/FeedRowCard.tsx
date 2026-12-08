@@ -5,7 +5,7 @@ import { fmtRate, shortName, type FeedRow } from "./useFeed";
 import { inQuote, money, pct } from "@/lib/format";
 
 export const tenorLabel = (t: { tenorDays: number; demo: boolean }) =>
-  `${t.tenorDays < 1 ? `${Math.max(1, Math.round(t.tenorDays * 24))} hours` : `${Math.round(t.tenorDays)} days`}${t.demo ? " demo" : ""}`;
+  `${t.tenorDays < 1 ? `${Math.max(1, Math.round(t.tenorDays * 24))} hours` : `${Math.round(t.tenorDays)} days`}`;
 
 /** Example premium on $500, in both currencies. A model figure for 14 days. */
 export function examplePremium(r: FeedRow) {

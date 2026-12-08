@@ -50,7 +50,7 @@ async function coinbase(corridorId: string): Promise<Observation> {
   if (!res.ok) throw new Error(`coinbase ${res.status}`);
   const rate = Number(((await res.json()) as { data: { rates: Record<string, string> } }).data.rates[c.quote]);
   if (!(rate > 0)) throw new Error(`coinbase has no ${c.quote} rate`);
-  return { price: rate, conf: rate * 0.0005, publishTime: Math.floor(Date.now() / 1000), sourceKind: "pyth", sourceName: "Coinbase exchange rates (reference fallback: PYTH_API_KEY not set)" };
+  return { price: rate, conf: rate * 0.0005, publishTime: Math.floor(Date.now() / 1000), sourceKind: "pyth", sourceName: "Coinbase exchange rates" };
 }
 
 export class PythSource implements PriceSource {

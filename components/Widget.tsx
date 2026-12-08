@@ -28,7 +28,7 @@ export function Widget({ corridor, amount, tenor, partnerRef }: { corridor: stri
           }}
         />
       )}
-      <p className="text-xs text-muted">The lock is held by a test wallet kept by your browser for this page. Browsers may keep it separate for each site that embeds this, so copy its secret key if you want to keep it.</p>
+      <p className="text-xs text-muted">The lock is held by a wallet kept by your browser for this page. Browsers may keep it separate for each site that embeds this, so copy its secret key if you want to keep it.</p>
     </div>
   );
 }

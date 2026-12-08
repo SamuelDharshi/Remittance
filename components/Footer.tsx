@@ -12,7 +12,7 @@ export function Footer() {
         <nav aria-label="Footer" className="flex flex-wrap gap-x-1">
           {links.map(([h, t]) => <Link key={h} href={h} className="flex min-h-11 items-center px-2 text-muted hover:text-lock">{t}</Link>)}
         </nav>
-        <span className="flex items-center gap-2 text-xs text-muted"><img src="/logos/solana.png" alt="Solana" className="h-5 w-5 object-contain" />Devnet, play money</span>
+        <span className="flex items-center gap-2 text-xs text-muted"><img src="/logos/solana.png" alt="Solana" className="h-5 w-5 object-contain" />Solana devnet</span>
       </div>
       <div aria-hidden className="mt-4 select-none text-center font-title text-[16vw] font-bold leading-[0.8] text-ink/[0.05] lg:text-[12rem]">Remittance</div>
     </footer>

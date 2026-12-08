@@ -30,7 +30,7 @@ export function WalletButton({ className = "" }: { className?: string }) {
     setBusy(true);
     setMsg("Asking the faucet…");
     const r = await requestFunds();
-    setMsg(r.funded ? "Test funds added." : `Faucet: ${r.reason}`);
+    setMsg(r.funded ? "Funds added." : `Faucet: ${r.reason}`);
     setBusy(false);
     refresh();
   }
@@ -61,7 +61,7 @@ export function WalletButton({ className = "" }: { className?: string }) {
           <dl className="grid grid-cols-2 gap-2">
             {([["SOL", bal?.sol.toFixed(3)], ["mUSDC", bal?.usdc.toFixed(2)]] as const).map(([k, v]) => <div key={k} className="rounded-xl bg-white/70 p-2"><dt className="text-xs text-muted">{k}</dt><dd className="mono font-bold">{v ?? "…"}</dd></div>)}
           </dl>
-          <button type="button" disabled={busy} onClick={funds} className={item}><Coins size={15} aria-hidden />Get test funds</button>
+          <button type="button" disabled={busy} onClick={funds} className={item}><Coins size={15} aria-hidden />Add funds</button>
           <button type="button" onClick={copy} className={item}><KeyRound size={15} aria-hidden />Copy secret key</button>
           <button type="button" onClick={fresh} className={`${item} ${confirmNew ? "text-danger" : ""}`}><RefreshCw size={15} aria-hidden />{confirmNew ? "Yes, make a new wallet" : "New wallet"}</button>
           {msg && <p role="status" className="break-words rounded-lg bg-white/70 p-2 text-xs">{msg}</p>}
