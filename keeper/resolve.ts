@@ -47,7 +47,7 @@ async function resolveProduct(p: LockProduct): Promise<LockProduct> {
       log.push({ rung: r.index, obs, side, tx });
       console.log(`${p.id} rung ${r.index}: K=${r.strike.toFixed(4)} S_T=${obs.price} → ${side}  ${tx}`);
     } catch (e) {
-      console.log(`${p.id} rung ${r.index}: resolve failed, will retry — ${(e as Error).message.slice(0, 160)}`);
+      console.log(`${p.id} rung ${r.index}: resolve failed, will retry — ${String((e as Error)?.message ?? e).slice(0, 160)}`);
     }
   }
 
