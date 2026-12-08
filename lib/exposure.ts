@@ -3,6 +3,7 @@
 import { Connection, PublicKey } from "@solana/web3.js";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { getCorridor } from "@/config/corridors";
+import type { FlightProduct } from "./flights";
 import { USDC_MINT } from "./pmamm";
 import { lossFraction } from "./pricing";
 import type { LockProduct } from "./products";
@@ -13,8 +14,11 @@ const u64 = (a: { data: Buffer } | null, offset: number): number => (a ? Number(
 
 export type Book = { open: OpenLock[]; navUsd: number; byProduct: Record<string, number> };
 
-export async function readBook(conn: Connection, products: LockProduct[], keeper: PublicKey, nowTs: number): Promise<Book> {
-  const live = products.filter((p) => statusAt(p, nowTs) !== "resolved");
+export async function readBook(conn: Connection, products: LockProduct[], keeper: PublicKey, nowTs: number, flights: FlightProduct[] = []): Promise<Book> {
+  // currency locks and flight fare locks share one book: both are paid from the same capital
+  const fares = flights.map((f) => ({ ...f, corridorId: `fare-${f.from}-${f.to}`.toLowerCase(), managed: true, status: f.status as LockProduct["status"] }));
+  const currency = products.map((p) => ({ ...p, managed: getCorridor(p.corridorId)!.managed }));
+  const live = [...currency.filter((p) => statusAt(p, nowTs) !== "resolved"), ...fares.filter((f) => f.status !== "resolved")];
   const mints = live.flatMap((p) => p.rungs.map((r) => new PublicKey(r.yesMint)));
   const keys = [...mints, ...mints.map((m) => getAssociatedTokenAddressSync(m, keeper)), getAssociatedTokenAddressSync(USDC_MINT, keeper)];
   const infos: ({ data: Buffer } | null)[] = [];
@@ -28,11 +32,10 @@ export async function readBook(conn: Connection, products: LockProduct[], keeper
     for (let j = 0; j < p.rungs.length; j++, k++) owed += Math.max(0, u64(infos[k], 36) - u64(infos[mints.length + k], 64)); // mint supply @36, token amount @64
     byProduct[p.id] = owed;
     if (owed > 0) {
-      const c = getCorridor(p.corridorId)!;
-      open.push({ corridorId: p.corridorId, managed: c.managed, notional: owed / lossFraction(p.cap), cap: p.cap, expiryTs: p.expiryTs, createdTs: p.createdTs });
+      open.push({ corridorId: p.corridorId, managed: p.managed, notional: owed / lossFraction(p.cap), cap: p.cap, expiryTs: p.expiryTs, createdTs: p.createdTs });
     }
   }
   // NAV in Phase A = the keeper's free mUSDC plus what it has seeded into unresolved ladders (carried at cost).
-  const navUsd = u64(infos[infos.length - 1], 64) + live.reduce((a, p) => a + p.rungs.reduce((s, r) => s + r.seedUsdc, 0), 0);
+  const navUsd = u64(infos[infos.length - 1], 64) + live.reduce((a, p) => a + p.rungs.reduce((s: number, r: { seedUsdc: number }) => s + r.seedUsdc, 0), 0);
   return { open, navUsd, byProduct };
 }

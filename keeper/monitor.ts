@@ -9,6 +9,7 @@ import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { assertDevnet } from "@/config";
 import { CORRIDORS } from "@/config/corridors";
 import { readBook } from "@/lib/exposure";
+import { loadFlights } from "@/lib/flights";
 import { checkAlerts } from "@/lib/monitor";
 import { newConnection } from "@/lib/pmamm";
 import { loadProducts, loadResolutionLog } from "@/lib/products";
@@ -22,7 +23,7 @@ async function main() {
   const products = loadProducts();
   const nowTs = Math.floor(Date.now() / 1000);
   const warn = (what: string) => (e: Error) => (console.error(`${what}: ${e.message}`), null);
-  const book = await readBook(connection, products, keeper, nowTs).catch(warn("could not read exposure"));
+  const book = await readBook(connection, products, keeper, nowTs, loadFlights()).catch(warn("could not read exposure"));
   const lamports = await connection.getBalance(keeper).catch(warn("could not read keeper balance"));
   const minSol = Number(process.env.MONITOR_MIN_SOL);
   const alerts = checkAlerts({

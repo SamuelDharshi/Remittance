@@ -3,6 +3,7 @@ import { CENTRAL_BANK_EVENTS } from "@/config/calendar";
 import { CORRIDORS } from "@/config/corridors";
 import { corridorRows, type CorridorRow } from "./corridorStatus";
 import { readBook, type Book } from "./exposure";
+import { loadFlights } from "./flights";
 import { newConnection } from "./pmamm";
 import { loadProducts, loadResolutionLog } from "./products";
 import { simPayer } from "./server";
@@ -17,7 +18,7 @@ export async function loadCorridorData(): Promise<CorridorData> {
   let book: Book | null = cache && now - cache.at < 30 ? cache.book : null;
   if (!book) {
     try {
-      book = await readBook(newConnection(), products, simPayer(), now);
+      book = await readBook(newConnection(), products, simPayer(), now, loadFlights());
       cache = { at: now, book };
     } catch {
       book = null; // shown as "unavailable", never as zero exposure

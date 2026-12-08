@@ -6,6 +6,7 @@ import { getCorridor } from "@/config/corridors";
 import { buildQuote, type Quote, type QuoteError } from "./quote";
 import { getProduct, loadProducts, loadResolutionLog } from "./products";
 import { readBook } from "./exposure";
+import { loadFlights } from "./flights";
 import { consecutiveRejections } from "./corridorStatus";
 import { circuitBreakers } from "./risk";
 import { CONFIG } from "@/config";
@@ -38,7 +39,7 @@ export async function quoteFor(productId: string, deliveredAmount: number): Prom
 
   const now = Math.floor(Date.now() / 1000);
   const connection = newConnection();
-  const book = await readBook(connection, loadProducts(), simPayer(), now);
+  const book = await readBook(connection, loadProducts(), simPayer(), now, loadFlights());
 
   // §9.5 circuit breakers: pause NEW sales on this corridor
   const rejected = consecutiveRejections(loadResolutionLog(), c.id);
