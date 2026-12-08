@@ -4498,3 +4498,903 @@
       "name": "VaultBelowMinTotal",
       "msg": "Vault total below min_total threshold"
     },
+    {
+      "code": 6034,
+      "name": "InvalidCommitDuration",
+      "msg": "Invalid commit duration: must be 1 min ≤ d ≤ 7 days"
+    },
+    {
+      "code": 6035,
+      "name": "InvalidMarketDuration",
+      "msg": "Invalid market duration: must be 5 min ≤ d ≤ 30 days"
+    },
+    {
+      "code": 6036,
+      "name": "AlreadyClaimed",
+      "msg": "Commit position already claimed"
+    },
+    {
+      "code": 6037,
+      "name": "RefundNotAvailable",
+      "msg": "Refund only available if vault is unlaunched and either commit ended below threshold OR commit ended without launch"
+    },
+    {
+      "code": 6038,
+      "name": "NoCommitFunds",
+      "msg": "Commit position has no funds to claim or refund"
+    },
+    {
+      "code": 6039,
+      "name": "VaultGroupLegOutOfBounds",
+      "msg": "Vault group leg index out of bounds (>= leg_count)"
+    },
+    {
+      "code": 6040,
+      "name": "VaultGroupLegAlreadyLaunched",
+      "msg": "Vault group leg already launched"
+    },
+    {
+      "code": 6041,
+      "name": "VaultGroupNotAllLegsLaunched",
+      "msg": "Vault group: not all legs launched yet"
+    },
+    {
+      "code": 6042,
+      "name": "VaultGroupInsufficientLegShare",
+      "msg": "Vault group leg has insufficient share (< 100 bps after rounding)"
+    },
+    {
+      "code": 6043,
+      "name": "VaultGroupNotInitialized",
+      "msg": "Vault group: group market not yet created"
+    },
+    {
+      "code": 6044,
+      "name": "InvalidLegName",
+      "msg": "Invalid leg name: must be 1-32 bytes"
+    },
+    {
+      "code": 6045,
+      "name": "InvalidMarket",
+      "msg": "Market account does not match the one stored on the vault"
+    },
+    {
+      "code": 6046,
+      "name": "InvalidVault",
+      "msg": "Market vault token account does not match market.vault"
+    },
+    {
+      "code": 6047,
+      "name": "BetVaultInvalidOdds",
+      "msg": "Bet vault needs stakes on both sides with odds in [1%, 99%]"
+    },
+    {
+      "code": 6048,
+      "name": "NotOnAllowlist",
+      "msg": "Signer is not on this bet vault's allowlist"
+    },
+    {
+      "code": 6049,
+      "name": "AllowlistTooLong",
+      "msg": "Allowlist longer than MAX_BET_ALLOWLIST"
+    },
+    {
+      "code": 6050,
+      "name": "InvalidLpBps",
+      "msg": "lp_bps must be between 0 and 10_000"
+    },
+    {
+      "code": 6051,
+      "name": "BetVaultNotSettled",
+      "msg": "Bet vault not settled yet"
+    },
+    {
+      "code": 6052,
+      "name": "BetVaultAlreadySettled",
+      "msg": "Bet vault already settled"
+    },
+    {
+      "code": 6053,
+      "name": "InvalidVoidGrace",
+      "msg": "void_grace_secs must be between 5 min and 30 days"
+    },
+    {
+      "code": 6054,
+      "name": "VoidTooEarly",
+      "msg": "Void grace period has not elapsed yet"
+    }
+  ],
+  "types": [
+    {
+      "name": "BetPosition",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "yes_amount",
+            "type": "u64"
+          },
+          {
+            "name": "no_amount",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "BetVault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "resolver",
+            "docs": [
+              "Only key allowed to resolve (defaults to `authority`). Launch is",
+              "allowed to either `authority` or `resolver`."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "vault_id",
+            "type": "u64"
+          },
+          {
+            "name": "collateral_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "docs": [
+              "UTF-8 zero-padded name (becomes the launched market's name)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "commit_end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "market_end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "yes_total",
+            "type": "u64"
+          },
+          {
+            "name": "no_total",
+            "type": "u64"
+          },
+          {
+            "name": "commit_count",
+            "type": "u32"
+          },
+          {
+            "name": "min_total",
+            "type": "u64"
+          },
+          {
+            "name": "lp_bps",
+            "docs": [
+              "Requested share of the pot deposited as liquidity, in bps (0..=10_000)."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "effective_lp_bps",
+            "docs": [
+              "Share actually deposited at launch: `min(lp_bps, favourite share)`."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "allowlist_len",
+            "docs": [
+              "Number of used `allowlist` slots. 0 = anyone may commit."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "allowlist",
+            "type": {
+              "array": [
+                "pubkey",
+                8
+              ]
+            }
+          },
+          {
+            "name": "launched",
+            "type": "bool"
+          },
+          {
+            "name": "price_bps",
+            "docs": [
+              "Launch price (bps of YES) = odds implied by the stakes."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "market",
+            "docs": [
+              "The launched Market PDA. `Pubkey::default()` pre-launch."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "winning_side",
+            "docs": [
+              "Set by `settle_bet_vault`: 1 = YES, 2 = NO."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "settled",
+            "type": "bool"
+          },
+          {
+            "name": "payout_pool",
+            "docs": [
+              "Vault collateral balance frozen at settlement — what winners split."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "claimed_stake",
+            "docs": [
+              "Winning-side stake already claimed, and USDC paid for it (dust sweep)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "paid_out",
+            "type": "u64"
+          },
+          {
+            "name": "refunding",
+            "docs": [
+              "Set by the first `refund_bet`: the vault can then never launch, so a",
+              "partial refund can't flip it back to launchable and trap the rest."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "void_grace_secs",
+            "docs": [
+              "Grace period after `market.end_ts` before `void_bet_vault` opens."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "voided",
+            "docs": [
+              "Set by `void_bet_vault`: the resolver never showed up, so `claim_bet`",
+              "refunds every committer pro-rata to their stake instead of paying the",
+              "winning side."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                54
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CommitPosition",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "yes_amount",
+            "type": "u64"
+          },
+          {
+            "name": "no_amount",
+            "type": "u64"
+          },
+          {
+            "name": "claimed",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CommitPositionGroup",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "leg_amounts",
+            "type": {
+              "array": [
+                "u64",
+                8
+              ]
+            }
+          },
+          {
+            "name": "claimed",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CommitmentVault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault_id",
+            "type": "u64"
+          },
+          {
+            "name": "collateral_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "docs": [
+              "UTF-8 zero-padded vault name (becomes the launched market's name)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "commit_end_ts",
+            "docs": [
+              "When the commit phase ends. After this, no more commits, launch",
+              "becomes available, refund becomes available."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "market_end_ts",
+            "docs": [
+              "Duration of the launched market (added to launch time to get end_ts)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "yes_total",
+            "type": "u64"
+          },
+          {
+            "name": "no_total",
+            "type": "u64"
+          },
+          {
+            "name": "commit_count",
+            "type": "u32"
+          },
+          {
+            "name": "min_total",
+            "docs": [
+              "Below this threshold, launch is refused → committers must refund."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "launched",
+            "type": "bool"
+          },
+          {
+            "name": "winning_price_bps",
+            "docs": [
+              "Set at launch to the initial_price_bps computed from the commit ratio.",
+              "Kept for transparency post-launch."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "market",
+            "docs": [
+              "The launched Market PDA. `Pubkey::default()` pre-launch."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "lp_position",
+            "docs": [
+              "The LpPosition PDA owned by the vault (seeds [b\"lp\", market, vault]).",
+              "Holds the LP shares minted at launch; claim_committer distributes them",
+              "pro-rata. `Pubkey::default()` pre-launch."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "launch_excess_yes",
+            "docs": [
+              "Entry-side surplus of the launch deposit (whole pot). Split pro-rata to",
+              "committers in `claim_committer`. Carved from `_reserved` (was 32 bytes):",
+              "vaults launched before this field existed read 0."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "launch_excess_no",
+            "type": "u64"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CommitmentVaultGroup",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault_id",
+            "type": "u64"
+          },
+          {
+            "name": "collateral_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "docs": [
+              "UTF-8 zero-padded vault name (becomes the launched GroupMarket name)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "leg_count",
+            "docs": [
+              "2..=MAX_VAULT_LEGS."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "leg_names",
+            "docs": [
+              "Per-leg human-readable label (e.g. \"Trump\", \"Biden\", \"Other\"). Used to",
+              "derive the launched market names. UTF-8, zero-padded, max 32 bytes."
+            ],
+            "type": {
+              "array": [
+                {
+                  "array": [
+                    "u8",
+                    32
+                  ]
+                },
+                8
+              ]
+            }
+          },
+          {
+            "name": "leg_totals",
+            "docs": [
+              "Per-leg committed USDC totals (raw u64, 6 decimals)."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                8
+              ]
+            }
+          },
+          {
+            "name": "commit_end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "market_end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "commit_count",
+            "type": "u32"
+          },
+          {
+            "name": "min_total",
+            "type": "u64"
+          },
+          {
+            "name": "group_market_initialized",
+            "docs": [
+              "True iff the wrapping GroupMarket account has been created."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "legs_launched",
+            "docs": [
+              "Number of legs whose underlying Market has been launched + attached.",
+              "Once `legs_launched == leg_count` the vault is fully launched and",
+              "`claim_committer_group` / `refund_commit_group` is gated accordingly."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "group_market",
+            "docs": [
+              "GroupMarket PDA. `Pubkey::default()` until launch_vault_group_market."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "GroupMarket",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "group_id",
+            "type": "u64"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "leg_count",
+            "docs": [
+              "Actual number of legs (≤ MAX_LEGS)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "legs",
+            "docs": [
+              "Pubkeys of attached binary Market PDAs. Slots [0..leg_count) must be",
+              "populated before resolution. Pubkey::default() = empty slot."
+            ],
+            "type": {
+              "array": [
+                "pubkey",
+                32
+              ]
+            }
+          },
+          {
+            "name": "resolved",
+            "type": "bool"
+          },
+          {
+            "name": "winning_leg",
+            "docs": [
+              "Winning leg index (0..leg_count). NO_WINNING_LEG (0xFF) = unresolved."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "name",
+            "docs": [
+              "Human-readable group name (UTF-8, zero-padded)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "total_seeded_bps",
+            "docs": [
+              "Cumulative bps seeded across all attached legs. Incremented by",
+              "`attach_leg_to_group`, checked by `resolve_group` so Σ p_i ≈ 1 at",
+              "settlement (paper invariant for categorical markets)."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "_reserved",
+            "docs": [
+              "Reserved for future expansion."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                28
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "LZeroSuggestion",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "suggested_l_zero",
+            "type": "u128"
+          },
+          {
+            "name": "estimated_pool_value",
+            "type": "u64"
+          },
+          {
+            "name": "estimated_daily_lvr",
+            "type": "u64"
+          },
+          {
+            "name": "warning_high_sigma",
+            "type": "bool"
+          },
+          {
+            "name": "warning_short_duration",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpPosition",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "shares",
+            "type": "u128"
+          },
+          {
+            "name": "collateral_deposited",
+            "type": "u64"
+          },
+          {
+            "name": "yes_per_share_checkpoint",
+            "type": "u128"
+          },
+          {
+            "name": "no_per_share_checkpoint",
+            "type": "u128"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "excess_yes",
+            "docs": [
+              "Entry-side surplus owed to this LP (see `Market::unclaimed_excess_*`).",
+              "Fits in the former 16-byte tail padding, so LEN is unchanged and",
+              "pre-existing positions read as 0."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "excess_no",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Market",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_id",
+            "type": "u64"
+          },
+          {
+            "name": "collateral_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "yes_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "no_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "l_zero",
+            "type": "u128"
+          },
+          {
+            "name": "reserve_yes",
+            "type": "u128"
+          },
+          {
+            "name": "reserve_no",
+            "type": "u128"
+          },
+          {
+            "name": "last_accrual_ts",
+            "type": "i64"
+          },
+          {
+            "name": "cum_yes_per_share",
+            "type": "u128"
+          },
+          {
+            "name": "cum_no_per_share",
+            "type": "u128"
+          },
+          {
+            "name": "total_yes_distributed",
+            "type": "u64"
+          },
+          {
+            "name": "total_no_distributed",
+            "type": "u64"
+          },
+          {
+            "name": "total_lp_shares",
+            "type": "u128"
+          },
+          {
+            "name": "resolved",
+            "type": "bool"
+          },
+          {
+            "name": "winning_side",
+            "type": "u8"
+          },
