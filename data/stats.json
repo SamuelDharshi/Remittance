@@ -1,11 +1,11 @@
 {
-  "updatedAt": 1796734841,
+  "updatedAt": 1796740760,
   "marketsCreated": 64,
   "products": 15,
-  "rungsResolved": 4,
-  "locksSold": 5,
-  "notionalUsd": 1078.2234036666778,
-  "premiumCollected": 6.453268000000055,
+  "rungsResolved": 8,
+  "locksSold": 6,
+  "notionalUsd": 1186.6663356666775,
+  "premiumCollected": 6.934045000000054,
   "claimsPaid": 0,
   "lossRatio": 0,
   "outstandingExposure": null,
@@ -21,8 +21,8 @@
       "claims": 0
     },
     "usdinr": {
-      "locks": 1,
-      "premium": 5.618874000000002,
+      "locks": 2,
+      "premium": 6.0996510000000015,
       "claims": 0
     },
     "usdbrl": {
@@ -32,5 +32,5 @@
     }
   },
   "printsRejected": 2,
-  "printsAccepted": 2
+  "printsAccepted": 3
 }

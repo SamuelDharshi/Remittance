@@ -64,5 +64,24 @@
       "already-resolved",
       "already-resolved"
     ]
+  },
+  {
+    "ts": 1796739315,
+    "productId": "usdbrl-4h-2026-12-08-1796724902",
+    "corridorId": "usdbrl",
+    "accepted": true,
+    "obs": {
+      "price": 5.7747166666666665,
+      "conf": 0.002887358333333333,
+      "publishTime": 1796739310,
+      "sourceKind": "pyth",
+      "sourceName": "Coinbase exchange rates"
+    },
+    "txs": [
+      "57BDir88FiA7TVFjfZJWuGYb7UHpjQDhdBKn1DrnCNV7gpSfvsutuPFdRcJZYAXRMPt2qFkrrrPoT2qNQg2Mx6ov",
+      "5cDRyhoA6uan1hRyxrPiiY5mQ31vMF1U97FrVtdvBXJk8DbAFE1azZ7ifqNqTbbB852RX6KhbppGrwHeKJXEHx5N",
+      "QNMwbrpGuuNXbskFbmz3m2b73HQej4uHeh9U4hgA3icmCMssnu7pcqSHpZEg1ifXu9FzcwPc3cVVuhf2CdoG3Ww",
+      "47MCsu6Wkkgj9xFgr6tWR2tVDBhTtdZrypMrzfZdk9qzLq4buVNeL2HehSaKN9RmBUNjwkz9RdHjAffCygREWnaX"
+    ]
   }
 ]

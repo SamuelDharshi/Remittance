@@ -186,5 +186,78 @@
         "tx": "26dxWYikNiRn9ftevoHTBbx4w3Lh7nWRECY19XJo4soL8RzSo5dHVCvqLD2hHieCyBrY685F5xsEbB2FkfkZKzZD"
       }
     ]
+  },
+  {
+    "id": "zrh-maa-2026-12-29-1796741466",
+    "from": "ZRH",
+    "to": "MAA",
+    "date": "2026-12-29",
+    "createdTs": 1796741466,
+    "expiryTs": 1797346264,
+    "closesAt": 1797259864,
+    "fareAtCreation": {
+      "from": "ZRH",
+      "to": "MAA",
+      "date": "2026-12-29",
+      "fetchedAt": 1796741458,
+      "rawHash": "6e4cbfd7ed88fee5c921c223097a56370c23638a96a57c0fa42cd5e28d4c519b",
+      "price": 926,
+      "airline": "British Airways",
+      "flights": "BA 725, BA 139, 6E 136",
+      "stops": 2,
+      "departs": "2026-12-29 06:50",
+      "arrives": "2026-12-30 06:15",
+      "durationMin": 1135
+    },
+    "cap": 0.25,
+    "sigma": 0.35,
+    "rungs": [
+      {
+        "index": 0,
+        "strike": 949.1499999999999,
+        "rungNotionalPerUnit": 0.05,
+        "market": "7k4Ui8QwcXALYwFpFTr9qaC2JuyV79nuR2rzgmJUNMrN",
+        "yesMint": "666bwqhskJRMtVwfXuiuMrPtTrdJ5wgKPH1KB76uwgCo",
+        "noMint": "BNDCvC4f213TrTLWUXDb9cJXs5z7ntYm1Ux8U2giB8dT",
+        "seedUsdc": 144.7813850110976
+      },
+      {
+        "index": 1,
+        "strike": 995.4499999999999,
+        "rungNotionalPerUnit": 0.05,
+        "market": "CgAeY6iUC15Mze1fXSGQbn4gf4GPKvmrrqRXzKGozEHt",
+        "yesMint": "E9hoysJg2PQp6saHq9QPTCrJFbTJFPPawMibgkyRK2cx",
+        "noMint": "Hx32hKYbnbTrFLybh9CDrm3XHQGSSbgakmLirpDMuFAS",
+        "seedUsdc": 31.572868936399004
+      },
+      {
+        "index": 2,
+        "strike": 1041.75,
+        "rungNotionalPerUnit": 0.05,
+        "market": "2FRJbx4SjE21x5zV3EB6aevMKad7sTtWTUshEnJnJX8C",
+        "yesMint": "EASyjAuyXTB7p9dUCQZyjb42h2RvYBeEDbRCT8tsKSsP",
+        "noMint": "FRNs9rzigSqYgfGrNUQ3evC8oMFCbrxvnGPqNRwxoWhV",
+        "seedUsdc": 25
+      },
+      {
+        "index": 3,
+        "strike": 1088.05,
+        "rungNotionalPerUnit": 0.05,
+        "market": "2tkmZnDoP63DeY3zEMUawztNsFmUCtELvnV2LiDMQrgr",
+        "yesMint": "3xr7Z7WNJ1DYYbqKzUvKQAXGt3iT4qsYLuC2kM7fNALh",
+        "noMint": "2cF12XDgm2T7vKoLrhBeqyjogWT8Zmdb8povpQVVpS2K",
+        "seedUsdc": 25
+      },
+      {
+        "index": 4,
+        "strike": 1134.3500000000001,
+        "rungNotionalPerUnit": 0.05,
+        "market": "3CLcuYMdKzuxpuZJ7CRHjUzLByanXD11bHHTdpoUPiNt",
+        "yesMint": "55ittiCvCpkt7hEuJSWNkzFzE4T8i3b135qSPLQ56Bx4",
+        "noMint": "BHd6MTXXECoTyR7RyeSSR73nbMg92VPT7V9AY63oNZTb",
+        "seedUsdc": 25
+      }
+    ],
+    "status": "open"
   }
 ]
