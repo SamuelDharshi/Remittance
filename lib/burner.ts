@@ -5,6 +5,7 @@ import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { createBurnerClient, exportBurner, fundBurner, getBalances, importBurner, loadOrCreateBurner, resetBurner, type FundResult } from "./burnerKit";
 import { buyLockTx } from "./pmamm";
 import { settlementSide } from "./pricing";
+import { fareSide } from "./fare";
 import { CONFIG } from "@/config";
 import type { P } from "./view";
 import type { Quote } from "./quote";
@@ -80,6 +81,37 @@ export async function unlockWithBurner(p: P, onStatus: (s: string) => void = () 
     if (raw === 0) continue;
     onStatus(`Unlocking step ${r.index + 1}…`);
     out.push(await client.send.swap(new PublicKey(r.market), "yesToUsdc", raw, 1));
+  }
+  return out;
+}
+
+// ───────────── flight fare locks ─────────────
+type FareRungRef = { index: number; strike: number; market: string; yesMint: string; noMint: string };
+
+export async function buyFareWithBurner(rungs: FareRungRef[], quote: { premiumUsd: number; rungs: { index: number; usdcInRaw: number; minOutRaw: number }[] }, onStatus: (s: string) => void): Promise<{ signatures: string[] }> {
+  const c = conn(), kp = keypair();
+  onStatus("Funding your wallet…");
+  let b = await getBalances(c, kp.publicKey);
+  if (b.sol < 0.01 || b.usdc < quote.premiumUsd) {
+    const f = await requestFunds();
+    if (f.funded) b = await getBalances(c, kp.publicKey);
+    if (b.sol < 0.01 || b.usdc < quote.premiumUsd) throw new Error(f.funded ? "Not enough funds in this wallet." : `Not enough funds. Faucet: ${f.reason}`);
+  }
+  const res = await buyLockTx(
+    createBurnerClient(c, kp),
+    quote.rungs.map((q) => ({ market: new PublicKey(rungs[q.index].market), yesMint: new PublicKey(rungs[q.index].yesMint), noMint: new PublicKey(rungs[q.index].noMint), usdcInRaw: q.usdcInRaw, minOutRaw: q.minOutRaw })),
+    (done, total) => onStatus(done < total ? `Confirming ${done + 1} of ${total}…` : "Locked"),
+  );
+  return { signatures: res.signatures };
+}
+
+/** Claim every step whose settled fare ended ABOVE the strike (the fare direction, not the rate direction). */
+export async function claimFareWithBurner(rungs: FareRungRef[], settledFare: number): Promise<string[]> {
+  const c = conn(), kp = keypair(), client = createBurnerClient(c, kp);
+  const out: string[] = [];
+  for (const r of rungs) {
+    if (fareSide(settledFare, r.strike) !== "yes" || (await yesHeld(c, kp.publicKey, r.yesMint)) === 0) continue;
+    out.push(await client.send.claimWinnings(new PublicKey(r.market)));
   }
   return out;
 }
