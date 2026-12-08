@@ -158,7 +158,8 @@ export function WorldHome() {
     return () => window.removeEventListener("keydown", key);
   }, []);
   const place = card && card !== "intro" ? PLACES[card] : null;
-  const about = card !== null && card !== "intro" && MARKETS[card].length === 0;
+  const atHome = card === "intro" || card === HOME;
+  const about = card !== null && card !== "intro" && card !== HOME && MARKETS[card].length === 0;
   return (
     <MotionConfig reducedMotion="user">
     <div className="fixed inset-x-0 bottom-0 top-6 touch-none overflow-hidden bg-sky text-ink"
@@ -182,15 +183,16 @@ export function WorldHome() {
         {card && <motion.div key={card} initial={{ opacity: 0, y: 24, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} className={`${chip} absolute left-4 right-4 z-30 max-h-[calc(100%-15rem)] touch-auto overflow-y-auto p-6 max-md:bottom-24 md:left-auto md:right-24 md:top-1/3 md:max-h-[60%] md:w-[380px]`}>
           <button aria-label="Close" onClick={() => setCard(null)} className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-lg hover:bg-ink/5"><X size={16} /></button>
           <h1 className={card === "intro" ? "pr-8 text-3xl leading-tight" : "pr-8 text-2xl font-bold"} style={card === "intro" ? { fontFamily: "var(--font-hero)" } : undefined}>{card !== "intro" && <Flag id={card} className="mr-2 inline-block h-5 w-7 align-middle" />}{place ? place.title : "Guarantee what arrives."}</h1>
-          <p className="mt-2 text-muted">{place ? place.text : "You're home in Chennai. Pick a country and fly there: the clouds open when you land."}</p>
+          <p className="mt-2 text-muted">{place ? place.text : "You're home in Zug. Pick a country and fly there: the clouds open when you land."}</p>
           {!place && <p className="mt-2 text-sm text-muted">We pay the shortfall. We don&apos;t send your money.</p>}
           {card !== "intro" && seen.has(card) && <Link href="/positions" aria-label={`Passport stamp for ${PLACES[card].name}. Open My locks`} className="mt-3 inline-flex min-h-11 -rotate-2 items-center gap-2 rounded-xl border-2 border-dashed border-lock px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-lock hover:bg-lock-soft"><Stamp size={18} aria-hidden />Visited {PLACES[card].name}<span className="font-semibold normal-case tracking-normal underline">My locks</span></Link>}
           <div className="mt-4 flex flex-wrap gap-2">
-            {!place && <button onClick={() => fly(here, "mexico")} className={`${primaryBtn} border-ink/35 bg-lock`}><Plane size={16} />Fly to Mexico City</button>}
-            {!place && <button onClick={() => setCard(null)} className={secondaryBtn}>Look around</button>}
-            {about
+            {atHome && <button data-primary onClick={() => fly(here, "chennai")} className={`${primaryBtn} border-ink/35 bg-lock`}><Plane size={16} />Fly to Chennai</button>}
+            {atHome && <button onClick={() => fly(here, "mexico")} className={secondaryBtn}>Fly to Mexico City</button>}
+            {card === "intro" && <button onClick={() => setCard(null)} className={secondaryBtn}>Look around</button>}
+            {!atHome && (about
               ? <Link data-primary href="/about" className={`${primaryBtn} border-black/40 bg-ink`}>About<kbd className="rounded-md bg-white/15 px-1.5 py-0.5 text-[11px] max-sm:hidden">Enter</kbd></Link>
-              : <button data-primary onClick={() => { setDrawer(card !== "intro" ? card : here); setCard(null); }} className={`${primaryBtn} border-black/40 bg-ink`}>{place ? place.cta : "See locks"}<kbd className="rounded-md bg-white/15 px-1.5 py-0.5 text-[11px] max-sm:hidden">Enter</kbd></button>}
+              : <button data-primary onClick={() => { if (card) setDrawer(card); setCard(null); }} className={`${primaryBtn} border-black/40 bg-ink`}>{place?.cta}<kbd className="rounded-md bg-white/15 px-1.5 py-0.5 text-[11px] max-sm:hidden">Enter</kbd></button>)}
           </div>
         </motion.div>}
       </AnimatePresence>

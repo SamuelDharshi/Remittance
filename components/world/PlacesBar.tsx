@@ -7,11 +7,12 @@ import { useFeed, fmtRate, shortName, type FeedRow } from "../useFeed";
 import { Flag } from "./Flag";
 import { HOME, IDS, MARKETS, PLACES, type PlaceId } from "./map";
 
-const CHIP = { "Open now": "bg-emerald-100 text-emerald-900", "Between locks": "bg-amber-100 text-amber-900", "Coming soon": "bg-slate-200 text-slate-800", About: "bg-sky-100 text-sky-900" };
+const CHIP = { "Open now": "bg-emerald-100 text-emerald-900", "Between locks": "bg-amber-100 text-amber-900", "Coming soon": "bg-slate-200 text-slate-800", About: "bg-sky-100 text-sky-900", Home: "bg-red-100 text-red-900" };
 
 /** Null until the feed has answered. */
 function statusOf(id: PlaceId, row: FeedRow | undefined): keyof typeof CHIP | null {
   const corridor = getCorridor(MARKETS[id][0] ?? "");
+  if (id === HOME) return "Home";
   if (!corridor) return "About";
   if (!corridor.enabled) return "Coming soon";
   return row ? (row.products.length ? "Open now" : "Between locks") : null;
@@ -25,7 +26,7 @@ export function PlacesBar({ here, flyingTo, seen, onPick, visible, onReveal }: {
   const order = [...IDS].sort((a, b) => rank(a) - rank(b));
   if (!open) return <button aria-label="Show places" onClick={() => setOpen(true)} className="absolute z-30 flex min-h-11 items-center gap-2 rounded-2xl border border-ink/10 bg-surface px-4 py-2.5 text-sm font-semibold shadow-xl max-md:bottom-2 max-md:left-2 md:left-4 md:top-36 lg:top-20"><MapPinned size={16} />Places</button>;
   return (
-    <nav aria-label="Places" className="absolute z-30 flex touch-auto border border-ink/10 bg-surface shadow-xl max-md:inset-x-2 max-md:bottom-2 max-md:rounded-2xl md:bottom-4 md:left-4 md:top-36 md:w-64 md:flex-col md:rounded-[20px] lg:top-20">
+    <nav aria-label="Places" className="absolute z-30 flex touch-auto border border-ink/10 bg-surface shadow-xl max-md:inset-x-2 max-md:bottom-2 max-md:rounded-2xl md:bottom-4 md:left-4 md:top-36 md:w-64 md:flex-col md:rounded-xl lg:top-20">
       <div className="hidden items-center justify-between py-1 pl-4 pr-2 md:flex">
         <h2 className="text-base">Places</h2>
         <span className="mono ml-auto mr-1 text-xs text-clay">{seen.size}/{IDS.length} visited</span>

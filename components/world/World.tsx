@@ -16,7 +16,7 @@ import { Courier, type WorldState } from "./Courier";
 import { Pin, PinLayer, Projector, useAnchors, type Point } from "./overlay";
 import { ART } from "./palette";
 import { Mascot, DropLock, SmallLock } from "../island/IslandWorld";
-import { Chennai, Malaysia, Singapore, Taiwan, Tokyo, Vietnam } from "./cities";
+import { Chennai, Malaysia, Singapore, Taiwan, Tokyo, Vietnam, Zug } from "./cities";
 import { Istanbul, Lagos, Manila, MexicoCity, Museum, Rio } from "./landmarks";
 
 export type { WorldState };
@@ -25,7 +25,7 @@ type Props = { visible: Set<PlaceId> | null; paused: boolean; counts: Partial<Re
 // the Shanghai scene was authored around its first position
 const SCENES: Record<PlaceId, React.ReactNode> = {
   mexico: <MexicoCity />, manila: <Manila />, istanbul: <Istanbul />, rio: <Rio />, portugal: <Museum />, lagos: <Lagos />,
-  chennai: <Chennai />, singapore: <Singapore />, malaysia: <Malaysia />, tokyo: <Tokyo />, taiwan: <Taiwan />, vietnam: <Vietnam />, china: <group position={[-27, 0, -1]}><MoneyQuarter /></group>,
+  zug: <Zug />, chennai: <Chennai />, singapore: <Singapore />, malaysia: <Malaysia />, tokyo: <Tokyo />, taiwan: <Taiwan />, vietnam: <Vietnam />, china: <group position={[-27, 0, -1]}><MoneyQuarter /></group>,
 };
 const CENTRES = IDS.map((id) => PLACES[id].c);
 const SHORE: V = [(SIZE[0] + 4.6) / 2, (SIZE[1] + 4.6) / 2];

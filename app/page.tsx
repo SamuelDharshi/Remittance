@@ -34,7 +34,7 @@ const limits = [
 
 const more = [
   [Plane, "Lock a flight fare", "Chennai to Dubai. If the cheapest fare rises, we pay the difference in steps. It doesn't book a ticket or hold a seat.", "/flights", "See the fare"],
-  [Map, "Walk the currency islands", "Fly from Chennai to Istanbul, Manila, Rio or Mexico City, each with its own live rate and locks.", "/world", "Explore the world"],
+  [Map, "Walk the currency islands", "Fly from Zug to Chennai, Istanbul, Manila, Rio or Mexico City, each with its own live rate and locks.", "/world", "Explore the world"],
 ] as const;
 
 function Heading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
@@ -86,7 +86,7 @@ export default function Landing() {
             <p className="mt-4 text-lg text-mint">Say what has to arrive and by when. Pay once. If it gets more expensive to send, we pay you the difference, in steps up to a cap.</p>
           </Reveal>
           <Reveal delay={0.15}>
-            <figure className="rounded-[24px] bg-surface p-6 text-ink sm:p-8">
+            <figure className="rounded-xl bg-surface p-6 text-ink sm:p-8">
               <figcaption className="label">Illustration</figcaption>
               <p className="mt-3 font-hero text-4xl leading-tight sm:text-5xl">&ldquo;₹85,000 needs to reach my mother on the 20th.&rdquo;</p>
               <dl className="mt-6 grid grid-cols-2 gap-3">
@@ -156,7 +156,7 @@ export default function Landing() {
 
       <section className="mx-auto max-w-6xl px-4 pb-20">
         <Reveal>
-          <div className="rounded-[28px] bg-[linear-gradient(135deg,var(--color-ink)_35%,var(--color-teal)_100%)] px-6 py-16 text-center text-paper sm:py-24">
+          <div className="rounded-xl bg-[linear-gradient(135deg,var(--color-ink)_35%,var(--color-teal)_100%)] px-6 py-16 text-center text-paper sm:py-24">
             <h2 className="font-hero text-5xl font-normal sm:text-7xl">Pick where it lands.</h2>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/market" className="btn-primary">Open market <ArrowRight size={18} aria-hidden /></Link>

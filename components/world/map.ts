@@ -1,6 +1,6 @@
-// Remittance World: thirteen countries on their own islands. You walk on an island and fly between them.
+// Remittance World: fourteen places on their own islands. You walk on an island and fly between them.
 export type V = [number, number]; // x, z
-export type PlaceId = "mexico" | "manila" | "chennai" | "singapore" | "malaysia" | "tokyo" | "china" | "istanbul" | "portugal" | "taiwan" | "vietnam" | "rio" | "lagos";
+export type PlaceId = "mexico" | "manila" | "chennai" | "singapore" | "malaysia" | "tokyo" | "china" | "istanbul" | "portugal" | "taiwan" | "vietnam" | "rio" | "lagos" | "zug";
 
 export const SIZE: V = [18, 16];
 const SPOT: V = [0, 4.5];
@@ -10,10 +10,12 @@ type Place = { c: V; ground: string; accent: string; name: string; country: stri
 const send = (country: string, title: string, text: string) => ({ country, title, text, cta: "See locks" });
 
 export const PLACES: Record<PlaceId, Place> = {
+  // home: Zug, where the Solana Foundation is based (we are not affiliated with it)
+  zug: { c: [44, 40], ground: "#b8c99a", accent: "#d52b1e", name: "Zug", country: "Switzerland", title: "Home: Zug", text: "The Solana Foundation is based here. We are not affiliated with it. Fly anywhere from home.", cta: "Fly" },
   portugal: { c: [-130, 5], ground: "#e8c48f", accent: "#1f6fb2", name: "Lisbon", country: "Portugal", title: "About Remittance", text: "Pays in steps. Stops at the cap. We don't send your money.", cta: "About" },
   istanbul: { c: [-84, -40], ground: "#f1d6a4", accent: "#d5372f", name: "Istanbul", ...send("Türkiye", "Lira to Türkiye", "Guarantee the lira your family receives.") },
   manila: { c: [-40, -84], ground: "#edc27c", accent: "#0f8a6e", name: "Manila", ...send("Philippines", "Pesos to the Philippines", "Guarantee the pesos your family receives.") },
-  chennai: { c: [5, -130], ground: "#e6b273", accent: "#e2562b", name: "Chennai", ...send("India", "Rupees to India", "Home base. Guarantee the rupees your family in India receives.") },
+  chennai: { c: [5, -130], ground: "#e6b273", accent: "#e2562b", name: "Chennai", ...send("India", "Rupees to India", "Guarantee the rupees your family in India receives.") },
   rio: { c: [-44, 44], ground: "#e9cf94", accent: "#1c8c8c", name: "Rio de Janeiro", ...send("Brazil", "Reais to Brazil", "Guarantee the reais your family receives.") },
   lagos: { c: [-89, 89], ground: "#d3bd7c", accent: "#2e8b57", name: "Lagos", country: "Nigeria", title: "Naira to Nigeria", text: "Needs a verified official-rate feed. It would settle through a trusted operator. Roadmap.", cta: "See status" },
   mexico: { c: [0, 0], ground: "#dcbb92", accent: "#d63a7c", name: "Mexico City", ...send("Mexico", "Pesos to Mexico", "Guarantee the pesos your family receives.") },
@@ -25,15 +27,15 @@ export const PLACES: Record<PlaceId, Place> = {
   tokyo: { c: [130, -5], ground: "#d8c8b8", accent: "#ee6a5f", name: "Tokyo", ...send("Japan", "Yen to Japan", "Guarantee the yen your family receives.") },
 };
 
-const CODES: Record<PlaceId, string> = { mexico: "mx", manila: "ph", chennai: "in", singapore: "sg", malaysia: "my", tokyo: "jp", china: "cn", istanbul: "tr", portugal: "pt", taiwan: "tw", vietnam: "vn", rio: "br", lagos: "ng" };
+const CODES: Record<PlaceId, string> = { mexico: "mx", manila: "ph", chennai: "in", singapore: "sg", malaysia: "my", tokyo: "jp", china: "cn", istanbul: "tr", portugal: "pt", taiwan: "tw", vietnam: "vn", rio: "br", lagos: "ng", zug: "ch" };
 export const flagOf = (id: PlaceId) => `/flags/${CODES[id]}.svg`;
 
-/** Corridor ids sold on each island. Portugal is the about page. */
+/** Corridor ids sold on each island. Zug is home; Portugal is the about page. */
 export const MARKETS: Record<PlaceId, string[]> = {
   mexico: ["usdmxn"], manila: ["usdphp"], chennai: ["usdinr"], singapore: ["usdsgd"], malaysia: ["usdmyr"], tokyo: ["usdjpy"],
-  china: ["usdcny"], istanbul: ["usdtry"], portugal: [], taiwan: ["usdtwd"], vietnam: ["usdvnd"], rio: ["usdbrl"], lagos: ["usdngn"],
+  china: ["usdcny"], istanbul: ["usdtry"], portugal: [], taiwan: ["usdtwd"], vietnam: ["usdvnd"], rio: ["usdbrl"], lagos: ["usdngn"], zug: [],
 };
-export const HOME: PlaceId = "chennai";
+export const HOME: PlaceId = "zug";
 
 export const IDS = Object.keys(PLACES) as PlaceId[];
 export const spotOf = (id: PlaceId): V => [PLACES[id].c[0] + SPOT[0], PLACES[id].c[1] + SPOT[1]];

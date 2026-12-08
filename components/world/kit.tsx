@@ -111,7 +111,7 @@ export function IslandKit({ id, rungs }: { id: PlaceId; rungs: number | null }) 
   const { c, accent } = PLACES[id];
   const k = corridor ? roughness(corridor.sigma) : 0;
   return <>
-    <CurrencySign symbol={corridor?.quoteSymbol ?? "i"} accent={accent} />
+    <CurrencySign symbol={corridor?.quoteSymbol ?? (id === "zug" ? "CH" : "i")} accent={accent} />
     {lines && <RateBeacon lines={lines} accent={accent} />}
     {corridor && <Buoys count={rungs ?? 4} open={rungs !== null} />}
     <Waves k={k} seed={Math.abs(c[0] + c[1] * 3)} />

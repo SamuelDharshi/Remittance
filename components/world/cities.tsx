@@ -21,14 +21,26 @@ const FishingBoat = ({ x, z, c }: { x: number; z: number; c: string }) => <group
   <Box p={[0, 0.3, 0]} s={[0.7, 0.1, 1.7]} c="#f4ead2" />{[1.35, -1.35].map((k) => <mesh key={k} position={[0, 0.45, k]} rotation={[Math.sign(k) * 0.8, 0, 0]} castShadow><coneGeometry args={[0.16, 0.8, 8]} /><M c="#f2b84b" /></mesh>)}
 </group>;
 
+/** San Thome Basilica: white neo-gothic church with a tall steeple. */
+function Church() {
+  return <group position={[-2.8, 0, -3.5]} scale={1.15}>
+    <Box p={[0, 1.1, -0.2]} s={[2.4, 2.2, 3.4]} c="#f4f2ec" />
+    {[-1, 1].map((k) => <mesh key={k} position={[k * 0.62, 2.62, -0.2]} rotation={[0, 0, -k * 0.7]} castShadow><boxGeometry args={[1.65, 0.14, 3.5]} /><M c="#8b4a3a" /></mesh>)}
+    <Box p={[0, 2.4, 1.46]} s={[1.5, 0.7, 0.08]} c="#f4f2ec" />
+    <Box p={[0, 0.65, 1.52]} s={[0.7, 1.3, 0.08]} c="#5a3826" />
+    {[-0.82, 0.82].map((x) => <Box key={x} p={[x, 1.2, 1.52]} s={[0.3, 0.9, 0.08]} c="#5b86c9" />)}
+    <Box p={[0, 3.4, 1.0]} s={[1.05, 2.4, 1.05]} c="#f4f2ec" />
+    {[2.4, 4.65].map((y) => <Box key={y} p={[0, y, 1.0]} s={[1.25, 0.14, 1.25]} c="#c9c2b4" />)}
+    <Box p={[0, 3.8, 1.55]} s={[0.3, 0.7, 0.06]} c="#5b86c9" />
+    <Pyramid p={[0, 5.9, 1.0]} w={0.85} h={2.4} c="#d8d3c8" />
+    <Box p={[0, 7.45, 1.0]} s={[0.09, 0.75, 0.09]} c="#e8b730" /><Box p={[0, 7.55, 1.0]} s={[0.42, 0.09, 0.09]} c="#e8b730" />
+    {[-1.05, 1.05].map((x) => <group key={x}><Box p={[x, 2.45, 1.4]} s={[0.35, 0.6, 0.35]} c="#f4f2ec" /><Pyramid p={[x, 3.2, 1.4]} w={0.28} h={0.85} c="#d8d3c8" /></group>)}
+  </group>;
+}
+
 export function Chennai() {
-  const bands = ["#e8734a", "#f2b84b", "#4aa89a", "#d9547a", "#5b86c9", "#e8734a", "#f2b84b"];
   return <group>
-    <group position={[-2.5, 0, -3]}>
-      <Box p={[0, 0.9, 0]} s={[5.4, 1.8, 3.4]} c="#d9c6a3" /><Box p={[0, 0.7, 1.72]} s={[1.1, 1.4, 0.1]} c="#5a3826" />
-      {bands.map((c, i) => { const w = 4.6 - i * 0.48, y = 2.15 + i * 0.78; return <group key={i}><Box p={[0, y, 0]} s={[w, 0.56, 2.7 - i * 0.24]} c={c} /><Box p={[0, y + 0.34, 0]} s={[w + 0.3, 0.14, 2.95 - i * 0.24]} c="#f4ead2" />{Array.from({ length: 6 - Math.floor(i / 2) }, (_, k) => <Box key={k} p={[-w / 2 + 0.4 + k * (w / (6 - Math.floor(i / 2))), y, (2.7 - i * 0.24) / 2 + 0.05]} s={[0.22, 0.36, 0.1]} c={bands[(i + k + 2) % 7]} />)}</group>; })}
-      {[-0.55, -0.18, 0.18, 0.55].map((x) => <group key={x}><Ball p={[x, 7.8, 0]} r={0.17} c="#e8b730" m={0.7} /><Cyl p={[x, 8.1, 0]} a={[0.01, 0.07, 0.35]} c="#e8b730" m={0.7} /></group>)}
-    </group>
+    <Church />
     <group position={[5.5, 0, -3.5]}>{[0, 1, 2, 3].map((i) => <Cyl key={i} p={[0, 0.8 + i * 1.5, 0]} a={[0.6 - i * 0.07, 0.67 - i * 0.07, 1.5]} c={i % 2 ? "#f4efe4" : "#c4443a"} />)}<Cyl p={[0, 6.7, 0]} a={[0.35, 0.35, 0.7]} c="#ffd766" /></group>
     <group position={[3, 0.5, 2]}><Box p={[0, 0, 0]} s={[1.1, 0.5, 0.8]} c="#f2c01f" /><Box p={[0, 0.5, 0]} s={[1, 0.45, 0.8]} c="#2f7d4f" />{[[-0.35, 0.42], [0.35, 0.42], [-0.35, -0.42]].map(([x, z]) => <mesh key={`${x}${z}`} position={[x, -0.3, z]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.18, 0.18, 0.1, 12]} /><M c="#222" /></mesh>)}</group>
     <ClockTower /><FishingBoat x={-12.6} z={0} c="#2f78b7" /><FishingBoat x={-13.4} z={4.4} c="#c4443a" />
@@ -90,5 +102,52 @@ export function Vietnam() {
     <group position={[0, 0, -2.5]}><Cyl p={[0, 0.06, 0]} a={[2.6, 2.6, 0.1]} c="#5f9fa6" /><Cyl p={[0, 1.1, 0]} a={[0.4, 0.45, 2.2]} c="#b9ab93" /><Box p={[0, 2.9, 0]} s={[2.3, 1.2, 2.3]} c="#a8432f" /><Pyramid p={[0, 4.1, 0]} w={2.35} h={1.2} c="#6e3b2c" /><Pyramid p={[0, 4.95, 0]} w={1.05} h={0.7} c="#6e3b2c" /></group>
     {[[-4.5, 1.5], [-3.6, 2.4], [4.2, 1.8]].map(([x, z]) => <group key={x} position={[x, 0, z]}><Cyl p={[0, 0.45, 0]} a={[0.18, 0.24, 0.9]} c="#3f6f86" seg={10} /><Ball p={[0, 1.05, 0]} r={0.2} c="#e9bd93" /><Pyramid p={[0, 1.36, 0]} w={0.5} h={0.32} c="#e6cf93" seg={18} /></group>)}
     <Palm p={[-7.6, 0, 0]} /><Palm p={[7.6, 0, 1]} s={0.9} /><Tree p={[2.8, 0, -6]} /><Tree p={[7, 0, 4]} s={0.7} />
+  </group>;
+}
+
+/** An old-town house with a steep roof. */
+const SwissHouse = ({ p, wall, roof }: { p: [number, number, number]; wall: string; roof: string }) => <group position={p}>
+  <Box p={[0, 0.9, 0]} s={[1.5, 1.8, 1.6]} c={wall} />
+  <Pyramid p={[0, 2.45, 0]} w={1.15} h={1.3} c={roof} />
+  {[-0.38, 0.38].map((x) => <Box key={x} p={[x, 1.15, 0.82]} s={[0.3, 0.42, 0.05]} c="#2f5f8a" />)}
+  <Box p={[0, 0.38, 0.82]} s={[0.36, 0.76, 0.05]} c="#5a3826" />
+</group>;
+
+/** Zytturm: Zug's medieval clock tower, with its steep tiled roof. */
+function Zytturm() {
+  const face = useMemo(() => signTexture([""], "#1d3f73", "#e8b730", { w: 128, h: 128, round: true }), []);
+  return <group position={[-1.6, 0, -3.8]}>
+    <Box p={[0, 2.7, 0]} s={[2.2, 5.4, 2.2]} c="#c9c0ad" />
+    <Box p={[0, 0.8, 1.12]} s={[0.9, 1.6, 0.06]} c="#4a4238" />
+    <mesh position={[0, 4.4, 1.13]}><planeGeometry args={[1.3, 1.3]} /><meshBasicMaterial map={face} transparent toneMapped={false} /></mesh>
+    <Box p={[0, 4.58, 1.16]} s={[0.07, 0.42, 0.02]} c="#e8b730" /><Box p={[0.16, 4.4, 1.16]} s={[0.34, 0.07, 0.02]} c="#e8b730" />
+    <Box p={[0, 5.55, 0]} s={[2.5, 0.2, 2.5]} c="#f4ead2" />
+    <Pyramid p={[0, 7.2, 0]} w={1.75} h={3.1} c="#2f6db5" />
+    <Pyramid p={[0, 8.05, 0]} w={0.82} h={1.5} c="#f4f2ec" />
+    <Cyl p={[0, 9.2, 0]} a={[0.03, 0.06, 0.9]} c="#e8b730" m={0.7} />
+    {[-1.1, 1.1].map((x) => <group key={x}><Box p={[x, 5.9, 1.1]} s={[0.45, 0.7, 0.45]} c="#c9c0ad" /><Pyramid p={[x, 6.6, 1.1]} w={0.36} h={0.75} c="#c4443a" /></group>)}
+  </group>;
+}
+
+const Alp = ({ x, z, w, h }: { x: number; z: number; w: number; h: number }) => <group position={[x, 0, z]}>
+  <Pyramid p={[0, h / 2, 0]} w={w} h={h} c="#7d8a99" />
+  <Pyramid p={[0, h * 0.84, 0]} w={w * 0.33} h={h * 0.33} c="#ffffff" />
+</group>;
+
+export function Zug() {
+  return <group>
+    <Alp x={4.6} z={-5.2} w={3} h={6.4} /><Alp x={7.1} z={-3.4} w={2} h={4.2} /><Alp x={2.2} z={-6.2} w={1.9} h={3.9} />
+    <Zytturm />
+    <SwissHouse p={[-4.4, 0, -3.4]} wall="#f1e3c6" roof="#a8432f" />
+    <SwissHouse p={[-6.5, 0, -2.4]} wall="#e3a38a" roof="#6d3b2f" />
+    <SwissHouse p={[1.5, 0, -3.2]} wall="#cfd9c0" roof="#a8432f" />
+    <group position={[6, 0, 2.2]}>
+      <Cyl p={[0, 2, 0]} a={[0.07, 0.07, 4]} c="#d8d8d8" />
+      <Box p={[0.72, 3.45, 0]} s={[1.35, 1, 0.06]} c="#d52b1e" />
+      <Box p={[0.72, 3.45, 0.04]} s={[0.62, 0.18, 0.04]} c="#ffffff" /><Box p={[0.72, 3.45, 0.04]} s={[0.18, 0.62, 0.04]} c="#ffffff" />
+    </group>
+    <FishingBoat x={-12.6} z={0} c="#d52b1e" /><FishingBoat x={-13.4} z={4.4} c="#f4f2ec" />
+    <Tree p={[-7.6, 0, 1.6]} /><Tree p={[-7, 0, -5.8]} s={0.9} /><Tree p={[7.6, 0, 0]} s={0.8} /><Tree p={[0.4, 0, -6.6]} s={0.7} />
+    <Lamp p={[3, 0, 2.6]} />
   </group>;
 }
