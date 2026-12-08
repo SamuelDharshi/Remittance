@@ -15,6 +15,16 @@ export const USDC_MINT = new PublicKey(CONFIG.usdcMint);
 export const readClient = (connection: Connection): PmAmmClient => PmAmmClient.readOnly(connection, PROGRAM_ID, USDC_MINT);
 export const newConnection = (): Connection => new Connection(CONFIG.rpcUrl, "confirmed");
 
+/**
+ * The pm-AMM pool shrinks with √(time left), but the account stores reserves as of `lastAccrualTs`. Pairing those stored
+ * reserves with today's L_eff misprices swaps (see FEEDBACK.md). This rolls the reserves forward to `nowSecs`.
+ */
+export function accrueReserves(reserveYes: number, reserveNo: number, endTs: number, lastAccrualTs: number, nowSecs: number): { reserveYes: number; reserveNo: number } {
+  const then = endTs - lastAccrualTs;
+  const k = lastAccrualTs > 0 && then > 0 ? Math.min(1, Math.sqrt(Math.max(endTs - nowSecs, 0) / then)) : 1;
+  return { reserveYes: reserveYes * k, reserveNo: reserveNo * k };
+}
+
 /** Live curve state of one rung market. */
 export type CurveState = { price: number; lEff: number; reserveYes: number; reserveNo: number; resolved: boolean; endTs: number };
 
@@ -22,8 +32,7 @@ export function curveOf(m: MarketAccount, nowSecs = Math.floor(Date.now() / 1000
   const endTs = m.endTs.toNumber();
   // §6.3  L_eff = L_0 · √(T − t);   floor the remaining time at 1s so a just-expired market doesn't divide by zero
   const lEff = i80f48ToNumber(m.lZero) * Math.sqrt(Math.max(endTs - nowSecs, 1));
-  const reserveYes = i80f48ToNumber(m.reserveYes);
-  const reserveNo = i80f48ToNumber(m.reserveNo);
+  const { reserveYes, reserveNo } = accrueReserves(i80f48ToNumber(m.reserveYes), i80f48ToNumber(m.reserveNo), endTs, m.lastAccrualTs?.toNumber() ?? 0, nowSecs);
   return { price: priceFromReserves(reserveYes, reserveNo, lEff), lEff, reserveYes, reserveNo, resolved: m.resolved, endTs };
 }
 
@@ -65,9 +74,8 @@ export function quoteRung(curve: CurveState, rungNotionalUsd: number, index: num
 }
 
 // ───────────── simulation-based quoting ─────────────
-// estimateSwapOutput reads the STORED reserves, but pm-AMM accrues dC_t (releasing YES+NO to LPs) on every instruction,
-// so on short markets the stored state is stale and the estimate can be off by 2×+ (measured on devnet, see docs/VERIFIED.md).
-// The only exact answer is the program's own: simulate the swap and read the YES balance delta.
+// estimateSwapOutput on the STORED reserves can be off by 2×+ because pm-AMM accrues over time (FEEDBACK.md).
+// curveOf now corrects for that, but quotes still come from the program itself: simulate and read the YES balance delta.
 
 export type RungRef = { market: PublicKey; yesMint: PublicKey; noMint: PublicKey };
 
