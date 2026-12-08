@@ -66,7 +66,7 @@ export function groundTexture(base: string) {
   return t;
 }
 
-type Item = { p: [number, number, number]; s: [number, number, number]; r?: number; c?: string };
+type Item = { p: [number, number, number]; s: [number, number, number]; r?: number; t?: number; c?: string }; // r: turn, t: lean
 /** Many copies of one shape in a single draw call. */
 export function Scatter({ items, color = "#ffffff", cast = true, children }: { items: Item[]; color?: string; cast?: boolean; children: ReactNode }) {
   const ref = useRef<THREE.InstancedMesh>(null);
@@ -75,7 +75,7 @@ export function Scatter({ items, color = "#ffffff", cast = true, children }: { i
     if (!m) return;
     const o = new THREE.Object3D(), c = new THREE.Color();
     items.forEach((it, i) => {
-      o.position.set(...it.p); o.scale.set(...it.s); o.rotation.set(0, it.r ?? 0, 0); o.updateMatrix();
+      o.position.set(...it.p); o.scale.set(...it.s); o.rotation.set(0, it.r ?? 0, it.t ?? 0); o.updateMatrix();
       m.setMatrixAt(i, o.matrix);
       m.setColorAt(i, c.set(it.c ?? color));
     });
