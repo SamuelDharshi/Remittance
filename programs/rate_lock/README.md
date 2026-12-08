@@ -1,6 +1,6 @@
 # rate_lock (Phase B/C source)
 
-**Source only.** Not built for Solana (SBF), not deployed, no IDL generated, never run against pm-AMM or any chain. Anchor and the Solana CLI were not installed. Do not use it with anything of value.
+**Not deployed yet.** It builds for Solana (`cargo-build-sbf`, Solana tools 4.3.2, 9 December 2026). No IDL is generated and it has never been run against pm-AMM or any chain. Do not use it with anything of value.
 
 ## What was checked
 Only the host compiler, from this folder:
@@ -14,7 +14,7 @@ Result on 2026-12-08 (rustc 1.94 stable, anchor-lang/anchor-spl 1.2.2): `check` 
 
 A host build says nothing about stack frame limits, compute units, transaction size, account validation at run time, or whether the pm-AMM calls succeed.
 
-`idls/pm_amm.json` is copied from `@pm-amm/sdk@0.2.0`. The program id in `src/lib.rs` is a placeholder.
+`idls/pm_amm.json` is copied from `@pm-amm/sdk@0.2.0`. The program id in `src/lib.rs` is reserved for devnet.
 
 ## Instructions
 `initialize`, `upsert_corridor`, `set_paused`, `create_product`, `attach_rung`, `seed_rung`, `submit_attestation`, `dispute_attestation`, `resolve_dispute`, `resolve_product`, `buy_lock`, `buy_rung`, `unlock_rung`, `unlock`, `claim_rung`, `claim_lock`, `release_position`, `deposit_lp`, `withdraw_lp`, `accrue_all`.

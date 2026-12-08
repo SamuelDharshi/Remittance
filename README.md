@@ -232,7 +232,7 @@ The keeper, our operator script, decides resolution, and every price it accepts 
 | Program | Role | Status |
 |---|---|---|
 | **pm-AMM** [`GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`](https://explorer.solana.com/address/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet) | Holds every yes/no market the app trades | **Deployed on devnet** (not written by us). The app runs on this |
-| **rate_lock** [`programs/rate_lock/`](programs/rate_lock) | Our Anchor design: positions, exposure caps, attestations, LP vault | **Source only, not deployed.** The program id in the code is a placeholder |
+| **rate_lock** [`programs/rate_lock/`](programs/rate_lock) | Our Anchor design: positions, exposure caps, attestations, LP vault | **Builds for Solana, not deployed yet** |
 
 USDC mint used on devnet: `3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ`
 
@@ -316,7 +316,7 @@ pm_amm::cpi::swap(
 )
 ```
 
-Check the source with `cargo +stable check` and `cargo +stable test` inside `programs/rate_lock`.
+Check the source with `cargo +stable check` and `cargo +stable test` inside `programs/rate_lock`, and build it with `cargo-build-sbf`.
 
 ## Core code
 
