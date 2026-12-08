@@ -1,0 +1,14 @@
+# never upload secrets, local planning notes or build output
+.env
+.env.*
+keeper/.keypair.json
+keeper/.demo-buyer.json
+keeper/.*.json
+*.pem
+PRD*.md
+.claude/
+node_modules/
+.next/
+.next-*/
+programs/
+tsconfig.tsbuildinfo
